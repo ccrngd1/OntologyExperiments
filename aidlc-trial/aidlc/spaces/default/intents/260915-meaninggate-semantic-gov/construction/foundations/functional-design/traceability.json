@@ -1,0 +1,203 @@
+{
+  "stage": "functional-design",
+  "unit": "foundations",
+  "upstream_ids": [
+    "AC2.1.3",
+    "AC2.1.5",
+    "AC2.2.2",
+    "AC2.2.5",
+    "AC2.2.6",
+    "AC2.2.7",
+    "AC2.2.8",
+    "AC3.4.1",
+    "AC3.6.4",
+    "AC4.1.2",
+    "AC4.1.3",
+    "AC4.1.5",
+    "AC4.1.6",
+    "AC4.1.8",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC8.1.3",
+    "AC9.3.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC2.1.3",
+      "status": "OK",
+      "target": "BR3.4",
+      "note": "This unit guarantees the non-colour, non-symbol property of every rendered token. The comparison table's Verified? row is composed by U9, which supplies the words; the vocabulary guarantees they survive colour being stripped."
+    },
+    {
+      "id": "AC2.1.5",
+      "status": "OK",
+      "target": "BR3.6",
+      "note": "An undefined value renders as words, never a blank, dash, zero or symbol. The exact string quoted by the criterion is U9's to place (see functional-spec A4)."
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "BR1.3, BR2.5, BR1.12",
+      "note": "BR2.5 surfaces the PROVIDER's own request identifier; BR1.3 makes the distinct-count equality a property of the record. The per-iteration field set, including invocation_timestamp and token_usage, is on RunIteration in entities.md."
+    },
+    {
+      "id": "AC2.2.5",
+      "status": "OK",
+      "target": "BR1.5, BR1.4, BR2.2"
+    },
+    {
+      "id": "AC2.2.6",
+      "status": "OK",
+      "target": "BR3.4, BR3.7",
+      "note": "The vocabulary owns the summary-statistics line as the histogram's readable equivalent; which statistics it carries is U8's DistributionObservation."
+    },
+    {
+      "id": "AC2.2.7",
+      "status": "OK",
+      "target": "BR1.6, BR1.5",
+      "note": "This unit makes the successful-outcome count derivable separately from the total. Rendering the error row outside the numeric buckets is U9's."
+    },
+    {
+      "id": "AC2.2.8",
+      "status": "OK",
+      "target": "BR1.14",
+      "note": "Conditional on OQ4, which is open. BR1.14 states the checkable form if a replay cache exists; it does not create one. Void with the criterion if OQ4 resolves that no cache is inside this boundary."
+    },
+    {
+      "id": "AC3.4.1",
+      "status": "OK",
+      "target": "BR3.1",
+      "note": "The FAIL token and its fixed-width word rendering are this unit's. The indented expected/observed lines and the closing failed-check count are U9's layout over U8's values."
+    },
+    {
+      "id": "AC3.6.4",
+      "status": "OK",
+      "target": "BR3.7"
+    },
+    {
+      "id": "AC4.1.2",
+      "status": "OK",
+      "target": "BR1.8",
+      "note": "The expected model-call count is recorded on the header before work begins. The expected DURATION is U9's; nothing upstream fixes its value (see unit-of-work A2 for monitoring-design's related gap)."
+    },
+    {
+      "id": "AC4.1.3",
+      "status": "OK",
+      "target": "BR1.4, BR1.9"
+    },
+    {
+      "id": "AC4.1.5",
+      "status": "OK",
+      "target": "BR3.3"
+    },
+    {
+      "id": "AC4.1.6",
+      "status": "OK",
+      "target": "BR1.12"
+    },
+    {
+      "id": "AC4.1.8",
+      "status": "OK",
+      "target": "BR3.4",
+      "note": "The vocabulary guarantees no meaning rests on colour, indentation or position alone. Emitting the seven section headers is U9's composer, per BR3.8."
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "BR2.1"
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "OK",
+      "target": "BR2.2"
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "OK",
+      "target": "BR2.3"
+    },
+    {
+      "id": "AC8.1.3",
+      "status": "OK",
+      "target": "BR2.4, BR1.13",
+      "note": "BR2.4 makes it structural at the call boundary (one configuration, no caller override); BR1.13 makes it checkable in the record after the fact."
+    },
+    {
+      "id": "AC9.3.2",
+      "status": "OK",
+      "target": "BR2.6",
+      "note": "The no-model-client-at-import half is this unit's. The no-global-random-mutation half binds every module and is U3's to satisfy for the generator; foundations holds no randomness at all."
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR1.1",
+      "status": "N/A",
+      "target": "format rule from C6 and FR8.4; append-only is a property of the file that no single acceptance criterion states, but AC2.2.5's preserved error outcomes and the crashed-run case depend on it"
+    },
+    {
+      "id": "BR1.2",
+      "status": "N/A",
+      "target": "cross-cutting file rule from C6; schema_version and record_kind on every line, with the fatal read-failure policy"
+    },
+    {
+      "id": "BR1.7",
+      "status": "N/A",
+      "target": "C6's terminal completion record; its absence marks a crashed run. Introduced at Contract Design to preserve the declared completed_at without breaking append-only, so it postdates the acceptance criteria"
+    },
+    {
+      "id": "BR1.10",
+      "status": "N/A",
+      "target": "no-JSON-float serialization rule from project.md Code Style and C6; consistency across the three file contracts rather than a criterion"
+    },
+    {
+      "id": "BR1.11",
+      "status": "N/A",
+      "target": "C6 query attribution, consumed by C15's distinct_authored_query_count. Added at Contract Design after the engine measurement exposed row-order variance as a third source; no acceptance criterion predates it"
+    },
+    {
+      "id": "BR2.7",
+      "status": "N/A",
+      "target": "representation rule from C7 and C6; keeps temperature exactly comparable between configuration and record"
+    },
+    {
+      "id": "BR2.8",
+      "status": "N/A",
+      "target": "TC-6 and the construction-phase security guardrail; credentials from the default chain, never from source. Enforced for this repository by packaging's credential-shaped-string test rather than by a criterion on this unit"
+    },
+    {
+      "id": "BR3.2",
+      "status": "N/A",
+      "target": "interaction-spec CheckRow rule that REPORTED and SKIPPED are not 'not passed'. It is the enabling rule for AC3.6.2 and AC3.4.4, both of which are owned by U8 and U9; this unit supplies the four-state type that makes them expressible"
+    },
+    {
+      "id": "BR3.5",
+      "status": "N/A",
+      "target": "C1 colour_resolution and the interaction spec; four contexts from three inputs. No acceptance criterion covers the resolution table, which is why it is specified here as a workflow (W6)"
+    },
+    {
+      "id": "BR3.8",
+      "status": "N/A",
+      "target": "architectural boundary from unit-of-work U2 and ADR-010; the vocabulary holds no section meaning, which is what keeps the three accessibility properties testable in isolation"
+    }
+  ],
+  "requirement_coverage": [
+    { "id": "FR7.4", "status": "OK", "target": "BR2.4, BR1.13" },
+    { "id": "FR7.6", "status": "OK", "target": "BR2.1, BR2.2" },
+    { "id": "FR7.7", "status": "OK", "target": "BR2.3" },
+    { "id": "FR8.4", "status": "OK", "target": "BR1.1, BR1.12" },
+    { "id": "FR8.5", "status": "OK", "target": "BR1.5, BR1.6" },
+    { "id": "FR9.3", "status": "OK", "target": "BR1.8" },
+    { "id": "FR9.9", "status": "OK", "target": "BR3.3" },
+    { "id": "NFR8", "status": "OK", "target": "BR2.6" },
+    { "id": "NFR14", "status": "PARTIAL", "target": "BR3.3 covers ASCII-only; the 80-column width is carried on TerminalCapabilityProfile but the table that must fit in it is U9's" },
+    { "id": "NFR15", "status": "PARTIAL", "target": "BR3.5 fixes whether progress updates in place or appends; the progress line's content is U9's (functional-spec A4)" },
+    { "id": "FR8.6", "status": "PARTIAL", "target": "BR3.2 supplies the verdict-free REPORTED state; the determination that the distribution carries no verdict is U8's" }
+  ],
+  "notes": [
+    "AC4.3.1 is deliberately absent from upstream_ids. US4.3 is this unit's primary story, but the story map's assumption A3 records that AC4.3.1 - a bare full run with no credentials naming what to configure and naming the model-free command - is a RUNNER behaviour, while only AC4.3.2 through AC4.3.4 are model-boundary behaviours. This unit supplies the fatal error and the model identifier and region in its message (BR2.1); U9 owns the startup-failure path, its wording and its exit status.",
+    "Every OK row above names at least one BRx.y that exists in rules.md. Where a criterion spans this unit and a consumer, the note states which half is this unit's - the split is real and stating it prevents a later stage assuming the criterion is fully discharged here.",
+    "Ten of the thirty rules have no acceptance criterion. Eight are contract-design or architectural rules that postdate the criteria (the completion record, query attribution, the serialization and schema-version rules, the colour resolution table); BR3.2 and BR3.8 are enabling rules for criteria owned downstream. None is an orphan in the sense the traceability sensor guards against - each names its source."
+  ]
+}

@@ -1,0 +1,33 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Date:** 2026-09-25T14:29:30Z
+**Iteration:** 1
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | `aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/ontology/functional-design/functional-spec.md` > W2 shape table | The frozen shape table originally specified `sh:sparql` for all three VC-4 shapes, contradicting the measured decision in `nfr-requirements` D1. A code generator following the frozen text would have emitted blank-node `sh:sourceShape` values, making `C10`'s `violated_shape_names` and `AC3.3.1`'s naming requirement unsatisfiable, and failing `VC-4`. | Correct the shape table to show node-level `sh:not` for `denied_line_without_reason_code`, `patient_responsibility_typed_as_denial`, and `rejection_typed_as_denial`; `sh:sparql` only for `service_date_outside_coverage_span`. | Resolved |
+| R-02 | Major | `aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/inception/contract-design/contract-summary.md` > C9 parameter fields | C9 still annotated four parameter fields as `str`, so mypy enforcement of `AC9.2.3` would never engage. A code generator following the frozen contract would emit `str`-annotated parameters and the mechanised `AC9.2.3` check would reject the tool. | Amend C9's four parameter fields to `NewType` aliases (`NodeIri`, `CohortIdentifier`, `PolicyIdentifier`, `SectionIdentifier`) declared in the block, with an amendment note. | Resolved |
+| R-03 | Minor | `aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/ontology/functional-design/rules.md` > notes section, line 501 | The notes section says "**Four rules rest on executed evidence**" but BR2.12 is also marked **[measured]** (established by executing the inverted `sh:not` formulation that flagged 2,000 of 2,000 claims in a clean world). The corresponding note in `traceability.json` notes array also says "Four rules" and "Twenty-eight rules". Both counts are stale; `functional-spec.md` header correctly says five and twenty-nine. | Update the notes section in `rules.md` to say "Five rules rest on executed evidence" listing `BR2.2`, `BR2.5`, `BR2.7`, `BR2.10`, and `BR2.12`. Update the matching note text in `traceability.json` from "Four rules" to "Five rules" and from "Twenty-eight rules" to "Twenty-nine rules". | New |
+| R-04 | Minor | `aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/ontology/functional-design/functional-spec.md` > OQ-U4-1 body, lines 393–421 | The section heading says `**RESOLVED 2026-09-24.**` but the body text still reads as if the C9 amendment is pending: it says "The DIRECTION is settled; the SATISFACTION is not", references `traceability.json` as showing `Deferred`, and calls the sharpening "an obligation rather than applied, because this stage cannot edit `contract-summary.md`". C9 has been amended; `traceability.json` now shows `OK`; the body contradicts both. A developer reading this section encounters opposite signals from the heading and the body. | Add a brief "Amendment landed 2026-09-24" note at the top of the body, or update the stale sentences, so the body agrees with the RESOLVED heading and with the current state of C9 and `traceability.json`. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| Exec C9 Python block (python3.12, `dataclass(frozen=True, slots=True)`) | PASS — all four parameter dataclasses construct without error; `get_type_hints` over `TraversalQuery`, `AbsenceQuery`, `PolicySubject` returns zero fields annotated `str`; `get_type_hints(TraversalQuery)['start_node_iri'] is str` evaluates `False`; `NodeIri.__supertype__ is str` evaluates `True` confirming it is a `NewType` | R-02 is confirmed resolved; `AC9.2.3`'s mechanised check now passes |
+| Return-type scope check | `GraphPath`, `AbsenceFinding`, `PolicyCitation` keep `str` for their return fields — `AC9.2.3` explicitly scopes to parameters, so leaving return types as `str` is correct | No finding |
+| Rule count (manual) | `BR1.x`: 7 (BR1.1–BR1.7); `BR2.x`: 12 (BR2.1–BR2.12); `BR3.x`: 10 (BR3.1–BR3.10); Total: 29 | Matches `functional-spec.md` header ("twenty-nine rules") and both summary tables; `rules.md` notes and `traceability.json` notes are stale at "four" and "twenty-eight" (R-03) |
+| Shape table vs D1 | `functional-spec.md` W2 table lists node-level `sh:not` for the three convertible shapes and `sh:sparql` for `service_date_outside_coverage_span`, with dated correction note citing `nfr-requirements/tech-stack-decisions.md` D1 (15.5× speedup, equally nameable) | R-01 confirmed resolved; table and D1 agree |
+| AC9.2.3 traceability | `traceability.json` coverage entry for `AC9.2.3` shows `status: "OK"`; note records the resolution and references the executed verification; C9 in `contract-summary.md` declares the four `NewType` aliases and uses them in the three parameter dataclasses | `OK` is now justified — the gating dependency (C9 still annotating four fields as `str`) is gone |
+| BR2.12 trace | `BR2.12` appears in `rules.md` as a full rule entry with `source: AC3.3.4, VC-4, executed pyshacl 0.40.1 evidence`; `traceability.json` AC3.3.4 coverage entry carries `BR2.12` in its target; `functional-spec.md` cites the 2,000-of-2,000 measurement under the same rule | Not an orphan; forward trace to `AC3.3.4` is honest — `BR2.12` is the rule that distinguishes a working gate from the inverted formulation the clean control exists to catch |
+| AC9.2.3 tally | 18 OK / 6 Deferred / 1 N/A / 0 GAP, matching `traceability.json` notes | Tally is correct |
+| 18-entity check | `entities.md`: `DomainOntologyModel` 13, `SemanticValidationGate` 2, `SemanticGraphTraversal` 3; total 18; all declared by `components.md` | No finding |
+| AC7.3.5 status | `traceability.json` shows `AC7.3.5: N/A` with note "NOT THIS UNIT'S COVERAGE" | Correct; not regressed |
+
+### Summary
+
+Both prior Major findings are resolved: the shape table now correctly specifies node-level `sh:not` for three shapes and `sh:sparql` for one (matching D1), and C9 carries `NewType` aliases with zero `str` parameter annotations confirmed by execution. Three new Minor findings remain — stale "four rules" / "twenty-eight rules" counts in `rules.md` notes and `traceability.json` notes, and OQ-U4-1 body text that still reads as if the C9 amendment is pending despite the RESOLVED heading and the amended contract. None of these affect implementability: the rules themselves, the shape table, the contract, and the traceability tallies are all correct. READY.

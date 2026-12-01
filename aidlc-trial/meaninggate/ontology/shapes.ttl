@@ -1,0 +1,118 @@
+# The validation gate's shapes, as DATA rather than as constructed strings.
+#
+# Being a file is load-bearing: AC3.3.5 requires the gate to report a ValidationError on
+# an UNPARSEABLE shapes file, and a shapes graph built by string concatenation in Python
+# could not be malformed in the way that criterion tests.
+#
+# THREE RULES GOVERN EVERY SHAPE BELOW, all three established by executing pyshacl
+# rather than by reading its documentation:
+#
+#   1. EVERY SHAPE IS A NAMED sh:NodeShape whose IRI local name is the
+#      violation_shape_name the gate reports (NFR16.1, BR2.2). Measured: with a
+#      top-level sh:property, pyshacl reports sh:sourceShape as a BLANK NODE - the
+#      observed value was "n9d3923df257b41e6b1db38ed1721ad92b1". C10 requires
+#      violated_shape_names and AC3.3.1 requires the gate to NAME the violated shape;
+#      a blank node identifier is not a name. The natural SHACL idiom therefore yields
+#      a gate that reports violations it cannot identify.
+#
+#   2. EVERY CONSTRAINT ATTACHES AT NODE LEVEL - sh:not, sh:and, sh:sparql - never with
+#      a top-level sh:property, for the same reason.
+#
+#   3. THE INNER SHAPE OF AN sh:not STATES THE VIOLATION CONDITION, never the healthy
+#      one (BR2.12, NFR16.2). sh:not [X] reports when the focus node CONFORMS to X. An
+#      inverted formulation written during the NFR pass flagged 2,000 of 2,000 claims in
+#      a CLEAN world and would have passed all three VC-4 rejection tests, because a
+#      gate that rejects everything rejects the dirty fixtures too. Only the clean
+#      control distinguished it.
+#
+# FOUR NAMED SHAPES, THREE ViolationShapeName MEMBERS. rejection_typed_as_denial is a
+# gate capability AC7.2.2 requires and nothing injects it (BR2.11). Adding it to the
+# enumeration would break BR2.6's asserted agreement with synthetic-data's
+# ViolationShape and the enumerated set of three.
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix mg:   <https://meaninggate.example/ontology#> .
+
+# --- VC-4 shape 1 ------------------------------------------------------------
+# A line denied at the header carrying no adjustment reason code. Semantically invalid:
+# X12 adjudication that denies a service line carries an adjustment reason. Such a row
+# drops out of every reason-coded rate while still counting as a denial in the total.
+
+mg:denied_line_without_reason_code
+    a sh:NodeShape ;
+    sh:targetClass mg:ClaimLineClass ;
+    sh:message "service line denied with no claim adjustment reason code" ;
+    sh:severity sh:Violation ;
+    sh:not [
+        sh:and (
+            [ sh:property [ sh:path mg:clp02ClaimStatusCode ; sh:hasValue "4" ] ]
+            [ sh:property [ sh:path mg:adjustmentReasonCode ; sh:maxCount 0 ] ]
+        )
+    ] .
+
+# --- VC-4 shape 2 ------------------------------------------------------------
+# A PR-group line stamped DENIED. THE error this whole project is about, as a data
+# defect: patient responsibility is the member's share of an ADJUDICATED and largely
+# PAID claim, so typing it as a denial conflates "the payor refused" with "the member
+# owes" - different owners, different remedies, different dollars.
+
+mg:patient_responsibility_typed_as_denial
+    a sh:NodeShape ;
+    sh:targetClass mg:ClaimLineClass ;
+    sh:message "line in the patient-responsibility adjustment group carries the denied claim status code" ;
+    sh:severity sh:Violation ;
+    sh:not [
+        sh:and (
+            [ sh:property [ sh:path mg:adjustmentGroupCode ; sh:hasValue "PR" ] ]
+            [ sh:property [ sh:path mg:clp02ClaimStatusCode ; sh:hasValue "4" ] ]
+        )
+    ] .
+
+# --- VC-4 shape 3 ------------------------------------------------------------
+# A claim whose service date falls outside its member's coverage span. A RELATIONSHIP
+# defect: no single row is malformed, and only a rule traversing claim to coverage span
+# can see it - which is what makes this shape the one proving the gate reasons over the
+# graph rather than validating rows in isolation.
+#
+# THE ONLY sh:sparql SHAPE, and it has to be. The comparison spans a property path, and
+# no core SHACL constraint component expresses that: sh:lessThanOrEquals compares two
+# properties of the SAME focus node. The core alternative requires denormalising the
+# span's dates onto the claim and attaches with sh:property, which reports a blank
+# sh:sourceShape and so cannot be named. Of correct, nameable and fast, sh:sparql gives
+# the first two; the first two are contractual and speed is not.
+
+mg:service_date_outside_coverage_span
+    a sh:NodeShape ;
+    sh:targetClass mg:ClaimClass ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message "claim service date falls outside the member's coverage span" ;
+        sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this <https://meaninggate.example/ontology#serviceDate> ?value .
+                $this <https://meaninggate.example/ontology#hasCoverageSpan> ?span .
+                ?span <https://meaninggate.example/ontology#effectiveDate> ?effective .
+                ?span <https://meaninggate.example/ontology#terminationDate> ?termination .
+                FILTER (?value < ?effective || ?value > ?termination)
+            }
+        """ ;
+    ] .
+
+# --- AC7.2.2 capability, NOT a VC-4 shape ------------------------------------
+# An instance typed as both a denial and a rejection, which the disjointness axiom
+# forbids. ENFORCED HERE RATHER THAN BY A REASONER: measured, owlrl's OWL RL closure
+# expanded a graph from 5 to 126 triples and produced ZERO rdf:type owl:Nothing
+# assertions on the inconsistent instance, and pyshacl with inference='owlrl' reported
+# Conforms: True. The closure visibly does work, which is exactly what makes that route
+# dangerous - an implementer would believe the axiom was enforced.
+
+mg:rejection_typed_as_denial
+    a sh:NodeShape ;
+    sh:targetClass mg:DenialClass ;
+    sh:message "instance is typed as both a denial and a rejection, which the disjointness axiom forbids" ;
+    sh:severity sh:Violation ;
+    sh:not [
+        sh:property [ sh:path <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ; sh:hasValue mg:RejectionClass ]
+    ] .

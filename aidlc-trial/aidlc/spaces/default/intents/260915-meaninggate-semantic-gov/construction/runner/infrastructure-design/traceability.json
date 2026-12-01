@@ -1,0 +1,333 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u9-runner",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR6.4",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR9.4",
+    "NFR9.5",
+    "NFR9.6",
+    "NFR9.7",
+    "NFR9.8",
+    "NFR9.9",
+    "NFR10.1",
+    "NFR10.2",
+    "NFR11.1",
+    "NFR11.2",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR14.1",
+    "NFR14.2",
+    "NFR14.3",
+    "NFR15.1",
+    "NFR15.2",
+    "NFR15.3",
+    "NFR15.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "checks R71, R6, R58"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "checks R72"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "checks R67"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "checks R21"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "checks R27, R25"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "checks R22, R59"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "checks R29"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "checks R39, R42, R56"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "checks R31"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "checks R68, R17"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "checks R23"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "checks R30"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "checks R15, R16"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "checks R25, R57, R34, R82",
+      "notes": "R82 is SD1 step 1, U8's read_spread, which U9 presents and never recomputes."
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "checks R32"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "checks R36, R58"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "checks R41, R46"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "checks R40"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "checks R53, R38"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "checks R28, R25"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "checks R33"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "checks R70, R73, R11"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "checks R12, R65"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "checks R10, R11, R85",
+      "notes": "R85 is SD1 step 4, U6's resolve_credential_source."
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "checks R75",
+      "notes": "RL1 and RL2 are the only U9 tests that construct a real client."
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "procedures CG6",
+      "notes": "A property of a commit on two interpreters: procedure CG6, the clean clone, with the commit point named in cicd-pipeline.md."
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "checks and procedures R77, CG6"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "checks R8, R9, R14"
+    },
+    {
+      "id": "NFR9.4",
+      "status": "OK",
+      "target": "checks R7, R8"
+    },
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "checks R13, R24, R17",
+      "notes": "warehouse_file_exists fires after the claims, so R17 asserts the exact residue rather than an empty listing."
+    },
+    {
+      "id": "NFR9.6",
+      "status": "OK",
+      "target": "checks and procedures CG7, R72",
+      "notes": "CG7 is AC1.2.4's three-run external-clock protocol, never in the suite. R72 asserts only the 24-by-80 fit."
+    },
+    {
+      "id": "NFR9.7",
+      "status": "OK",
+      "target": "checks and procedures R78, R79, CG8"
+    },
+    {
+      "id": "NFR9.8",
+      "status": "OK",
+      "target": "checks and procedures R74, R87, R51, CG3"
+    },
+    {
+      "id": "NFR9.9",
+      "status": "OK",
+      "target": "checks R18, R17, R20"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "checks and procedures CG2, R92"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "procedures CG6",
+      "notes": "The default selection on the 3.11.15 clean clone, CG6 step 5."
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "checks R62"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "checks and procedures R93, CG6"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "checks R19"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "checks R69"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "checks R40"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "checks R47"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "checks and procedures R76, CG4"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "checks and procedures R76, CG5"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "checks R63, R64"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "checks R86, R94, R95"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "checks R50, R1, R2, R3, R4, R5"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "checks R48, R89"
+    },
+    {
+      "id": "NFR14.3",
+      "status": "OK",
+      "target": "checks R49, R51, R52"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "checks R43"
+    },
+    {
+      "id": "NFR15.2",
+      "status": "OK",
+      "target": "checks R45, R88"
+    },
+    {
+      "id": "NFR15.3",
+      "status": "OK",
+      "target": "checks R44, R86"
+    },
+    {
+      "id": "NFR15.4",
+      "status": "OK",
+      "target": "checks R80"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "stage": "functional-design",
+  "unit": "ontology",
+  "upstream_ids": [
+    "AC3.3.1",
+    "AC3.3.2",
+    "AC3.3.3",
+    "AC3.3.4",
+    "AC3.3.5",
+    "AC3.3.6",
+    "AC7.2.1",
+    "AC7.2.2",
+    "AC7.3.1",
+    "AC7.3.2",
+    "AC7.3.3",
+    "AC7.3.4",
+    "AC7.3.5",
+    "AC7.3.6",
+    "AC7.3.7",
+    "AC8.2.1",
+    "AC8.2.2",
+    "AC8.2.3",
+    "AC9.2.2",
+    "AC9.2.3",
+    "AC9.4.1",
+    "AC9.4.2",
+    "AC9.7.1",
+    "AC9.7.2",
+    "AC9.7.3"
+  ],
+  "coverage": [
+    {
+      "id": "AC3.3.1",
+      "status": "OK",
+      "target": "BR2.2, BR2.9",
+      "note": "A world carrying only a denied line with no adjustment reason code; the gate exits non-zero AND NAMES the violated shape. BR2.2 is what makes the naming half achievable: measured in this venv, the ordinary sh:property idiom returns sh:sourceShape as a blank node ('n9d3923df257b41e6b1db38ed1721ad92b1'), which is not a name. A named NodeShape returns an IRI whose local name is 'denied_line_without_reason_code'. Without BR2.2 this criterion's second clause is unsatisfiable."
+    },
+    {
+      "id": "AC3.3.2",
+      "status": "OK",
+      "target": "BR2.9, BR2.6",
+      "note": "Asserted INDEPENDENTLY, against a world carrying only patient responsibility typed as a denial. W2's shape table declares it as its own named shape. BR2.6 ties the reported name to U3's ViolationShape member so the injector's oracle and the gate's report are comparable."
+    },
+    {
+      "id": "AC3.3.3",
+      "status": "OK",
+      "target": "BR2.7, BR2.9",
+      "note": "Asserted independently. This is the shape that needed an implementability check: it compares a value on the claim against two values on a coverage span reached through a property, which no core SHACL constraint component expresses. BR2.7 records the measured result - an sh:sparql constraint flags the out-of-span claim and passes the in-span one, with advanced=False, so no advanced-mode flag is needed."
+    },
+    {
+      "id": "AC3.3.4",
+      "status": "OK",
+      "target": "BR2.9, BR2.12",
+      "note": "The clean control, and the criterion that distinguishes a working gate from a stuck one: a gate that rejected everything would satisfy AC3.3.1 through AC3.3.3 while being useless. W2 returns Conformant with exit status 0. BR2.12 was added on 2026-09-25 because this criterion EARNED its keep during the nfr-requirements pass: an inverted sh:not formulation flagged 2,000 of 2,000 claims in a clean world and would have passed all three rejection tests, and only this clean control distinguished it from a working gate. BR2.12 records the rule that prevents it - the inner shape of an sh:not states the VIOLATION condition."
+    },
+    {
+      "id": "AC3.3.5",
+      "status": "OK",
+      "target": "BR2.3, BR2.4, BR2.5",
+      "note": "An unparseable shapes file yields ValidationError, never a caught semantic violation and never conformant. BR2.5 records the measured detail this criterion does not contain: unparseable Turtle raises rdflib.plugins.parsers.notation3.BadSyntax, while SHACL that parses but is invalid raises pyshacl.errors.ConstraintLoadError. Two types from two libraries, so a handler naming only one leaves the other unhandled - and the criterion exercises only the first, which makes the second the more likely defect in practice."
+    },
+    {
+      "id": "AC3.3.6",
+      "status": "OK",
+      "target": "BR2.6, BR2.9",
+      "note": "The three invalid worlds originate in U3's injection mode, never in hand-written fixtures. U3's BR3.1 guarantees the origin; this unit's obligation is to consume them and to compare its report against the injector's OWN record rather than its own view of itself, which would be circular."
+    },
+    {
+      "id": "AC7.2.1",
+      "status": "OK",
+      "target": "BR1.1, BR1.6, BR1.2",
+      "note": "Loading the model yields all four required parts: the domain classes (nine, in entities.md), the adjustment-reason-code taxonomy (AdjustmentReasonCodeTerm with its parent_term_iri hierarchy), the denial/rejection disjointness (BR1.1), and the procedure-code-to-group mappings (TerminologyMapping). W1 step 1 loads them; BR1.2 puts materialisation in the same component so the gate needs no traversal module."
+    },
+    {
+      "id": "AC7.2.2",
+      "status": "OK",
+      "target": "BR2.10, BR2.11",
+      "note": "COVERED BY A SHAPE, NOT BY A REASONER, and that distinction was measured rather than assumed. The obvious route is owl:disjointWith plus a reasoner, and owlrl is already pinned - but owlrl's OWL RL closure expanded the graph from 5 to 126 triples and produced ZERO owl:Nothing assertions, so it did NOT flag the inconsistency. The closure visibly does work, which is what makes that route dangerous. A named SHACL shape using sh:not with sh:class DID detect it, reporting 'rejection_typed_as_denial', and passed the clean case. BR2.11 records that this makes FOUR named shapes against THREE ViolationShapeName members: the fourth is a gate capability AC7.2.2 requires, not a VC-4 violation shape, and adding it to the enumerated three would break BR2.6's agreement with U3."
+    },
+    {
+      "id": "AC7.3.1",
+      "status": "OK",
+      "target": "BR1.6, BR3.1, BR3.7, BR3.10",
+      "note": "W3 traverses line -> adjustment reason code -> reason-code term -> governing policy. BR1.6 is what makes it possible: semantic_role and parent_term_iri are DATA on the term, and a frozenset cannot be traversed. BR3.10 adds explicit ordering, because SPARQL results are unordered without ORDER BY - the same hazard this project measured in SQL (21 distinct orderings in 30 runs)."
+    },
+    {
+      "id": "AC7.3.2",
+      "status": "OK",
+      "target": "BR3.2, BR3.3",
+      "note": "W4 returns an AbsenceFinding, never an empty result, None, or a zero-length collection. BR3.3 adds the requirement the criterion implies but does not state: the finding carries the path traversed to ESTABLISH the absence, because without it 'nothing is there' is indistinguishable from 'nothing was looked for' and is an unfalsifiable claim."
+    },
+    {
+      "id": "AC7.3.3",
+      "status": "OK",
+      "target": "BR3.4",
+      "note": "accountable_party is the health system that failed to notify; conclusion names the notification requirement. Attributing the denials to provider behaviour would be a plausible and WRONG answer - the exact error class the governed path exists to avoid, so getting it wrong here would undercut the demonstration from the inside."
+    },
+    {
+      "id": "AC7.3.4",
+      "status": "OK",
+      "target": "BR3.5",
+      "note": "W5 rolls affected tax identifiers up to their parent health system through the graph. The warehouse deliberately holds no column for this relation, which is why the roll-up is a graph traversal rather than a join."
+    },
+    {
+      "id": "AC7.3.5",
+      "status": "N/A",
+      "target": "BR3.2, BR3.4",
+      "note": "NOT THIS UNIT'S COVERAGE, and the status now says so - it read OK until reviewer finding R-03 pointed out that a machine-read scan would then report U4 as providing coverage it does not provide. The criterion inspects the WAREHOUSE's schema for the three withheld facts; U3's test_no_column_represents_the_three_withheld_facts scans all 17 column names against twelve substrings and is the executable form. This unit holds the complement - it is where those three facts DO live - which is what makes the conclusion's inputs 'absent from the table' rather than merely hard to query. The complement is a real contribution but it is not coverage, and conflating the two is exactly the false-OK this project keeps catching."
+    },
+    {
+      "id": "AC7.3.6",
+      "status": "OK",
+      "target": "BR1.3",
+      "note": "In-process rdflib graph throughout; no hosted graph database, no network service, no external endpoint. Checkable from requirements.txt plus the absence of any client library. LC-2's clone-and-run criterion fails the moment a graph service is required."
+    },
+    {
+      "id": "AC7.3.7",
+      "status": "Deferred",
+      "target": "BR3.8",
+      "note": "DEFERRED to the unit that builds the ungoverned harness (U7), and the boundary is honest. BR3.8 fixes how the result must be DESCRIBED - one recorded best-effort attempt, never a proof of impossibility, because the strong form is an unbounded negative no test can establish. But the criterion also requires the warehouse-only query to RUN and return no row identifying the missing notification, and that query belongs to U7, which does not exist. This unit supplies the governed half that must return the conclusion. Recorded Deferred rather than OK: claiming coverage for a comparison whose other half is unwritten would be a false OK."
+    },
+    {
+      "id": "AC8.2.1",
+      "status": "Deferred",
+      "target": "BR3.1",
+      "note": "DEFERRED to U7, which owns the governed harness and its tools. This unit supplies the traversal tools those governed tools wrap, and BR3.1 makes this side's parameters enumerated - a TraversalName plus a minted IRI, never a free-text query, query fragment, or arbitrary predicate. The criterion is about the HARNESS's tool surface, so it cannot be closed here. Note the criterion itself defers its mechanical verification to AC9.2.3, which is this unit's GAP below."
+    },
+    {
+      "id": "AC8.2.2",
+      "status": "Deferred",
+      "target": "BR3.3, BR3.6",
+      "note": "DEFERRED to U7, which authors the governed harness's constraints. This unit supplies what makes the 'citation for any causal claim' half satisfiable: BR3.6 resolves a citation to a document AND a section with a quoted span, and BR3.3 gives even an absence-derived conclusion a graph path to cite. Without those, a constraint requiring a citation would have nothing to cite."
+    },
+    {
+      "id": "AC8.2.3",
+      "status": "Deferred",
+      "target": "BR1.5, BR3.1",
+      "note": "DEFERRED to U5 and U7: the criterion traces how a governed run's QUERY was produced, and the query is the semantic compiler's (U5). This unit's contribution is the negative half - BR1.5 keeps model-supplied text out of every SPARQL string, so no part of the governed path's graph work is model-authored either. This unit constructs no SQL at all."
+    },
+    {
+      "id": "AC9.2.2",
+      "status": "OK",
+      "target": "BR1.4, BR1.5",
+      "note": "The criterion explicitly states the SQL scan 'is never applied to SPARQL', and BR1.4 records the exclusion from this unit's side so a future scan author does not have to infer it. BR1.5 is what stops the exclusion being a hole: no model-supplied text ever reaches a SPARQL string, so the scoping decision is not a licence for SPARQL injection. This unit imports no database driver at all, which is the criterion's second clause."
+    },
+    {
+      "id": "AC9.2.3",
+      "status": "OK",
+      "target": "BR3.1, BR1.5, and C9's NewType aliases as amended 2026-09-24",
+      "note": "RESOLVED. The gating dependency named in the previous revision - C9 still annotating four fields as str - was removed on 2026-09-24: contract-summary.md C9 now declares NodeIri, CohortIdentifier, PolicyIdentifier and SectionIdentifier as NewType aliases, with the amendment and its rationale recorded inline above the block. Verified by EXECUTING the amended block and resolving get_type_hints over all three parameter dataclasses: six parameter fields, zero annotated str, mechanised AC9.2.3 check PASSES. The conflict was originally found by executing get_type_hints against C9's declared types rather than by reading them, and the reviewer reproduced it independently. This entry read GAP in the first revision and Deferred in the second; both were correct when written."
+    },
+    {
+      "id": "AC9.4.1",
+      "status": "Deferred",
+      "target": "BR2.9, BR2.10",
+      "note": "DEFERRED to this unit's own code-generation stage, which is where the register of gates and their negative-control test identifiers is written. Functional design fixes WHAT needs a control: BR2.9's clean control pairs with the three rejection shapes, and BR2.10's clean case pairs with the disjointness shape. The register entry and the named test cannot exist before the tests do. U3 set the precedent by carrying seven controls in its cicd-pipeline check list."
+    },
+    {
+      "id": "AC9.4.2",
+      "status": "Deferred",
+      "target": "BR2.1, BR2.4",
+      "note": "DEFERRED to code generation for the same reason as AC9.4.1. This unit adds checks that fail a run on a condition - the gate's non-conformant and validation-error outcomes both exit non-zero - so each needs a register entry pairing it with a control. Recording them is a code-generation act; naming the obligation here is what stops a gate shipping uncontrolled."
+    },
+    {
+      "id": "AC9.7.1",
+      "status": "OK",
+      "target": "BR2.6",
+      "note": "SATISFIED BY U3, whose injector emits a world containing the named shape; already verified there by three independent per-shape tests. This unit's obligation under the criterion is that the shape NAME it requests is one U3 can produce, which BR2.6 makes an asserted agreement rather than two string literals happening to match."
+    },
+    {
+      "id": "AC9.7.2",
+      "status": "OK",
+      "target": "BR2.6, BR2.9, BR2.11",
+      "note": "THE CRITERION THAT JOINS THE TWO UNITS, and the one BR2.6 exists for. The injector's own record is compared against THE GATE'S reported violation set, so both sides must name the same three shapes and the set must have exactly one member. BR2.9 keeps one shape per world so the single-member requirement holds; BR2.11 keeps the disjointness shape out of ViolationShapeName so the comparison is against three members, not four. The criterion's own note is explicit that using the gate to certify the gate's own world would be circular - which is why the oracle is the injector's record."
+    },
+    {
+      "id": "AC9.7.3",
+      "status": "OK",
+      "target": "BR2.11, BR2.6",
+      "note": "Each of the three shapes the gate must detect is producible by U3's injection mode - verified there across all three. BR2.11 is what keeps the sets aligned: the gate must detect exactly the three shapes the injector can produce, and the fourth named shape (disjointness) is deliberately not among them because nothing injects it."
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR1.1",
+      "status": "N/A",
+      "target": "FR5.1, and traced forward by AC7.2.1 (the model defines the disjointness) and AC7.2.2 (the gate can detect a violation of it). Listed here because the AXIOM itself is a modelling act with no criterion of its own; its detectability is BR2.10's."
+    },
+    {
+      "id": "BR1.2",
+      "status": "N/A",
+      "target": "components.md DomainOntologyModel behaviour, which places materialisation here so instance loading exists once and the gate can run with no traversal module present. Makes BR2.8 achievable; no criterion states it directly."
+    },
+    {
+      "id": "BR1.7",
+      "status": "N/A",
+      "target": "TC-7 and VC-2, not an acceptance criterion. Deterministic IRIs are what let VC-2's run-to-run identity hold for a GraphPath: minted from a counter or uuid4, every path would differ between runs while describing the same traversal."
+    },
+    {
+      "id": "BR2.1",
+      "status": "N/A",
+      "target": "FR5.6 and C10. The three-outcome contract is stated as a functional requirement and a contract, not as an acceptance criterion; AC3.3.5 exercises only the third outcome."
+    },
+    {
+      "id": "BR2.8",
+      "status": "N/A",
+      "target": "US3.3's standalone-executability requirement and components.md. Checkable by an import-graph assertion as U3's equivalent was, but no AC states it."
+    },
+    {
+      "id": "BR3.6",
+      "status": "N/A",
+      "target": "VC-6 part 3 and ADR-015, and traced forward by AC8.2.2's citation requirement. Listed because the CITATION SHAPE - document plus section plus quoted span - is fixed by VC-6 rather than by any AC under US7.3."
+    },
+    {
+      "id": "BR3.9",
+      "status": "N/A",
+      "target": "The construction phase guardrail on integration-boundary error handling. Derived rather than traced: a traversal that returned an empty path on a missing node would make BR3.2's meaningful absence indistinguishable from a lookup bug, which is the one confusion this unit must never permit."
+    },
+    {
+      "id": "BR3.10",
+      "status": "N/A",
+      "target": "VC-2, TC-7, and the project rule on explicit ordering measured on this project's engine. No AC covers SPARQL result ordering; the rule exists because the same hazard was measured in SQL."
+    },
+    {
+      "id": "BR3.8",
+      "status": "N/A",
+      "target": "AC7.3.7 and VC-7. Declared here because its only forward trace is a Deferred criterion, so within this unit it has no OK row to hang from. BR3.8 is the half of AC7.3.7 this unit CAN honour now - it fixes how the warehouse-only result must be described (one recorded attempt, never a proof of impossibility) - while the query that produces that result belongs to U7. VC-7's honesty requirement is the durable source if AC7.3.7 is ever re-scoped."
+    },
+    {
+      "id": "BR1.11",
+      "status": "N/A",
+      "target": "NOT A RULE OF THIS UNIT. BR1.11 is synthetic-data's rule (a front-end rejection is disjoint from a denial) and is cited in this unit's BR1.1 source field as the record-level property BR1.1 formalises. Declared here so the id is not read as an uncovered rule of this unit's own."
+    },
+    {
+      "id": "BR4.7",
+      "status": "N/A",
+      "target": "NOT A RULE OF THIS UNIT. BR4.7 is synthetic-data's rule (the warehouse holds no column for the three withheld facts) and is cited in this unit's BR3.5 and in AC7.3.5's note as the complement of what this unit holds. Declared here so the id is not read as an uncovered rule of this unit's own."
+    }
+  ],
+  "notes": [
+    "Twenty-five acceptance criteria: 18 OK, 6 Deferred, 1 N/A (AC7.3.5, owned by U3), 0 GAP. An earlier draft listed only fifteen; the traceability sensor named the ten it was missing (AC7.2.1, AC7.2.2, AC8.2.1-AC8.2.3, AC9.4.1, AC9.4.2, AC9.7.1-AC9.7.3). AC7.2.2 in particular was substantive rather than bookkeeping: it required a gate capability nothing else in this unit had covered, and meeting it turned up the owlrl trap in BR2.10.",
+    "AC9.2.3 travelled GAP -> OK -> Deferred across two review cycles, and the last move was a correction. Its resolution DIRECTION is settled by human decision on 2026-09-24 (NewType aliases plus a scoped reading of the no-str clause; no criterion amended), but its SATISFACTION is gated on amending frozen contract C9, which still annotates four fields as str. Marking it OK while the same entry recorded that outstanding obligation was a false OK - reviewer finding R-04 - of exactly the class AC7.3.5 had just been corrected for one entry earlier. THE OPEN OBLIGATION: sharpen C9's four str annotations to the NewType aliases via a change request against contract-summary.md, the route the C5 amendment took in synthetic-data. Until then the contract text and this unit's intended implementation disagree, and functional-spec.md OQ-U4-1 is the record of which one is right.",
+    "The 6 Deferred criteria (AC7.3.7, AC8.2.1, AC8.2.2, AC8.2.3, AC9.4.1, AC9.4.2) belong to other units or to a later stage of this one. AC7.3.7, AC8.2.1, AC8.2.2 and AC8.2.3 belong to U5 or U7 and cannot be closed by a unit that builds neither the harness nor the compiler; this unit records what it supplies toward each. AC9.4.1 and AC9.4.2 belong to this unit's own code-generation stage, because a register pairing each gate with its negative-control test identifier cannot exist before the tests do.",
+    "Five rules rest on EXECUTED evidence rather than documentation, and three of the five contradict what the natural design would have assumed. Two would have produced a guard that looks active and detects nothing: BR2.2 (pyshacl returns sh:sourceShape as a blank node under the ordinary sh:property idiom, making the shape unnameable and C10's violated_shape_names unsatisfiable) and BR2.10 (owlrl's OWL RL closure expands the graph but does NOT flag the disjointness violation). The third is BR2.12: an inverted sh:not flagged 2,000 of 2,000 claims in a clean world. The other two are BR2.5 (unparseable Turtle and invalid SHACL raise two different types from two different libraries) and BR2.7 (the coverage-span shape needs sh:sparql because it spans a path, but does NOT need advanced mode).",
+    "Twenty-nine rules and eighteen entities. Every entity is declared by components.md for this unit; none is invented here and none dropped. The U3/U4 ownership split (Domain Design Q6) is implemented under distinct names - ClaimRecord versus ClaimClass - so the one-owner-per-entity rule holds.",
+    "FR5.1-FR5.6 and FR6.1-FR6.4 are the functional requirements behind these criteria and are cited throughout rules.md and functional-spec.md; upstream_ids lists the acceptance criteria because those are the testable elements.",
+    "Two review cycles. Iteration 1 returned READY with three Minor findings (R-01 stale rule counts in functional-spec.md, R-02 a wrong claim that C9 needed no change under the NewType option, R-03 AC7.3.5 marked OK while its note said U3 satisfies it). A human Request Changes unlocked the artifacts; all three were applied and AC9.2.3 was moved GAP -> OK. Iteration 2 returned NOT-READY on R-04 (Major): that OK was premature while C9 still says str, so AC9.2.3 is now Deferred. Across both cycles the reviewer independently reproduced all four measured claims - BR2.2, BR2.5, BR2.7 and BR2.10 - against rdflib 7.6.0, pyshacl 0.40.1 and owlrl 7.6.2 and confirmed each, adding the nuance that owlrl's owl:Nothing triples are structural meta-axioms rather than type assertions and that pyshacl with inference='owlrl' reports Conforms: True.",
+    "THIRD REVISION, 2026-09-25, after a redo jump taken deliberately to reach this frozen stage. Two changes: the W2 shape table was corrected from sh:sparql-for-all-three to node-level sh:not for the three convertible shapes (nfr-requirements D1, measured 15.5x faster and equally nameable), with the fourth disjointness shape added; and BR2.12 was added recording that the inner shape of an sh:not states the VIOLATION condition. Leaving the table uncorrected would have handed code generation two conflicting authoritative specifications, and a generator following the frozen text would have emitted blank-node sh:sourceShape values - failing VC-4. AC9.2.3 also moved Deferred -> OK because the C9 amendment it was gated on has landed."
+  ]
+}

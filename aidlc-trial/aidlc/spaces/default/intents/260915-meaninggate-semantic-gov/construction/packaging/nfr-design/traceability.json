@@ -1,0 +1,28 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-packaging",
+  "upstream_ids": [
+    "SR-1",
+    "SR-2",
+    "SR-3",
+    "SR-4",
+    "DC-1",
+    "LC-2",
+    "VC-7",
+    "FR7.1",
+    "FR12.2",
+    "AC9.5.1"
+  ],
+  "coverage": [
+    { "id": "SR-1", "status": "OK", "target": "security-design.md#SR-1 (the .gitignore specific-paths decision is the one active measure)" },
+    { "id": "SR-2", "status": "OK", "target": "security-design.md#SR-2 (no index credentials, no placeholder key in the README)" },
+    { "id": "SR-3", "status": "Deferred", "target": "harnesses (the connection configuration) and synthetic-data (the per-run file); packaging's only obligation is the .gitignore entry, and the corrected requirement shows that entry protects far less than an earlier draft claimed" },
+    { "id": "SR-4", "status": "Deferred", "target": "foundations - packaging ships no run record; its contribution is not excluding it from version control" },
+    { "id": "DC-1", "status": "OK", "target": "security-design.md#SR-1" },
+    { "id": "LC-2", "status": "Deferred", "target": "code-generation (packaging) - the clean-clone check needs requirements.txt to exist" },
+    { "id": "VC-7", "status": "OK", "target": "security-design.md#SR-3 (verified: temp objects remain available, so confinement does not narrow the ungoverned agent)" },
+    { "id": "FR7.1", "status": "OK", "target": "security-design.md#SR-3 (the general query tool is why the confinement requirement exists)" },
+    { "id": "FR12.2", "status": "OK", "target": "security-design.md#SR-3 (the overwrite path reached the reference implementation the pin protects)" },
+    { "id": "AC9.5.1", "status": "OK", "target": "security-design.md#SR-3 (same overwrite path, stated as history)" }
+  ]
+}

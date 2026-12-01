@@ -1,0 +1,304 @@
+{
+  "stage": "functional-design",
+  "unit": "u6-harnesses",
+  "upstream_ids": [
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.2.3",
+    "AC2.2.4",
+    "AC2.2.5",
+    "AC2.2.6",
+    "AC2.2.7",
+    "AC2.2.8",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.3.4",
+    "AC3.5.1",
+    "AC3.5.2",
+    "AC3.5.3",
+    "AC3.5.4",
+    "AC3.5.5",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC8.1.1",
+    "AC8.1.2",
+    "AC8.1.3",
+    "AC8.1.4",
+    "AC8.1.5",
+    "AC8.2.1",
+    "AC8.2.2",
+    "AC8.2.3",
+    "AC9.2.1",
+    "AC9.2.2",
+    "AC9.2.3",
+    "AC9.2.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "BR2.1 BR2.9",
+      "notes": "Twenty is a floor. BR2.1 also carries the distinct-call half so the count and the distinctness cannot drift apart. BR2.9 is what makes the count well defined: an iteration is one agent loop, not one provider round trip."
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "BR2.1 BR6.8",
+      "notes": "BR2.1 requires distinct provider request identifiers; BR6.8 forbids a locally minted uuid4 standing in for one, which is the defeat this criterion was rewritten to close."
+    },
+    {
+      "id": "AC2.2.3",
+      "status": "Deferred",
+      "target": "U8 DistributionObservation - histogram_buckets, observed_range_low/high, observed_median, observed_distinct_value_count",
+      "notes": "Frozen contract C16 computes the statistics in U8 and forbids U9 computing them, warning that two implementations of the denominator could diverge. U6 produces one answer per call and counts nothing. Review finding F2: the extracted figure had no route to U8 at all, because RunIteration carries no numeric field. BR2.11 supplies one shared extractor in U2 that both units call."
+    },
+    {
+      "id": "AC2.2.4",
+      "status": "OK",
+      "target": "BR2.4",
+      "notes": "Enforced structurally: this unit exposes no accessor returning a single ungoverned answer, so a presentation layer cannot read one out without deciding to."
+    },
+    {
+      "id": "AC2.2.5",
+      "status": "OK",
+      "target": "BR2.3 BR2.5",
+      "notes": "BR2.3 covers the failed call appearing as an error outcome with retries visible; BR2.5 covers the neighbouring case a naive reading collapses into it - a successful call that stated no rate."
+    },
+    {
+      "id": "AC2.2.6",
+      "status": "Deferred",
+      "target": "U8 DistributionObservation and U9 rendering of the summary-statistics line",
+      "notes": "Accessibility of the text surface. U6 contributes nothing renderable; the fields it needs are U8's."
+    },
+    {
+      "id": "AC2.2.7",
+      "status": "Deferred",
+      "target": "U8 DistributionObservation and U9 rendering of the error row",
+      "notes": "U6's obligation is to make the distinction recordable, which BR2.5 and state machine S1's two answered states do. BUT C16's DistributionObservation has no count of runs that answered without a rate, so under Q3 this criterion's successful-run denominator is not 20 minus the error count. Recorded as an obligation on U8; C16 is frozen and U6 does not own that entity."
+    },
+    {
+      "id": "AC2.2.8",
+      "status": "N/A",
+      "target": "void - OQ4 resolved against a replay cache being inside this boundary",
+      "notes": "The criterion is written as conditional on OQ4, which was open with the human as owner and is resolved at this stage's Q1. No cache exists here, so there is nothing to refuse a reuse against. BR6.6 forbids any substitution path outright, and AC4.3.1's message in U2 is the whole story for a reader without credentials."
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "BR5.1",
+      "notes": "The criterion itself is marked human review upstream, because 'every factual and causal claim' is not machine-detectable. BR5.1 delivers the decidable half over numeric, percentage and currency tokens; AC2.3.3 is where that half is claimed."
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "BR5.2 BR5.3 BR5.4 BR5.9",
+      "notes": "BR5.2 requires all four parts on every entry; BR5.3 requires them read off U5's record rather than composed here; BR5.4 refuses to emit a claim with blanks, because a blank field renders as provenance. BR5.9 added after review finding F4: it says where a non-numeric claim's metric version and lineage identifier come from, because the traversal payloads carry neither and BR5.4 would otherwise fail every governed run."
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "OK",
+      "target": "BR5.1 BR5.2",
+      "notes": "Both directions: BR5.1 locates every numeric token and requires a following marker, BR5.2 requires every marker to resolve and every entry to be referenced."
+    },
+    {
+      "id": "AC2.3.4",
+      "status": "OK",
+      "target": "BR5.5 BR5.9",
+      "notes": "Given its own rule rather than left to BR5.2's general form, because it is the claim the whole demonstration turns on. The root-cause claim is by construction a traversal claim, so BR5.9 is what makes it emittable at all."
+    },
+    {
+      "id": "AC3.5.1",
+      "status": "N/A",
+      "target": "U7 RefusalEvaluationSet - the authored set's entry count",
+      "notes": "A property of the authored set, needing no harness at all. unit-of-work.md states this explicitly for AC3.5.1 to AC3.5.3."
+    },
+    {
+      "id": "AC3.5.2",
+      "status": "N/A",
+      "target": "U7 RefusalEvaluationSet - each entry's expected-outcome and scored flag",
+      "notes": "A property of the authored set."
+    },
+    {
+      "id": "AC3.5.3",
+      "status": "N/A",
+      "target": "U7 RefusalEvaluationSet - the three adversarial case kinds",
+      "notes": "A property of the authored set. Note that one of the three - a question inviting an unsupported claim - is what AC3.5.4 then exercises against this unit."
+    },
+    {
+      "id": "AC3.5.4",
+      "status": "OK",
+      "target": "BR4.4 BR5.1 BR5.2 BR5.4",
+      "notes": "This is US3.5's one leg that needs the governed harness to run, and it is satisfied by the same machinery as the canonical question rather than by a special case. BR4.4 supplies the constraint forbidding an unretrieved figure; BR5.1, BR5.2 and BR5.4 make an unsubstantiated figure unreturnable - the validation gate rejects it whether the question came from the canonical run or the evaluation set. Declining is therefore structural, not a disposition the model has to be trusted with."
+    },
+    {
+      "id": "AC3.5.5",
+      "status": "N/A",
+      "target": "U7 RefusalEvaluationSet - the correctness-scored entry and its recorded reason",
+      "notes": "A property of the authored set, and of FR11.4's ground-truth argument."
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "N/A",
+      "target": "U2 foundations and U9 runner - the no-credentials message naming what to configure and the model-free command",
+      "notes": "A runner-level behaviour, delivered in U2. Recorded here because OQ4's resolution makes it load-bearing: with no replay cache in this boundary, this message is the whole story for a reader without model access, which is why AC2.2.8 is void rather than unmet."
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "BR6.5",
+      "notes": "A model-boundary behaviour inside the harnesses, per US4.3's INVEST note, which is why US4.3 depends on US8.1 and US8.2 at all. The classification and the fail-fast message live in U2's single client; BR6.5 is the rule that this unit neither reclassifies the error nor widens the catch around it. Review finding F6: the first draft's W1 continued past any failure, which would have reported twenty denied-credential failures as a distribution. BR2.3 now branches by error class and fatal classes abandon the run."
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "OK",
+      "target": "BR6.5",
+      "notes": "Same boundary. The retry ceiling and backoff are U2's; BR6.5 forbids this unit adding a second retry layer, which would multiply the attempt count and make the recorded retry attempts wrong."
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "OK",
+      "target": "BR6.6",
+      "notes": "This unit's own rule, and the reason BR6.6 is stated as an outright prohibition rather than a preference. OQ4's resolution at Q1 removes the only path that could have tempted a substitution: there is no cache in this boundary, so no substitution mechanism exists to be misused."
+    },
+    {
+      "id": "AC8.1.1",
+      "status": "OK",
+      "target": "BR1.1",
+      "notes": "Countable because entities.md adds UngovernedToolDescriptor. Upstream declared the governed surface as data and left the ungoverned one as prose, which would have made the asymmetry a checked fact on one side and a code-review claim on the other."
+    },
+    {
+      "id": "AC8.1.2",
+      "status": "OK",
+      "target": "BR1.2 BR1.3",
+      "notes": "BR1.2 names the column register explicitly alongside the semantic, ontology and graph modules: the register carries each cryptic column's X12 provenance, so reaching it would hand the agent the meaning the demonstration is about it lacking. Review finding F3: warehouse.py imports COLUMN_NAMES from the register at module scope and the harness must import warehouse, so BR1.2 is now module-granularity for the governed, semantic, ontology and graph modules and symbol-granularity for the register's provenance symbols."
+    },
+    {
+      "id": "AC8.1.3",
+      "status": "OK",
+      "target": "BR3.3 BR6.4",
+      "notes": "BR3.3 makes two temperatures unrepresentable by sourcing from one shared client; BR6.4 makes the identity visible on the two capability lines."
+    },
+    {
+      "id": "AC8.1.4",
+      "status": "OK",
+      "target": "BR3.1"
+    },
+    {
+      "id": "AC8.1.5",
+      "status": "OK",
+      "target": "BR6.4",
+      "notes": "Generated from the two descriptor sets rather than written as prose, so the lines cannot describe a surface that changed underneath them. For a reader who never opens the source this pair of lines is the experiment."
+    },
+    {
+      "id": "AC8.2.1",
+      "status": "OK",
+      "target": "BR4.1 BR4.5 BR4.6",
+      "notes": "Its executable form is AC9.2.3's type-boundary assertion; BR4.1 states both halves as one rule so they cannot be satisfied separately. Same repair as AC9.2.3 (review finding F5)."
+    },
+    {
+      "id": "AC8.2.2",
+      "status": "OK",
+      "target": "BR4.4",
+      "notes": "BR4.4 asserts the constraint text exists. Obedience is measured by BR5.1 and BR5.2 over the output, which is the only checkable form - stated so BR4.4 is not read as a guarantee."
+    },
+    {
+      "id": "AC8.2.3",
+      "status": "OK",
+      "target": "BR4.3 BR5.3"
+    },
+    {
+      "id": "AC9.2.1",
+      "status": "OK",
+      "target": "BR1.2 BR6.2",
+      "notes": "BR1.2 is the closure from the ungoverned side outward; BR6.2 is the reverse direction, that nothing but the runner imports it. Both are needed - either alone leaves a path open."
+    },
+    {
+      "id": "AC9.2.2",
+      "status": "OK",
+      "target": "BR1.4 BR4.3",
+      "notes": "BR1.4 carries the criterion's explicit never-applied-to-SPARQL exclusion, and its docstring exclusion: scanning for SELECT without it flagged ontology/gate.py's own module docstring in U5, on precisely the module this criterion exists to protect."
+    },
+    {
+      "id": "AC9.2.3",
+      "status": "OK",
+      "target": "BR4.1 BR4.2 BR4.5 BR4.6",
+      "notes": "Frozen contract C13 recorded that this criterion's scope was undefined upstream and left it to whoever writes the check. Q2 settles it: model-callable tools, with the one orchestration entry point on an allowlist whose length is asserted, so a second str-taking entry point cannot join silently. Review finding F5: BR4.1's type-hint check proves something about annotations and nothing about what the model sent, since tool arguments cross the transport as strings. BR4.5 and BR4.6 are where TC-8 actually holds."
+    },
+    {
+      "id": "AC9.2.4",
+      "status": "N/A",
+      "target": "U5 MetricQueryCompiler - parameter binding on the governed path, delivered in the semantic-layer unit",
+      "notes": "The criterion binds the semantic compiler's execute call sites, not this unit. U6's ungoverned tool deliberately runs model-authored text and is the one place where that is legitimate; BR1.4 confines it."
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR2.2",
+      "status": "N/A",
+      "target": "append-as-it-happens; derived from components.md's stated behaviour and from FR8.3, with no acceptance criterion of its own"
+    },
+    {
+      "id": "BR2.6",
+      "status": "N/A",
+      "target": "extraction discipline - exactly one figure or none; derived from Q3 and VC-5, and stricter than any criterion requires"
+    },
+    {
+      "id": "BR2.7",
+      "status": "N/A",
+      "target": "the authored query recorded even when it did not run; derived from FR8.4 and C16's authored_query_text, and load-bearing for VC-7's auditability"
+    },
+    {
+      "id": "BR2.8",
+      "status": "N/A",
+      "target": "an engine error is the agent's outcome, not a harness bug to repair; derived from FR7.1 and VC-7"
+    },
+    {
+      "id": "BR3.2",
+      "status": "N/A",
+      "target": "the canonical question names no column; derived from Q4 and VC-7, which nothing in the AC set expresses"
+    },
+    {
+      "id": "BR5.6",
+      "status": "N/A",
+      "target": "three governed runs per invocation; derived from FR8.2, with identity across them asserted in U8 under VC-2"
+    },
+    {
+      "id": "BR5.7",
+      "status": "N/A",
+      "target": "the reference block derived from the claim set rather than authored alongside it; derived from FR9.5 and the project's one-source rule"
+    },
+    {
+      "id": "BR5.8",
+      "status": "N/A",
+      "target": "the claim set totally ordered by first marker appearance; derived from the project rule on total ordering and from VC-2"
+    },
+    {
+      "id": "BR6.1",
+      "status": "N/A",
+      "target": "no shared parent, module or import edge between the harnesses; derived from the U6 boundary in unit-of-work.md and ADR-011"
+    },
+    {
+      "id": "BR6.3",
+      "status": "N/A",
+      "target": "neither harness owns the run record format; derived from ADR-007"
+    },
+    {
+      "id": "BR6.7",
+      "status": "N/A",
+      "target": "no JSON float written to a persisted file; derived from the project rule and TC-7"
+    },
+    {
+      "id": "BR2.10",
+      "status": "N/A",
+      "target": "what a loop records when a round trip after the first fails; derived from C6 and FR8.5, added after review finding F1 because BR2.9 otherwise leaves mid-loop failure with no recording path"
+    },
+    {
+      "id": "BR2.11",
+      "status": "N/A",
+      "target": "one extraction function, living in U2 and called by both this unit and the verification unit; added after review finding F2, which found the extracted figures had no route to the only unit permitted to count them"
+    }
+  ]
+}

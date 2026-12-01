@@ -1,0 +1,136 @@
+{
+  "stage": "code-generation",
+  "unit": "verification",
+  "version": 1,
+  "writes": [
+    {
+      "path": "meaninggate/verification/__init__.py"
+    },
+    {
+      "path": "meaninggate/verification/reference_output.py"
+    },
+    {
+      "path": "meaninggate/verification/catalogue.py"
+    },
+    {
+      "path": "meaninggate/verification/report.py"
+    },
+    {
+      "path": "meaninggate/verification/request.py"
+    },
+    {
+      "path": "meaninggate/verification/provenance.py"
+    },
+    {
+      "path": "meaninggate/verification/claim_path.py"
+    },
+    {
+      "path": "meaninggate/verification/manifest_comparison.py"
+    },
+    {
+      "path": "meaninggate/verification/gate_checks.py"
+    },
+    {
+      "path": "meaninggate/verification/reference_shape.py"
+    },
+    {
+      "path": "meaninggate/verification/record_integrity.py"
+    },
+    {
+      "path": "meaninggate/verification/evaluation_results.py"
+    },
+    {
+      "path": "meaninggate/verification/distribution.py"
+    },
+    {
+      "path": "meaninggate/verification/verifier.py"
+    },
+    {
+      "path": "meaninggate/verification/reference_six_denial_rates.py"
+    },
+    {
+      "path": "tests/verification/__init__.py"
+    },
+    {
+      "path": "tests/verification/_static_scan.py"
+    },
+    {
+      "path": "tests/verification/_git.py"
+    },
+    {
+      "path": "tests/verification/_children.py"
+    },
+    {
+      "path": "tests/verification/_support.py"
+    },
+    {
+      "path": "tests/verification/negative_control_register.py"
+    },
+    {
+      "path": "tests/verification/test_reference_pin.py"
+    },
+    {
+      "path": "tests/verification/test_structure.py"
+    },
+    {
+      "path": "tests/verification/test_manifest_identity.py"
+    },
+    {
+      "path": "tests/verification/test_correctness.py"
+    },
+    {
+      "path": "tests/verification/test_identity.py"
+    },
+    {
+      "path": "tests/verification/test_gate.py"
+    },
+    {
+      "path": "tests/verification/test_shape.py"
+    },
+    {
+      "path": "tests/verification/test_records.py"
+    },
+    {
+      "path": "tests/verification/test_results.py"
+    },
+    {
+      "path": "tests/verification/test_distribution.py"
+    },
+    {
+      "path": "tests/verification/test_report.py"
+    },
+    {
+      "path": "tests/verification/test_negative_control_register.py"
+    },
+    {
+      "path": "tests/verification/test_independence.py"
+    },
+    {
+      "path": "tests/verification/test_live.py"
+    },
+    {
+      "path": "tests/verification/test_node_ids.txt"
+    },
+    {
+      "path": "tests/conftest.py"
+    },
+    {
+      "path": "tests/order_independence.py"
+    },
+    {
+      "path": "meaninggate/synthetic_data/generator.py"
+    },
+    {
+      "path": "meaninggate/synthetic_data/manifest.py"
+    },
+    {
+      "path": "tests/synthetic_data/test_manifest.py"
+    },
+    {
+      "path": "pyproject.toml"
+    },
+    {
+      "path": "tests/test_packaging.py"
+    }
+  ]
+}

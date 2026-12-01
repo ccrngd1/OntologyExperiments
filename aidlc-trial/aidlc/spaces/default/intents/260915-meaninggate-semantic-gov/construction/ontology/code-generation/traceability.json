@@ -1,0 +1,624 @@
+{
+  "stage": "code-generation",
+  "unit": "ontology",
+  "upstream_ids": [
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR2.9",
+    "BR2.10",
+    "BR2.11",
+    "BR2.12",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4",
+    "BR3.5",
+    "BR3.6",
+    "BR3.7",
+    "BR3.8",
+    "BR3.9",
+    "BR3.10",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR15.1",
+    "NFR16.1",
+    "NFR16.2",
+    "NFR16.3",
+    "NFR16.4",
+    "AC3.3.1",
+    "AC3.3.2",
+    "AC3.3.3",
+    "AC3.3.4",
+    "AC3.3.5",
+    "AC3.3.6",
+    "AC7.2.1",
+    "AC7.2.2",
+    "AC7.3.1",
+    "AC7.3.2",
+    "AC7.3.3",
+    "AC7.3.4",
+    "AC7.3.5",
+    "AC7.3.6",
+    "AC7.3.7",
+    "AC8.2.1",
+    "AC8.2.2",
+    "AC8.2.3",
+    "AC9.4.1",
+    "AC9.4.2",
+    "AC9.7.1",
+    "AC9.7.2",
+    "AC9.7.3",
+    "BR1.11",
+    "BR4.7"
+  ],
+  "coverage": [
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/model.py",
+      "evidence": "tests/ontology/test_model.py",
+      "notes": "model.load_model emits owl:disjointWith in BOTH directions; test_the_disjointness_axiom_is_present_and_mutual asserts both triples rather than relying on OWL symmetry, because this unit does no OWL reasoning - owlrl was measured NOT to flag a violation of the axiom"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/materialise.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "materialise(world) is the single entry point and holds no module state; test_materialisation_is_the_only_route_into_the_graph asserts its signature admits a world and no path, that it imports synthetic_data.records, and that it performs no file I/O. gate.py and traversal.py consume a Graph and never build one"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/__init__.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "in-memory rdflib Graph throughout; test_no_graph_store_client_is_importable AST-scans every module for SPARQLWrapper, neo4j, py2neo, gremlin_python, rdflib_sqlalchemy and oxrdflib AND asserts none is pinned in requirements.txt, so no future module could reach one"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "DISCHARGED, and no longer owed (build-and-test gate revision 2, 2026-10-06, step 87). It stood as Deferred awaiting a SQL-construction scan that now exists, and the three things BR1.4 actually needs were re-measured at this revision rather than taken from the scan's own description. (1) The scan exists and runs over the package tree: tests/verification/test_structure.py::test_sql_sites_lie_only_in_their_roles asserts the construction, execution and driver roles by SET EQUALITY, with a planted execute site flagged and a stripped executor.py failing non-vacuity. (2) The exclusion is keyed to a DIRECTORY GLOB, not a filename, as the project rule learned 2026-09-17 requires: tests/verification/_static_scan.py:337 declares SQL_SCAN_EXCLUDED_GLOBS = ('meaninggate/ontology/*',) and sql_sites() returns empty SqlSites for any path matching it, so this unit's SPARQL cannot be renamed out of its own exemption. (3) The exemption is non-vacuous and has a negative control: measured, all 6 scanned meaninggate/ontology/ modules are excluded and 4 SPARQL construction sites in traversal.py would be flagged without the exclusion, while test_a_single_string_constant_is_not_a_construction_site (test_structure.py:686-706) asserts the same SPARQL f-string is excluded under meaninggate/ontology/ and FLAGGED under meaninggate/verification/ - so the exclusion is proven to be scoped rather than global. The earlier note's 'five SPARQL literals' is superseded by the measured four construction sites; adjacent literals count as one Constant under V28, which is the likeliest reason the hand count differed."
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "_TRAVERSAL_QUERIES is a module-level dict keyed by the TraversalName enum; the only interpolation into a query is the start IRI via `template % {\"start\": query.start_node_iri}`, and that IRI comes from mint_iri, which REJECTS any unsafe segment (test_minting_refuses_an_unsafe_segment). No traversal entry point accepts free text: TraversalQuery, AbsenceQuery and PolicySubject take enums and NewType identifiers"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "meaninggate/ontology/model.py",
+      "evidence": "tests/ontology/test_model.py",
+      "notes": "ReasonCodeTerm.semantic_role is a SemanticRole enum field, and load_model writes it into the graph as mg:semanticRole. test_the_reason_code_taxonomy_carries_semantic_role_as_data asserts BOTH the dataclass and the graph triple, and specifically that CARC 45 is CONTRACTUAL_REDUCTION and not OTHER_DENIAL - getting that wrong would inflate every denial rate while looking reasonable. test_line_to_reason_code_to_governing_policy_traverses is the capability the data form buys: a frozenset cannot be traversed"
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "meaninggate/ontology/model.py",
+      "evidence": "tests/ontology/test_determinism.py",
+      "notes": "mint_iri is a pure function of (kind, record_identifier); test_minted_iris_are_identical_across_a_fresh_interpreter runs in a SUBPROCESS, because comparing an expression against itself in one process is a tautology (project rule, learned 2026-09-22). test_no_clock_uuid_or_builtin_hash_on_any_path with a planted-call control bars the three non-deterministic sources"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "Conformant / NonConformant / ValidationError frozen dataclasses, each with outcome_kind and exit_status. test_the_three_outcomes_are_distinguishable_without_isinstance drives all three and asserts the kinds equal set(OutcomeKind), so every outcome is REACHABLE and not merely declared"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "four named sh:NodeShape IRIs in shapes.ttl, constraints at node level only. test_every_shape_is_a_named_node_shape and test_no_shape_uses_a_top_level_sh_property, with NEGATIVE CONTROL test_a_blank_node_shape_is_detected_as_such which asserts the FORBIDDEN property - that the ordinary sh:property idiom yields an unnameable blank sh:sourceShape. Without that control the two checks assert something nothing exercises"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "gate.py has exactly one try on the validation path, catching SHAPES_FAILURE_TYPES by name. test_no_broad_except_wraps_the_validation_call AST-scans for bare except and except Exception/BaseException, with NEGATIVE CONTROL test_the_broad_except_scan_detects_a_planted_handler. Scanned mechanically because a rule this easy to violate by accident needs more than a comment"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_a_validation_error_is_never_conformant_and_never_zero_exit loops all THREE broken shapes fixtures and asserts outcome_kind is not CONFORMANT, exit_status != 0, and error_cause is populated. Reporting a broken gate as 'no violations found' is the failure that would make VC-4 pass while the gate was inert"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "SHAPES_FAILURE_TYPES names THREE types from THREE libraries, not two: rdflib BadSyntax (test_an_unparseable_shapes_file_yields_a_validation_error), pyshacl ConstraintLoadError (test_invalid_shacl_yields_a_validation_error) and pyparsing ParseException (test_an_invalid_select_body_yields_a_validation_error_naming_the_shape). The third was found by TESTING the unit's own two-type assumption and watching it propagate uncaught. test_the_three_named_types_come_from_three_libraries asserts the modules are distinct, so a future collapse to one type would not leave a check proving nothing"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "meaninggate/ontology/terms.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_shape_names_match_the_injectors_vocabulary asserts SET EQUALITY between ViolationShapeName and synthetic_data's ViolationShape. Drift would make every oracle comparison fail confusingly, or worse let a test asserting only 'some violation was found' pass while the gate detected the wrong shape"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "CLOSED IN THIS STAGE - it had no check in the 48-check list. test_exactly_one_shape_uses_sh_sparql_and_inference_is_off asserts sh:sparql appears on exactly ['service_date_outside_coverage_span'] and that the pyshacl call pins inference=\"none\" and never references advanced mode. Note grep -c sh:sparql shapes.ttl returns 4 and looks like a violation: three matches are a comment and the sh:select body. The claim held, but its failure mode is silent - extra sh:sparql shapes validate correctly and merely make NFR9.2's bounded world insufficient. Check 1's P3 measured core at 15.4x faster"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_boundaries.py",
+      "notes": "test_the_gate_closure_excludes_the_traversal walks the TRANSITIVE import closure of gate.py (one level is trivially defeated by a helper that imports the traversal) for traversal, semantic_layer, harness and verification. NEGATIVE CONTROL test_the_import_walk_sees_a_known_present_import asserts the walk resolves meaninggate.ontology.terms, because a walk that resolves nothing makes both boundary assertions decoration - synthetic-data hit exactly that"
+    },
+    {
+      "id": "BR2.9",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_each_violation_shape_is_rejected_and_named is PARAMETRISED over ViolationShape, so each of the three is its own case with its own failure; one combined dirty fixture would pass even if two of the three were never detected. test_clean_data_is_accepted is the paired control, and test_exactly_one_violation_per_dirty_world asserts violation_count == 1 so a rejection is attributable"
+    },
+    {
+      "id": "BR2.10",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "rejection_typed_as_denial is a named shape using sh:not over an rdf:type hasValue check; test_the_disjointness_shape_detects_a_doubly_typed_instance. NEGATIVE CONTROL test_owlrl_does_not_detect_the_disjointness_violation asserts a third-party library does NOT do something - measured: the OWL RL closure expands the graph and produces no owl:Nothing. That control is what would FAIL if someone deleted the shape and enabled inference='owlrl', rather than letting the deletion pass silently"
+    },
+    {
+      "id": "BR2.11",
+      "status": "OK",
+      "target": "meaninggate/ontology/terms.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_three_violation_shape_names_and_four_named_shapes asserts len(ViolationShapeName) == 3, four named shapes in the graph, that the named set equals the three plus DISJOINTNESS_SHAPE_NAME, and that DISJOINTNESS_SHAPE_NAME is NOT a ViolationShapeName member. Adding it would break BR2.6's asserted agreement with synthetic-data AND the enumerated set of three that AC3.3.1-AC3.3.3 name individually (project rule, learned 2026-09-17: check whether a criterion enumerates a set before adding to it)"
+    },
+    {
+      "id": "BR2.12",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "Satisfied BEHAVIOURALLY rather than structurally: the inner shape's polarity has no syntactic signature, so the proof is that clean data is ACCEPTED (test_clean_data_is_accepted) while each dirty world is rejected. Check 1's P2 is the executable evidence that the inverted form fails - it flags every in-span claim in a clean world while all three rejection tests still pass. This is why check 20 is the most valuable test in the unit and why a structural check would have been weaker"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "TraversalQuery takes a TraversalName enum and an IRI; AbsenceQuery takes an ExpectedRelation and a CohortIdentifier; PolicySubject takes a PolicyIdentifier. No signature accepts a string query, a SPARQL fragment or a predicate. C9 as amended makes the identifiers NewType aliases so a bare str is a type error at the boundary (six parameter fields, zero plain str, verified by get_type_hints)"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "conclude_from_absence returns an AbsenceFinding; test_the_absence_is_returned_as_a_finding asserts not-None with a populated conclusion and accountable party. NEGATIVE CONTROL test_a_complete_cohort_yields_no_finding builds a graph where every expecting health system HAS a submitted request - without it the first test passes against a traversal that ALWAYS reports an absence, which is a governed path manufacturing its own headline conclusion"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_every_absence_finding_carries_a_resolvable_graph_path asserts the graph_path_identifier names the relation, the cohort AND the accountable party, so a reader can reconstruct what was searched. Without the path, 'nothing is there' is unfalsifiable and VC-6's four-part provenance has no path to cite for a conclusion drawn from absence"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_the_root_cause_names_the_missing_notification asserts 'notification' appears in the conclusion AND that 'provider' does NOT, then that the accountable party is in the set of health systems genuinely absent from the cohort. Attributing the cause to provider behaviour would be plausible and WRONG - the exact error class the governed path exists to avoid, and a failure with no natural symptom"
+    },
+    {
+      "id": "BR3.5",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "PROVIDER_TO_PARENT_HEALTH_SYSTEM traversal; test_provider_rolls_up_to_its_parent_health_system asserts the end node carries the provider's declared parent_health_system_identifier. The many-to-one the flat warehouse cannot express"
+    },
+    {
+      "id": "BR3.6",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "resolve_policy_citation returns a PolicyCitation with document, section, policy identifier and quoted span; test_every_policy_citation_has_four_fields_and_a_span_in_the_document asserts all four are populated and that the span really appears in the named document's body. NEGATIVE CONTROL test_a_citation_whose_span_is_absent_is_rejected constructs a span that is NOT in the document, because without it the substring assertion would pass for any span at all"
+    },
+    {
+      "id": "BR3.7",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_every_graph_path_carries_its_identifier_endpoints_and_ordered_edges asserts graph_path_identifier, both endpoints, a non-empty ordered edge_sequence, and that render() produces a citable ' -> ' form. A path that cannot be cited by identifier is not a valid result (NFR4.1)"
+    },
+    {
+      "id": "BR3.8",
+      "status": "N/A",
+      "target": "owned by the harnesses unit (U6); nothing here implements or blocks it",
+      "notes": "Belongs to the harnesses unit (U6): the warehouse-only best-effort attempt at the same question, recorded as a FAILED ATTEMPT rather than a proof of impossibility. Nothing in this unit implements it, and nothing here blocks it - the column register is asserted unreachable from this unit (NFR4.4) so no module here can shortcut the attempt"
+    },
+    {
+      "id": "BR3.9",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "TWO tests, because the rule has two halves that fail differently. test_a_missing_start_node_raises_rather_than_returning_empty (an empty path would make BR3.2's meaningful absence indistinguishable from a lookup bug) and test_an_absence_query_with_no_expectation_in_the_graph_raises (returning None there would be indistinguishable from 'every member complied' - the OPPOSITE conclusion)"
+    },
+    {
+      "id": "BR3.10",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_edge_sequences_are_identical_across_runs_and_a_fresh_interpreter compares two in-process resolutions AND a subprocess resolution. Every compiled query carries an explicit ORDER BY, now asserted by test_every_compiled_query_carries_an_explicit_order_by (see NFR2.1)"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/materialise.py",
+      "evidence": "tests/ontology/test_determinism.py",
+      "notes": "test_materialising_one_world_twice_yields_identical_triples, with NEGATIVE CONTROL test_a_different_seed_yields_a_different_graph - without which the first passes against a materialiser that ignores its input. test_minted_iris_are_identical_across_a_fresh_interpreter for the IRI half"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/model.py",
+      "evidence": "tests/ontology/test_determinism.py",
+      "notes": "test_no_clock_uuid_or_builtin_hash_on_any_path AST-scans every module, with NEGATIVE CONTROL test_the_clock_scan_detects_a_planted_call over a fixture carrying a datetime.now() call. test_importing_every_module_mutates_no_global_random_state runs in a subprocess"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "CLOSED IN THIS STAGE - it had no check in the 48-check list. test_every_compiled_query_carries_an_explicit_order_by reassembles each f-string query from its AST fragments and asserts each of the five carries ORDER BY individually; counting SELECTs against ORDER BYs would not do, since two clauses in one query and none in another gives the same totals. NEGATIVE CONTROL test_the_order_by_sweep_detects_a_planted_query - needed because the naive Constant sweep reported all four templated queries as missing their ORDER BY (an f-string is split at every placeholder), and a sweep that reassembles wrongly passes while checking nothing"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_edge_sequences_are_identical_across_runs_and_a_fresh_interpreter: two in-process resolutions compared for equality, then a subprocess resolution compared on end node and joined edge sequence. Its docstring records that rdflib's SPARQL order was measured STABLE (1 ordering in 30 runs), so nobody later cites this test as evidence of observed instability"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_every_graph_path_carries_its_identifier_endpoints_and_ordered_edges"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_every_absence_finding_carries_a_resolvable_graph_path, asserting the identifier names the relation, the cohort and the accountable party"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_every_policy_citation_has_four_fields_and_a_span_in_the_document plus its negative control test_a_citation_whose_span_is_absent_is_rejected"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "meaninggate/ontology/__init__.py",
+      "evidence": "tests/ontology/test_boundaries.py",
+      "notes": "test_no_module_reaches_the_column_register walks the transitive closure rooted at EVERY module in the unit (not just gate.py) and asserts meaninggate.synthetic_data.column_register is absent. The FULL property needs U6 to exist as a walk target; this is the half assertable today, and logical-components.md records the other half as U6's"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/__init__.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "test_no_graph_store_client_is_importable, both as an AST scan and as a requirements.txt assertion"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "tests/ontology/_support.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_every_gate_fixture_uses_a_small_world asserts SMALL_WORLD_CLAIMS <= GATE_WORLD_CEILING and AST-walks this module's own clean_world/world_with calls for a missing claim_count. The AST form replaced a substring search that matched its OWN assertion line - the second time the project hit that self-referential trap. Measured: ~9.0 s per gate run at 1,200 claims versus roughly 148 s at the 20,000-claim default, and VC-4 needs four runs. A slow suite gets trimmed rather than the world, which is the wrong thing to give way"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "tests/ontology/_support.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "MEASURED, and the requirement's own prose was wrong: it cited '~1 s' for the slowest synthetic-data test, which actually takes 7.48 s. The ontology suite runs in ~33 s, so the real ratio is well inside an order of magnitude - better than the requirement claimed - but only because NFR9.2 bounds the gate's world to 300 claims. The correction is carried in code-summary.md because the requirement artifact is frozen"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "pyproject.toml",
+      "evidence": "tests/test_packaging.py",
+      "notes": "pyproject.toml declares requires-python = \">=3.11\" and tests/test_packaging.py::test_interpreter_floor asserts it (packaging unit). Nothing in this unit uses syntax or stdlib API above the floor; importlib.resources.files is 3.9+, StrEnum is 3.11, PEP 562 module __getattr__ is 3.7. mypy runs against the project's Python 3.12.13 venv with that floor configured"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "requirements.txt",
+      "evidence": "tests/test_packaging.py",
+      "notes": "requirements.txt pins rdflib==7.6.0, pyshacl==0.40.1 and owlrl==7.6.2 exactly, plus pyparsing==3.3.3 which BR2.5 now depends on directly. tests/test_packaging.py::test_requirements_is_fully_pinned asserts every line is an exact pin (packaging unit). All four were installed and executed in this venv, so their reality is evidenced rather than assumed (project rule: never declare an unverified package)"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/materialise.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "The CHECKABLE half is asserted; DC-1 itself holds on discipline, since all three mechanical enforcement options were declined upstream and no check detects PHI entered by hand. test_materialisation_is_the_only_route_into_the_graph asserts materialise() takes a world and no path, imports synthetic_data.records, does no file I/O, and reaches no network or graph-store package. The module docstring states the limit explicitly rather than implying full coverage"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "test_no_url_literal_reaches_graph_parse is a HEURISTIC and says so: an AST scan catches a literal argument, not a variable one, and deciding whether a variable reaching Graph.parse holds a package resource or a remote URL needs data-flow analysis. It asserts seen_any_url_literal so a green result cannot mean the scan matched nothing. What closes the gap is structural (cicd-pipeline A6): test_the_shapes_file_is_loaded_as_a_package_resource asserts importlib.resources, and check 48 independently bars every network import, so a URL could not be fetched even if constructed"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/materialise.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "test_no_module_opens_a_file_for_writing - HEURISTIC, literal modes and serialize(destination=) only, and says so. This unit writes no file at all, a stronger position than synthetic-data's, which has a disposable warehouse file"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "test_quoted_policy_text_traces_to_a_generated_document asserts every mg:documentBody literal in the graph is one of the generator's own body_text values, AND that the citation's quoted span is a substring of one of them. Because materialisation is the single entry point, a real payor document has no route in"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "tests/ontology/_support.py",
+      "evidence": "tests/ontology/test_determinism.py",
+      "notes": "Every test module builds its own world from its own module-scoped fixtures; test_a_complete_cohort_yields_no_finding COPIES the shared graph rather than mutating it. Nothing depends on being first to materialise. Cross-process checks use run_python with an explicit env, so a fresh interpreter gets a fresh random stream - the team rule written because the reference spike seeds the global RNG at import"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/__init__.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "test_no_sdk_credential_or_network_import AST-scans for boto3, botocore, socket, urllib, requests, http, httpx and ftplib. Trivially true today and asserted precisely because the trivial case is where an accidental import would hide - and because it is what makes NFR12.2's heuristic sufficient: rdflib WILL resolve a URL if handed one"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "CLOSED IN THIS STAGE - it had no check in the 48-check list. _progress existed, was never called by a test, and has an ImportError fallback that degrades to SILENCE, so a broken renderer would have produced no output and no failure. test_a_slow_gate_reports_progress_at_its_stage_boundaries asserts the three stage-boundary messages with report_progress=True, and NEGATIVE CONTROL test_progress_is_silent_by_default asserts nothing is printed otherwise - without which the first test passes against a gate that prints unconditionally, making every other test noisy and polluting U9's CLI output"
+    },
+    {
+      "id": "NFR16.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_every_shape_is_a_named_node_shape and test_no_shape_uses_a_top_level_sh_property, with NEGATIVE CONTROL test_a_blank_node_shape_is_detected_as_such. Measured at nfr-requirements and unchanged: a top-level sh:property reports sh:sourceShape as a blank node (blank_sourceShapes=1, named=[]); a node-level constraint reports the IRI. This is what makes C10 satisfiable at all - a blank node identifier is not a name"
+    },
+    {
+      "id": "NFR16.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "Behavioural, as BR2.12: proved by test_clean_data_is_accepted, with check 1's P2 as the executable evidence that the inverted form flags every in-span claim while all three rejection tests still pass. Re-run against the final shapes.ttl: exit 0"
+    },
+    {
+      "id": "NFR16.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_a_validation_error_is_never_conformant_and_never_zero_exit over all three broken fixtures; test_no_broad_except_wraps_the_validation_call with its planted-handler control; three named exception types from three libraries, asserted distinct. OPEN: a fourth mode (an undeclared prefix surfacing as bare Exception from inside pyshacl) cannot be named without the broad except BR2.3 forbids. BR2.3 is the more important rule, and the load-time pre-parse makes the mode unreachable for our own shapes file. Recorded in code-summary.md"
+    },
+    {
+      "id": "NFR16.4",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_each_violation_shape_is_rejected_and_named (parametrised, three independent cases) plus test_each_reported_focus_node_matches_the_injectors_record, which compares against the INJECTOR's oracle and never against the gate's own view of itself - using the gate to certify its own fixture is the circularity BR3.3 forbids. test_clean_data_is_accepted is the paired control for all of them"
+    },
+    {
+      "id": "AC3.3.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_each_violation_shape_is_rejected_and_named[denied_line_without_reason_code] - a PARAMETRISED case with its own failure, so this criterion cannot be satisfied by a gate that detects only one of the three. Asserts the outcome kind, exit status 1, violated_shape_names == ('denied_line_without_reason_code',) exactly, and violation_count == 1"
+    },
+    {
+      "id": "AC3.3.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_each_violation_shape_is_rejected_and_named[patient_responsibility_typed_as_denial], independently parametrised as above"
+    },
+    {
+      "id": "AC3.3.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_each_violation_shape_is_rejected_and_named[service_date_outside_coverage_span], independently parametrised as above. This is the one shape needing sh:sparql (BR2.7), and the only one whose clean fixture previously contained the violation by accident - service dates are now drawn inside the member's coverage window, a defect the clean control caught"
+    },
+    {
+      "id": "AC3.3.4",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_clean_data_is_accepted. THE control that matters most: a gate rejecting everything satisfies AC3.3.1-AC3.3.3 and is useless, and the inverted sh:not formulation did exactly that (2,000 of 2,000 clean claims). Check 1's P2 is the executable evidence"
+    },
+    {
+      "id": "AC3.3.5",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_an_unparseable_shapes_file_yields_a_validation_error, test_invalid_shacl_yields_a_validation_error and test_an_invalid_select_body_yields_a_validation_error_naming_the_shape - three fixtures, three libraries. AC3.3.5 as written exercises only the first; the other two were added because a shapes file usually parses, making them the more likely defects in practice"
+    },
+    {
+      "id": "AC3.3.6",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_each_reported_focus_node_matches_the_injectors_record (compared against the INJECTOR's oracle, never the gate's own view of itself) and test_exactly_one_violation_per_dirty_world"
+    },
+    {
+      "id": "AC7.2.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/model.py",
+      "evidence": "tests/ontology/test_model.py",
+      "notes": "test_all_four_model_parts_load asserts model_part_errors() == (), all 9 formal classes typed as owl:Class, at least one semantic role triple and at least one terminology mapping. Kept SEPARATE from test_the_disjointness_axiom_is_present_and_mutual because 'the axiom exists' and 'the model loads' are different failures and one combined assertion would let either hide behind the other"
+    },
+    {
+      "id": "AC7.2.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_the_disjointness_shape_detects_a_doubly_typed_instance, with NEGATIVE CONTROL test_owlrl_does_not_detect_the_disjointness_violation - which is what proves the named shape rather than an enabled reasoner is doing the work"
+    },
+    {
+      "id": "AC7.3.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_line_to_reason_code_to_governing_policy_traverses walks claim line to reason-code term to governing policy, possible only because semantic_role is DATA on the term (BR1.6)"
+    },
+    {
+      "id": "AC7.3.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_the_absence_is_returned_as_a_finding with NEGATIVE CONTROL test_a_complete_cohort_yields_no_finding - built by giving every expecting health system a submitted request, so the graph is genuinely complete rather than merely empty"
+    },
+    {
+      "id": "AC7.3.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_the_root_cause_names_the_missing_notification asserts 'notification' is in the conclusion, 'provider' is NOT, and the accountable party is genuinely absent from the cohort"
+    },
+    {
+      "id": "AC7.3.4",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "test_provider_rolls_up_to_its_parent_health_system. The many-to-one the warehouse deliberately cannot express (U3's BR4.7)"
+    },
+    {
+      "id": "AC7.3.5",
+      "status": "N/A",
+      "target": "owned by synthetic-data (U3) as BR4.7; carried from functional-design as N/A",
+      "notes": "Carried from functional-design, where it was corrected from a premature OK to N/A: the three withheld facts are U3's BR4.7 and the criterion is about the WAREHOUSE lacking the columns, not about this unit. materialise() asserts the three facts are withheld, so nothing here reintroduces them"
+    },
+    {
+      "id": "AC7.3.6",
+      "status": "OK",
+      "target": "meaninggate/ontology/__init__.py",
+      "evidence": "tests/ontology/test_confidentiality.py",
+      "notes": "test_no_graph_store_client_is_importable, as both an AST scan over every module and a requirements.txt assertion, so no future module could reach a client either"
+    },
+    {
+      "id": "AC7.3.7",
+      "status": "Deferred",
+      "target": "DISCHARGED by unit runner's build-and-test loop-back 1, step 53: meaninggate/harnesses/ungoverned.py BEST_EFFORT_ABSENCE_QUERY and run_best_effort_absence_query, shown by the runner's governed section",
+      "notes": "Deferred here and no longer owed. The warehouse-only best-effort query at the same question was handed to the harnesses unit (U6) and was still unimplemented when build-and-test run 1 measured cross-unit coverage. The human decided on 2026-10-01 that loop-back 1 implements it; see unit runner's traceability for AC7.3.7 and its two tests. NFR4.4's register-unreachability assertion still means nothing in this unit can shortcut it"
+    },
+    {
+      "id": "AC8.2.1",
+      "status": "Deferred",
+      "target": "owned by the harnesses and CLI units (U6/U9)",
+      "notes": "Belongs to U6/U9 (the harnesses and the CLI contrast). Carried forward from functional-design unchanged; this unit supplies the enumerated traversal surface it will call"
+    },
+    {
+      "id": "AC8.2.2",
+      "status": "Deferred",
+      "target": "owned by the harnesses and CLI units (U6/U9)",
+      "notes": "Belongs to U6/U9. This unit supplies the AbsenceFinding graph path (BR3.3) and the four-part PolicyCitation (BR3.6) the criterion will present"
+    },
+    {
+      "id": "AC8.2.3",
+      "status": "Deferred",
+      "target": "owned by the harnesses and CLI units (U6/U9)",
+      "notes": "Belongs to U6/U9. This unit supplies the governed surface with no free-text parameter (BR1.5, BR3.1), which is what makes the criterion satisfiable there"
+    },
+    {
+      "id": "AC9.4.1",
+      "status": "Deferred",
+      "target": "OWED; the gate register is not produced in this stage",
+      "notes": "OWED, and explicitly carried into and out of this stage: the gate register is not produced here. The gate's behaviour it will record IS proved - four named shapes, three violation names, both directions asserted - so the register is a presentation artifact rather than an unverified claim"
+    },
+    {
+      "id": "AC9.4.2",
+      "status": "Deferred",
+      "target": "OWED; the gate register is not produced in this stage",
+      "notes": "OWED alongside AC9.4.1. The three-outcome contract and the never-conformant-on-error property it will record are proved by test_the_three_outcomes_are_distinguishable_without_isinstance and test_a_validation_error_is_never_conformant_and_never_zero_exit"
+    },
+    {
+      "id": "AC9.7.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/terms.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_shape_names_match_the_injectors_vocabulary asserts SET EQUALITY between ViolationShapeName and synthetic_data's ViolationShape"
+    },
+    {
+      "id": "AC9.7.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/gate.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_each_reported_focus_node_matches_the_injectors_record - the gate's reported focus node against the injector's own record, which is the non-circular direction BR3.3 requires"
+    },
+    {
+      "id": "AC9.7.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/terms.py",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "test_three_violation_shape_names_and_four_named_shapes asserts the three-member enum, the four named shapes, that the named set is exactly the three plus the disjointness shape, and that the disjointness shape is NOT an enum member"
+    },
+    {
+      "id": "BR1.11",
+      "status": "OK",
+      "target": "meaninggate/ontology/shapes.ttl",
+      "evidence": "tests/ontology/test_gate.py",
+      "notes": "U3's rule, FORMALISED here as BR1.1's owl:disjointWith axiom in both directions (test_the_disjointness_axiom_is_present_and_mutual) and ENFORCED by the named rejection_typed_as_denial shape, because owlrl was measured not to enforce the axiom (test_owlrl_does_not_detect_the_disjointness_violation)"
+    },
+    {
+      "id": "BR4.7",
+      "status": "OK",
+      "target": "meaninggate/ontology/materialise.py",
+      "evidence": "tests/ontology/test_traversal.py",
+      "notes": "U3's rule, RELIED ON here rather than reimplemented: the warehouse holds no column for the three facts the graph concludes from, so materialise() asserts those three facts are withheld from the warehouse and present only in the graph. That assertion is what makes AC7.3.4's rollup and AC7.3.2's absence inference genuine graph capabilities rather than restatements of a column"
+    }
+  ]
+}

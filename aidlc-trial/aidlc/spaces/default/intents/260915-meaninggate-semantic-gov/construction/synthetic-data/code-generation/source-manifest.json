@@ -1,0 +1,27 @@
+{
+  "stage": "code-generation",
+  "unit": "synthetic-data",
+  "version": 1,
+  "writes": [
+    { "path": "meaninggate/synthetic_data/__init__.py" },
+    { "path": "meaninggate/synthetic_data/records.py" },
+    { "path": "meaninggate/synthetic_data/parameters.py" },
+    { "path": "meaninggate/synthetic_data/seeding.py" },
+    { "path": "meaninggate/synthetic_data/names.py" },
+    { "path": "meaninggate/synthetic_data/eligibility.py" },
+    { "path": "meaninggate/synthetic_data/manifest.py" },
+    { "path": "meaninggate/synthetic_data/generator.py" },
+    { "path": "meaninggate/synthetic_data/violations.py" },
+    { "path": "meaninggate/synthetic_data/warehouse.py" },
+    { "path": "meaninggate/synthetic_data/column_register.py" },
+    { "path": "tests/synthetic_data/__init__.py" },
+    { "path": "tests/synthetic_data/_u4_support.py" },
+    { "path": "tests/synthetic_data/test_determinism.py" },
+    { "path": "tests/synthetic_data/test_manifest.py" },
+    { "path": "tests/synthetic_data/test_world.py" },
+    { "path": "tests/synthetic_data/test_violations.py" },
+    { "path": "tests/synthetic_data/test_warehouse.py" },
+    { "path": "tests/synthetic_data/test_confinement.py" },
+    { "path": "pyproject.toml" }
+  ]
+}

@@ -1,0 +1,48 @@
+# MeaningGate - exact pins for every dependency, direct and transitive.
+#
+# TC-2 requires every dependency pinned to an exact version. TC-7 requires
+# byte-identical reruns and LC-2 requires a clean clone to behave the same on
+# someone else's machine - so a direct-only manifest is not enough: a transitive
+# package is free to change between two clones and nothing records that it did.
+#
+# THIS IS NOT HYPOTHETICAL. While this project was being built, `wcwidth`
+# resolved to 0.8.4, then 0.8.5, then 0.9.0 across three clean-environment
+# freezes ON THE SAME DAY. A direct-only pin would have recorded none of it.
+#
+# Frozen on: Linux, CPython 3.12.13, and regenerated and verified on CPython
+# 3.11.15 as well. Regenerate on BOTH interpreters: a 3.12-only freeze drops
+# importlib_metadata and zipp, which pyshacl pulls in below Python 3.12, so a
+# 3.11 clone would install two unpinned distributions. Not verified on any
+# other platform. Regenerate ONLY in a clean virtual environment - regenerating
+# where anything else is installed silently widens the lock.
+#
+# Seven direct dependencies; twenty-two transitive.
+ast_serialize==0.11.2
+boto3==1.42.3
+botocore==1.42.97
+duckdb==1.5.5
+html5rdf==1.2.1
+importlib_metadata==9.0.1
+iniconfig==2.3.0
+jmespath==1.1.0
+librt==0.15.0
+mypy==2.3.1
+mypy_extensions==1.1.0
+owlrl==7.6.2
+packaging==26.3
+pathspec==1.1.1
+pluggy==1.6.0
+prettytable==3.18.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pyshacl==0.40.1
+pytest==9.1.1
+python-dateutil==2.9.0.post0
+rdflib==7.6.0
+ruff==0.16.8
+s3transfer==0.16.1
+six==1.17.0
+typing_extensions==4.16.0
+urllib3==2.8.0
+wcwidth==0.9.0
+zipp==4.1.0

@@ -1,0 +1,116 @@
+{
+  "stage": "code-generation",
+  "unit": "foundations",
+  "upstream_ids": [
+    "NFR6.1", "NFR6.2", "NFR6.3",
+    "NFR8.1", "NFR8.2", "NFR8.3", "NFR8.4",
+    "NFR10.1", "NFR11.1",
+    "NFR12.1", "NFR12.2", "NFR12.3", "NFR12.4", "NFR12.5", "NFR12.6", "NFR12.7", "NFR12.8",
+    "NFR14.1", "NFR14.2", "NFR14.3", "NFR14.4",
+    "NFR15.1",
+    "BR1.1", "BR1.2", "BR1.3", "BR1.4", "BR1.5", "BR1.6", "BR1.7", "BR1.8", "BR1.9",
+    "BR1.10", "BR1.11", "BR1.12", "BR1.13", "BR1.14",
+    "BR2.1", "BR2.2", "BR2.3", "BR2.4", "BR2.5", "BR2.6", "BR2.7", "BR2.8",
+    "BR3.1", "BR3.2", "BR3.3", "BR3.4", "BR3.5", "BR3.6", "BR3.7", "BR3.8"
+  ],
+  "coverage": [
+    { "id": "NFR6.1", "status": "OK", "target": "model_client.BOTOCORE_RETRY_CONFIG + the retry loop in ModelClient.invoke; tests test_resolved_total_max_attempts_is_exactly_one, test_two_throttles_then_success_yields_one_iteration_with_two_retries" },
+    { "id": "NFR6.2", "status": "OK", "target": "RunRecordStore.append_iteration duplicate refusal; tests test_duplicate_provider_request_identifier_is_refused + negative control test_distinct_provider_request_identifiers_are_accepted" },
+    { "id": "NFR6.3", "status": "OK", "target": "ModelClient._to_response raises MissingProviderRequestIdentifier; test_a_response_without_a_provider_request_identifier_is_an_error" },
+    { "id": "NFR8.1", "status": "OK", "target": "lazy _resolve_transport, boto3 imported inside _build_bedrock_transport; test_importing_every_module_reads_no_credential_and_builds_no_client (subprocess, poisoned chain)" },
+    { "id": "NFR8.2", "status": "OK", "target": "no credential literal and no repository-local credential read anywhere in the unit; covered by the same subprocess test plus packaging's credential-shaped-string scan" },
+    { "id": "NFR8.3", "status": "OK", "target": "the whole suite: 54 tests, zero network calls, zero credentials. The transport is injected in every retry test; only offline client construction touches boto3." },
+    { "id": "NFR8.4", "status": "GAP", "target": "No code path depends on administrative reach, but least privilege is a property of the operator's IAM principal and cannot be asserted from inside this unit. Unchanged from the infrastructure-design assessment.", "notes": "Addendum, build-and-test gate revision 2 (2026-10-06, step 87): status corrected from the invalid value `PARTIAL`, which is outside the closed set OK|GAP|ORPHAN|Deferred|N/A and so made this security NFR invisible to the traceability sensor. NFR8.4's pass criterion is a conjunction: the documented prerequisite NAMES `bedrock:InvokeModel` and the region, AND claims nothing broader. Measured at this revision rather than assumed: `grep -rn InvokeModel README.md tests meaninggate` returns nothing, and README.md:20 documents the prerequisite as 'access to the model in Bedrock', with the region carried separately as MEANINGGATE_MODEL_REGION. The second conjunct holds - nothing claims administrative reach - and the first does not. A conjunctive criterion with one unsatisfied conjunct is not covered, which is the reading unit synthetic-data's BR4.3 row already took. GAP and not N/A: the criterion binds a document this project owns, so it is satisfiable here and simply is not satisfied. GAP and not Deferred: no unit has taken it on." },
+    { "id": "NFR10.1", "status": "OK", "target": "no syntax or stdlib API above the 3.11 floor; mypy runs at python_version 3.12 and the suite passes under 3.12.13" },
+    { "id": "NFR11.1", "status": "OK", "target": "requirements.txt unchanged - this unit declares no new dependency. pyproject.toml gained only a scoped mypy override, which adds no distribution." },
+    { "id": "NFR12.1", "status": "GAP", "target": "DC-1 holds on discipline alone. No code detects a PHI/PII breach and none is proposed; all three mechanical enforcement options were declined upstream (unit-of-work A7). Recorded as a GAP rather than dressed as covered." },
+    { "id": "NFR12.2", "status": "OK", "target": "run_record._iteration_line explicit field-by-field builder; tests test_iteration_line_key_set_is_exactly_the_closed_set + NEGATIVE CONTROL test_extra_attribute_on_the_source_produces_no_extra_key" },
+    { "id": "NFR12.3", "status": "OK", "target": "model_client.fatal_message takes only (error_class, model_identifier, region) - the exception is not in scope; test_fatal_message_names_the_model_and_region_and_nothing_else asserts a sentinel is absent" },
+    { "id": "NFR12.4", "status": "OK", "target": "satisfied by NFR12.2's whitelist being the reason the record is safe to publish; packaging's test_gitignore_does_not_hide_the_evidence keeps it visible" },
+    { "id": "NFR12.5", "status": "GAP", "target": "The unit opens exactly one file for writing (RunRecordStore._append) and every test writes to tmp_path, but no assertion proves the NEGATIVE that no other write-mode open exists. Unchanged from infrastructure-design; a source scan would close it.", "notes": "Addendum, build-and-test gate revision 2 (2026-10-06, step 87): status corrected from the invalid value `PARTIAL`. GAP and not OK: the unit opens exactly one file for writing (RunRecordStore._append) and every test writes under tmp_path, and NOTHING asserts the negative. A scan that would close it exists - tests/verification/test_structure.py::test_no_file_write, with five planted positive controls - but it iterates the VERIFICATION module set only, so `meaninggate/foundations/` lies outside the tree it walks: re-checked at this revision rather than inherited. GAP and not Deferred: no unit has taken widening that scan on." },
+    { "id": "NFR12.6", "status": "OK", "target": "temperature carried as str throughout; test_no_json_float_is_written scans a produced record for float-typed values" },
+    { "id": "NFR12.7", "status": "OK", "target": "RunRecordStore.read fixed-order validation with four typed exceptions; four INDEPENDENT tests (absent, unparseable, truncated, version mismatch)" },
+    { "id": "NFR12.8", "status": "OK", "target": "no database driver imported; test_no_database_driver_is_reachable walks the full AST including function-local imports" },
+    { "id": "NFR14.1", "status": "OK", "target": "output_vocabulary.assert_ascii; test_every_output_character_ordinal_is_below_128 over every renderer, plus NEGATIVE CONTROL test_assert_ascii_rejects_a_non_ascii_character" },
+    { "id": "NFR14.2", "status": "OK", "target": "output_vocabulary.neutralise then assert_ascii, in that order, inside render_untrusted; NEGATIVE CONTROL test_neutralisation_runs_before_the_ascii_assertion proves the ordering with an ESC-only fixture" },
+    { "id": "NFR14.3", "status": "OK", "target": "three separate tests, one per outside source: ungoverned answer, authored SQL, provider error text" },
+    { "id": "NFR14.4", "status": "OK", "target": "output_vocabulary imports only os, sys, dataclasses, enum; test_no_third_party_package_in_a_rendering_module checks each root against sys.stdlib_module_names" },
+    { "id": "NFR15.1", "status": "OK", "target": "resolve_terminal_capability returns both colour_supported and progress_updates_in_place from one decision; test_terminal_capability_resolves_four_contexts (5 parametrised rows) and test_both_output_paths_behave" },
+
+    { "id": "BR1.1", "status": "OK", "target": "RunRecordStore._append opens in append mode only; no seek, no truncate, no rewrite path exists" },
+    { "id": "BR1.2", "status": "OK", "target": "_check_envelope validates schema_version and record_kind on every line; test_read_fails_on_a_schema_version_mismatch" },
+    { "id": "BR1.3", "status": "OK", "target": "duplicate refusal at the write path AND on read; two tests plus a negative control" },
+    { "id": "BR1.4", "status": "OK", "target": "the retry loop increments retry_attempts and never mints a second iteration; test asserts len(iterations) == 1 with retry_attempts == 2" },
+    { "id": "BR1.5", "status": "OK", "target": "ModelClient.invoke_and_record appends an error iteration then re-raises; test_a_failed_call_is_recorded_as_an_error_outcome. ADDED THIS PASS - see the note below, it had neither test nor implementation before." },
+    { "id": "BR1.6", "status": "OK", "target": "ReadRunRecord.successful_iteration_count and error_outcome_count; test_error_outcomes_are_distinguishable_from_successes" },
+    { "id": "BR1.7", "status": "OK", "target": "close_run appends a terminal record; test_a_crashed_run_is_well_formed_and_incomplete asserts the absence is a signal rather than corruption" },
+    { "id": "BR1.8", "status": "OK", "target": "expected_model_call_count on the header, checked by completed_run_invariant_errors; test_command_name_selects_the_completed_run_invariants" },
+    { "id": "BR1.9", "status": "OK", "target": "completed_run_invariant_errors branches on command_name; open_run refuses MODEL_FREE outright (test_model_free_writes_no_record_at_all)" },
+    { "id": "BR1.10", "status": "OK", "target": "no float reaches the serializer; test_no_json_float_is_written" },
+    { "id": "BR1.11", "status": "OK", "target": "authored_query_text on RunIteration, set for ungoverned iterations; carried through the serializer and the reader" },
+    { "id": "BR1.12", "status": "OK", "target": "_header_line writes seed, question_text, model_identifier, temperature; exercised by every store test via open_run" },
+    { "id": "BR1.13", "status": "OK", "target": "append_iteration rejects an iteration whose model or temperature differs from the header; test_an_iteration_may_not_differ_from_the_header_model. Was unchecked at infrastructure-design (review R-04) and is now covered." },
+    { "id": "BR1.14", "status": "N/A", "target": "Replay cache. OQ4 is open and no cache exists, so there is nothing to implement or test. The rule states the checkable form IF one is ever built." },
+
+    { "id": "BR2.1", "status": "OK", "target": "FATAL_ERROR_CLASSES short-circuits the retry loop; fatal_message names model and region; tests test_fatal_classes_do_not_retry and the sentinel test" },
+    { "id": "BR2.2", "status": "OK", "target": "retryable classes retry with exponential backoff and increment retry_attempts, which is recorded on both the success and failure branches" },
+    { "id": "BR2.3", "status": "OK", "target": "ModelClient.invoke has exactly two terminal branches - a real response or a raise. test_no_canned_answer_path_exists. Note _build_bedrock_transport raises NotImplementedError rather than returning a substitute (A2 of code-summary)." },
+    { "id": "BR2.4", "status": "OK", "target": "invoke() takes no model or temperature parameter; test_no_caller_may_override_the_model_or_temperature asserts the signature is exactly {self, prompt, tools}" },
+    { "id": "BR2.5", "status": "OK", "target": "_to_response requires the provider's identifier and raises without it; ModelResponse carries it to the record" },
+    { "id": "BR2.6", "status": "OK", "target": "no module-level client or credential read; boto3 imported inside the builder function; subprocess test with poisoned chain" },
+    { "id": "BR2.7", "status": "OK", "target": "temperature is str on the configuration, the response and the record; compared for exact equality by BR1.13's check" },
+    { "id": "BR2.8", "status": "OK", "target": "credentials resolved only by boto3's default chain; no credential literal in the unit" },
+
+    { "id": "BR3.1", "status": "OK", "target": "render_token pads to TOKEN_WIDTH 8, left-aligned, four tokens only; test_four_tokens_render_as_fixed_width_words" },
+    { "id": "BR3.2", "status": "OK", "target": "derive_check_state is not a boolean reduction; three tests drive the derivation (verdictless -> REPORTED, could-not-run -> SKIPPED, pass/fail). REVISED THIS PASS per infrastructure-design review R-01, which showed the planned check tested the wrong property." },
+    { "id": "BR3.3", "status": "OK", "target": "assert_ascii, with the control-character clause NFR14.2 adds. The rule text in the frozen rules.md still lacks that clause - carried as a correction, implemented regardless." },
+    { "id": "BR3.4", "status": "OK", "target": "every token carries a non_colour_equivalent and renders as a word; test_stripping_colour_leaves_every_meaning_in_words" },
+    { "id": "BR3.5", "status": "OK", "target": "resolve_terminal_capability: one decision, two behaviours, four contexts; 5 parametrised rows including the NO_COLOR-but-attached case a boolean gets wrong" },
+    { "id": "BR3.6", "status": "OK", "target": "render_undefined returns words; test_an_undefined_value_renders_as_words asserts it is not blank, dash, zero or symbol" },
+    { "id": "BR3.7", "status": "OK", "target": "render_histogram handles a single bucket and an all-zero distribution without dividing by zero; two tests" },
+    { "id": "BR3.8", "status": "OK", "target": "output_vocabulary holds no section knowledge and imports neither sibling; test_output_vocabulary_imports_neither_sibling" }
+  ],
+  "review_findings_applied": [
+    {
+      "id": "R-03",
+      "severity": "Major",
+      "source": "infrastructure-design adversarial review",
+      "finding": "BR1.5 had no check in the 24-item list and no acknowledged gap.",
+      "what_it_actually_exposed": "Not just a missing test. ModelClient.invoke raised on failure and recorded nothing, so BR1.5 had NO IMPLEMENTATION either. The planned test set would have gone green over a client that silently discarded every failed iteration - the exact bias VC-5 and VC-7 exist to prevent.",
+      "fix": "Added ModelClient.invoke_and_record implementing W2 step 7: both terminal branches reach the record, the error iteration carries its error_class and observed retry_attempts, then the exception re-raises. Test: test_a_failed_call_is_recorded_as_an_error_outcome."
+    },
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "source": "infrastructure-design adversarial review",
+      "finding": "Check 23 asserted the four CheckState values are 'constructible and distinct', which stays true under a boolean-reducing implementation because nothing removes values from an enum.",
+      "fix": "Replaced with three tests that drive derive_check_state: a verdictless measurement must yield REPORTED, a check that could not run must yield SKIPPED, and pass/fail still separate. Those are the assertions a boolean implementation fails."
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "source": "infrastructure-design adversarial review",
+      "finding": "'Check 21's second direction' was counted as a negative control; testing a second correct mode is a positive test.",
+      "fix": "Accepted. The implemented suite has five genuine negative controls (extra-attribute leak, distinct-identifier acceptance, ESC ordering, non-ASCII rejection, and the duplicate-gate control), so the corrected count is stated in code-summary.md rather than the disputed four."
+    },
+    {
+      "id": "R-04",
+      "severity": "Minor",
+      "source": "infrastructure-design adversarial review",
+      "finding": "Several BR1.x rules were cited as sources but left unchecked without the disclosure given to NFR12.1 - BR1.13 most significantly.",
+      "fix": "BR1.7, BR1.9, BR1.12 and BR1.13 now all have tests. BR1.14 is the only N/A and says why (OQ4 open, no cache exists)."
+    },
+    {
+      "id": "R-05",
+      "severity": "Minor",
+      "source": "infrastructure-design adversarial review",
+      "finding": "NFR8.3's guard criterion was replaced by a by-construction claim without disclosure.",
+      "fix": "PARTIALLY addressed. The subprocess test with a poisoned credential chain is a real guard for import-time construction. A conftest that monkeypatches boto3.client to raise for the whole default suite would be the full guard and is NOT implemented; recorded here as the honest residual rather than claimed."
+    }
+  ],
+  "notes": [
+    "All 22 NFRx.y and all 30 BRx.y that bind this unit are enumerated. Counted from the coverage array at build-and-test gate revision 2 (2026-10-06, step 87): 52 rows - 48 OK, 3 GAP (NFR8.4, NFR12.1, NFR12.5), 1 N/A (BR1.14). Every non-OK row states why. This line previously read '50 OK, 2 PARTIAL (NFR8.4, NFR12.5), 1 GAP, 1 N/A', which was wrong twice over: PARTIAL is not a value in the closed set OK|GAP|ORPHAN|Deferred|N/A, and the four figures summed to 54 against 52 rows. Both halves are now measured rather than restated.",
+    "Two Major review findings were applied as strictly ADDITIVE changes - more implementation and more coverage, nothing weakened - which is why they did not require re-approval of the plan. The plan-approval fingerprint binds code-generation-plan.md and unit-test-instructions.md, both unchanged since approval.",
+    "R-05 is the one finding only partially addressed, and that is stated rather than papered over: the full NFR8.3 guard would be a conftest monkeypatching boto3.client for the entire default suite, and it is not implemented."
+  ]
+}

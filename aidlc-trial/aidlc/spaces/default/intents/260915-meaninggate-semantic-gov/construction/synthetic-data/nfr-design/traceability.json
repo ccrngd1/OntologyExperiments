@@ -1,0 +1,107 @@
+{
+  "stage": "nfr-design",
+  "unit": "synthetic-data",
+  "upstream_ids": [
+    "NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR1.5",
+    "NFR3.1", "NFR3.2", "NFR3.3",
+    "NFR4.1", "NFR4.2", "NFR4.3",
+    "NFR11.1",
+    "NFR12.1", "NFR12.2", "NFR12.3", "NFR12.4", "NFR12.5", "NFR12.6",
+    "NFR12.7", "NFR12.8", "NFR12.9", "NFR12.10", "NFR12.11"
+  ],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "D4's table creation types money columns BIGINT in minor units; a SUM over one is asserted to return an exact integer. Protects TC-7 and VC-2 on the dollar figure, because float addition is not associative and the measured row-ordering instability is what varies the order." },
+    { "id": "NFR1.2", "status": "OK", "target": "D4: the load path issues DDL and a parameterised insert only. No SQL is constructed from row values; a source scan finds no f-string, %, .format or + concatenation building SQL." },
+    { "id": "NFR1.3", "status": "OK", "target": "D3: per-entity random.Random instances seeded from a blake2b derivation. No module-level random call anywhere in the unit." },
+    { "id": "NFR1.4", "status": "OK", "target": "D3 forbids Python's built-in hash() and requires hashlib. VERIFIED BY EXECUTION in seed-stability-verification.py: hash('claim-0001') returned -3172991151209873675 and -794970058434345834 under two PYTHONHASHSEED values; blake2b returned 11635067130330302063 in both." },
+    { "id": "NFR1.5", "status": "OK", "target": "D1 (push accumulator, no clock), D3 (stable sub-seeds) and BR2.5 (logical tick) together. Byte-identical reruns require all three; any one of them missing breaks it." },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "D1 AND D2 together, and neither alone is sufficient. D1 makes the accumulator push-only with no reader, so the manifest cannot be computed FROM the world. D2 forbids the generator importing U5's definitions, so the manifest's numbers are not derived from the same data the semantic layer compiles. Before D2, review finding R-02 showed the stated rules permitted a tautological implementation: BR2.2 constrains the emitter's imports but said nothing about the generator's."
+    },
+    { "id": "NFR3.2", "status": "OK", "target": "D5's whitelist-construction pattern applied to the manifest as well as the schema dump: explicit field-by-field building from a closed set, never asdict() or __dict__. Inherited from foundations' run-record design." },
+    { "id": "NFR3.3", "status": "OK", "target": "Validated on read for internal consistency (unrounded_value == repr(numerator/denominator)) and for COMPLETENESS against the definitions being verified. The completeness half is the one that catches the realistic failure, because adding a definition is additive and fires no schema_version bump." },
+    { "id": "NFR4.1", "status": "OK", "target": "D5: the register lives in a module nothing on the ungoverned path imports, asserted by an import-graph walk mirroring AC9.2.1 in reverse. Enforcement rather than description - components.md places the register inside ClaimWarehouse, whose dependent IS the ungoverned harness." },
+    { "id": "NFR4.2", "status": "OK", "target": "D5: the schema dump is built by explicit construction from a closed four-field set, so no register field can appear. A whitelist fails closed; a filter would fail open on a new field." },
+    { "id": "NFR4.3", "status": "OK", "target": "D5: the same closed field set is names and types only - no metric definition, glossary or descriptive metadata (FR2.3, TC-9, AC6.1.4)." },
+    { "id": "NFR11.1", "status": "OK", "target": "Every design above is satisfied with the standard library plus the already-pinned duckdb. No design decision in this stage introduces a dependency; requirements.txt is unchanged." },
+    {
+      "id": "NFR12.1",
+      "status": "PARTIAL",
+      "target": "D6 makes every GENERATED value safe and the no-external-source property is scannable, but nothing DETECTS real data introduced by hand into a file. All three mechanical enforcement options were declined upstream (unit-of-work A7). Marked PARTIAL rather than OK deliberately: this unit HONOURS DC-1 and does not GUARANTEE it, and recording otherwise would be the most consequential dishonesty available here. CORRECTION to an earlier draft of this note, which claimed foundations marked its equivalent row a GAP and that the two units therefore disagreed: that comparison was across different stages and is not a real inconsistency. foundations' nfr-requirements marks NFR12 OK with eight derived requirements, on the same 'operationalised but not enforced' pattern used here; the GAP in foundations is NFR12.1 in its CODE-GENERATION traceability, where no check exists or was proposed. Both units are coherent and consistent with each other."
+    },
+    { "id": "NFR12.2", "status": "OK", "target": "D6: a recorded synthetic prefix on every member and subscriber identifier, asserted present. AC9.6.1 was rewritten around a recorded prefix precisely because 'does not look real' has no oracle for identifiers with no universal format." },
+    { "id": "NFR12.3", "status": "OK", "target": "D6: NPIs generated with a deliberately wrong Luhn check digit; a real validator rejects all of them. The only value class here that can be checked POSITIVELY against a real standard." },
+    { "id": "NFR12.4", "status": "PARTIAL", "target": "D6 specifies the curated invented-name list and its collision review, but THE LIST DOES NOT EXIST YET and the review is a human judgement of the same kind AC6.1.3 required. The design is complete; the artifact and its sign-off are Code Generation's and the human's. Marked PARTIAL rather than OK because claiming OK for a list that has not been written would be exactly the gap this project keeps catching." },
+    { "id": "NFR12.5", "status": "OK", "target": "Follows structurally from D6: every name and identifier is drawn from an invented vocabulary and no field sources from outside the generator, so there is no path by which a real person's details could appear." },
+    { "id": "NFR12.6", "status": "OK", "target": "D1's accumulator holds integers and decimal strings only; no float is passed to the serializer, so no JSON float is constructible." },
+    { "id": "NFR12.7", "status": "OK", "target": "D4's five settings in a FIXED ORDER with lock_configuration last. The ordering is the design: applied first it would freeze the permissive defaults and silently refuse the rest - a confinement that looks configured and is not." },
+    { "id": "NFR12.8", "status": "OK", "target": "D4: four INDEPENDENT negative assertions, one per escape route (COPY TO, read_csv, glob, INSTALL). A single 'confinement works' test would pass with three routes open." },
+    { "id": "NFR12.9", "status": "OK", "target": "D4: a temp view is created and queried on a confined connection. The counterweight - confinement must not be bought by breaking the demo, since VC-7 needs the ungoverned agent able to work." },
+    { "id": "NFR12.10", "status": "OK", "target": "logical-components.md's runtime-resource table: created per run, discarded after, excluded from version control by packaging's .gitignore at either candidate path." },
+    { "id": "NFR12.11", "status": "OK", "target": "D4, same as NFR1.2: the load path binds every value as a parameter. Stated twice because it is both a determinism property and a security property." }
+  ],
+  "review_findings_addressed": [
+    {
+      "id": "R-02",
+      "severity": "Major",
+      "source": "functional-design adversarial review of this unit",
+      "finding": "functional-spec.md A3 admitted the generator must know U5's six definition membership rules. BR2.2 constrains only the EMITTER's imports, so a Code Generation agent could satisfy every stated rule by importing U5's metric registry and evaluating its definition objects - reducing VC-1's 'two genuinely independent routes' to 'Python evaluation of U5 data agrees with SQL compilation of U5 data'.",
+      "addressed_by": "D2, a three-part hard constraint: the generator evaluates eligibility with its own inline Python logic over records it just created; it imports nothing from U5, asserted by an import-graph walk rooted at the generator as a second root node; and the resulting duplication of the six rules is recorded as deliberate.",
+      "note": "D2 also reconciles an apparent conflict with team.md's one-implementation rule rather than ignoring it. That rule protects the GOVERNED path from divergence a tolerance could absorb; VC-1's diff has no tolerance, so for the ORACLE a second independent implementation is the point. The two rules apply to different sides of the comparison.",
+      "adds_a_negative_control": "Changing one definition's rule in U5 ONLY must produce a non-zero diff. That assertion is the negative control for the whole of VC-1, and it was unwritable before D2."
+    }
+  ],
+  "corrections_owed": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "artifact": "inception/contract-design/contract-summary.md, contract C5",
+      "change": "ViolationFixtureSource.world_with() must return (GeneratedWorld, InjectedViolation), or the Protocol must gain a last_injected_violation() accessor.",
+      "why": "BR3.3 designates InjectedViolation as the non-circular oracle for gate attribution, but C5 returns GeneratedWorld only and C17's GeneratedWorld carries no violation record. U4's gate tests written against C5 alone cannot reach the oracle, so AC9.7.2 could only be satisfied by inspecting the world WITH the gate - the circularity BR3.3 forbids.",
+      "status": "NOT APPLIED - contract-summary.md is review-frozen with a recorded verdict. Recorded here and surfaced in logical-components.md.",
+      "blocks": "U4 (ontology), not this unit. Needs settling before Bolt 5."
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "artifact": "inception/contract-design/contract-summary.md, contract C3 naming_source and the Open Questions table",
+      "change": "Mark OQ1 RESOLVED with the 2026-09-24 sign-off date and close its Open Questions row.",
+      "why": "The functional-design artifacts correctly record the resolution; the contract still says OPEN, so a reader of the contract alone sees a contradiction.",
+      "status": "NOT APPLIED - frozen upstream."
+    },
+    {
+      "id": "R-01 (nfr-requirements review)",
+      "severity": "Major",
+      "artifact": "construction/synthetic-data/nfr-requirements/traceability.json, coverage row NFR4",
+      "change": "Mark inception NFR4 as N/A (VC-6's four-part provenance belongs to U5) and refile NFR4.1-NFR4.3 under NFR12, where the column register's unreachability from the ungoverned path correctly belongs.",
+      "why": "Inception NFR4 is auditability - '100% of governed prose claims resolve to a metric version, a graph path, a policy citation, and a lineage identifier' (VC-6). NFR4.1-NFR4.3 test the register's unreachability, which protects VC-7 and DC-1, not VC-6. Marking NFR4 OK here could make a system-level audit believe VC-6 coverage exists in this unit and lead U5 to under-specify it.",
+      "status": "NOT APPLIED - nfr-requirements is now review-frozen with a recorded READY verdict. The three requirements are correctly DESIGNED (D5) and correctly traced in THIS stage's coverage; only their inception parent is wrong upstream.",
+      "self_assessment": "This is the SECOND mis-parenting of a derived requirement in this unit's chain. The first was caught before shipping - three input-handling requirements were drafted NFR13.x and re-parented to NFR12.7/NFR6.3/NFR12.8 because inception NFR13 is test independence. The same check was not applied to NFR4. The lesson is that re-parenting one group does not verify the others, and a per-group parent check belongs in the stage's own validation rather than in judgement."
+    },
+    {
+      "id": "R-02 (nfr-requirements review)",
+      "severity": "Minor",
+      "artifact": "construction/synthetic-data/nfr-requirements/security-requirements.md, NFR12.5",
+      "change": "Add an inline note stating NFR12.5 has no independent pass/fail test and is satisfied by the combination of NFR12.1 and NFR12.2-NFR12.4.",
+      "why": "Its criterion reads 'Follows from NFR12.2-NFR12.4' - an argument, not a test. A developer asked to implement its tests has no concrete assertion to target, and the artifact's candour about NFR12.3 being 'the only one strongly checkable' was not carried down to the row itself.",
+      "status": "NOT APPLIED - frozen upstream. Recorded so Code Generation does not hunt for a test that cannot exist."
+    },
+    {
+      "id": "R-04",
+      "severity": "Minor",
+      "artifact": "construction/synthetic-data/functional-design/entities.md, column register row PAT_RESP_AMT",
+      "change": "Reclassify ambiguity_class from meaning-carried-in-values to grain-underspecified.",
+      "why": "Its ambiguity is that CLP05 is claim-level while the column sits at line grain - the same mismatch that classifies CHG_AMT, PD_AMT, SVC_DT and MBR_ID as grain-underspecified. It is not a code-value lookup. The reviewer is right on the substance.",
+      "status": "NOT APPLIED - two reasons. functional-design is review-frozen, AND the human signed off the register as it stands on 2026-09-24; amending a signed-off register needs a fresh sign-off. Flagged for the human rather than quietly corrected.",
+      "needs": "a human decision"
+    }
+  ],
+  "notes": [
+    "Three artifacts apply: synthetic-data is library-kind, so performance-, scalability-, reliability- and observability-design are kind-scoped away and logical-components is included.",
+    "Twenty-three rows: 21 OK, 2 PARTIAL, 0 GAP - counted from the rows, not estimated. The two PARTIAL rows are NFR12.1 (DC-1 honoured by D6 but not detected) and NFR12.4 (the curated invented-name list does not exist yet and its collision review is a human judgement). Each says what is missing rather than implying completeness. An earlier draft of this note claimed '20 OK, 3 PARTIAL', which was the third miscounted summary in this unit's chain; the standing fix is to compute the tally before writing it rather than after.",
+    "NFR12.1 is PARTIAL here where foundations marked its DC-1 row a GAP. The difference is real and is stated in the row: foundations had no design for DC-1 at all, while this unit has D6's three vocabularies, two of which are positively checkable. Neither unit detects hand-introduced real data, so neither claims OK.",
+    "D2 is the most consequential design decision in this unit and it exists because the review attacked the one thing I had hedged about. The functional design said the coupling was 'unavoidable and stated rather than hidden'; the reviewer agreed the independence was sound as designed but showed the specification was not tight enough to survive implementation. That is the difference between an honest caveat and an enforceable constraint."
+  ]
+}

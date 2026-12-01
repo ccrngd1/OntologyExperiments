@@ -1,0 +1,63 @@
+--- RUN --------------------------------------------------------------------
+MeaningGate (provisional working name)
+
+Seed: 7
+Question, verbatim:
+  "What is our first-pass line denial rate for outpatient imaging, what is
+   the allowed-dollar exposure, and what is the root cause?"
+
+Plan: 6 stages, 23 model calls, est. 6-19 min
+  governed harness    3 calls  (3 runs, for reproducibility)
+  ungoverned harness 20 calls  (20 runs, for the distribution)
+Model: global.anthropic.claude-opus-5-5   Temperature: unset   Region: us-east-1
+
+--- PROGRESS ---------------------------------------------------------------
+[1/6] Generating synthetic payor world (seed 7)      done  39,903 lines
+[2/6] Building warehouse                             done  39,903 rows
+[3/6] Validating ontology                            done  0 violations
+[4/6] Governed harness, run 1 of 3                   error
+
+ERROR: the governed answer was rejected at stage 4, the governed harness by
+output check 1: the figure '4.2' has no marker
+
+  The rejected answer was recorded as an error iteration, without its prose.
+    No verification was run.
+
+  Rejected governed prose, not recorded, shown for diagnosis:
+    I can give you the rate and a cause, but not the allowed-dollar
+    exposure: the only dollar measure available is based on charged amounts,
+    not allowed amounts.
+
+    **Rate:** The first-pass line denial rate is 12.6% [1]. This is the
+    governed definition (first_pass_line_denial_rate version 4.2). It leaves
+    out reversals and duplicates and doesn't count patient responsibility as
+    a denial. The metric tool can't filter by service category, so I can't
+    confirm the figure covers outpatient imaging only.
+
+    **Cost:** The closest available measure is dollars_at_risk: $2.1M [2].
+    That is the *charged* amount on first-pass denied lines, not the allowed
+    amount. Allowed dollars would normally be much lower, so treat $2.1M as
+    a ceiling, not as the exposure you asked about. No allowed-dollar
+    measure is available to me, so I can't give that figure. It is subject
+    to the same scope limit as the rate.
+
+    **Cause:** The ontology shows that no authorization request was
+    submitted for the advanced imaging notification cohort, even though this
+    health system's contract requires prior notice. The finding is
+    absence:NC0002, and the accountable party is HS0007 [3]. The policy
+    (document MPD0002, section 2.1) says prior notification is required for
+    advanced imaging procedures. It also says a claim denied with reason
+    code CARC-197 shows that notification was not met (the policy text the
+    tool returned is cut off at that point) [4].
+
+    There's also a citation mismatch to check: the rate and dollar results
+    reference citation:UMP0000:2.1, but the policy search returned
+    citation:UMP0002:2.1. Someone should confirm these are the same policy
+    before this goes further.
+
+    Root cause: Health system HS0007 didn't submit the prior-notification
+    authorization requests its contract requires for advanced imaging
+    procedures, so those lines were denied under CARC-197 [3] [4].
+
+RESULT: the demo could not complete - stage 4, the governed harness stopped
+with an error; see the message above.

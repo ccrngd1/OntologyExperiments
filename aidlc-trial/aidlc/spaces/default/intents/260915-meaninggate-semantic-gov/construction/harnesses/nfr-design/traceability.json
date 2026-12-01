@@ -1,0 +1,267 @@
+{
+  "stage": "nfr-design",
+  "unit": "u6-harnesses",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR6.4",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR7.5",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR9.1",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR12.5",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR14.1",
+    "NFR14.2",
+    "NFR15.1",
+    "NFR15.2",
+    "NFR15.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "SD2"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "SD2"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "SD5"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "SD5"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "SD5"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "SD5"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "SD1, SD5"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "SD4",
+      "notes": "Scan A1, a conservative syntactic approximation over the direct shape, with exactly one allowlisted site: present, which is NFR3.2's rounding-at-presentation mechanism rather than an exception to NFR3.1. A derivation site was added and then withdrawn by human decision at infrastructure-design review iteration 2, because U5 cannot express a prior period and C16 cannot hold a claim built from two records; the governed answer therefore states no difference or share. With it withdrawn, this unit re-derives no numeric value and NFR3.1 holds as written."
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "SD4",
+      "notes": "Back to OK at review iteration 2, because this unit now owns a real check for it. The requirement's check as written compares a claim's unrounded_value against the record's, and frozen C16's GovernedClaim has no such field. V1 check 5 closes the presentation half inside this unit instead: every marked figure in the model-written prose must equal present(record) under one declared rule taken from the approved mockup, and a mismatch is fatal. That is the claim-versus-record comparison no check owned anywhere before. The other half - the unrounded value surviving on the record - is compared against the manifest by U8 for AC7.1.3 to AC7.1.8, which exists as a contract specification and not yet as code."
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "SD4"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "SD4"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "SD4"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "SD4"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "SD4"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "SD6"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "SD5"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "SD6"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "SD6"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "SD6"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "SD10",
+      "notes": "SD10 repairs the verification, which proposed deciding the prohibition partly by reading the unit's own test names. A test's name is not evidence of what it asserts, and that is the substring-over-source-text pattern the project's standards forbid. Decided over assertion expressions instead, with the naming convention kept as a review obligation."
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "SD6"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "SD10"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "SD10"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "SD7"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "SD7"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "SD1, SD7"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "SD7",
+      "notes": "SD7 no longer asserts OQ4 resolved - it is open in six places upstream and AC2.2.8 is conditional on it. What this design guarantees is stronger and independent of that question: no substitution mechanism of any kind is built."
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "SD7"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "SD7",
+      "notes": "SD7 now states the interpreter floor explicitly. The first draft mapped it here without SD7 mentioning it."
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "SD1"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "SD2"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "SD2"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "SD1, SD6, SD9",
+      "notes": "Three-way: SD1 forbids the transport adapter logging anything at all, which is where this lands hardest since it is the one module where a credential, a region and the full prompt meet; SD6 covers the fatal message naming only model and region; SD9 covers progress output. The first draft cited SD6 alone."
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "SD2, SD3"
+    },
+    {
+      "id": "NFR12.5",
+      "status": "Deferred",
+      "target": "SD8 - requirement retained; verification is an opt-in marker-gated observation, with SD3 inbound and SD4 outbound as the standing structural protection",
+      "notes": "Deferred rather than OK, because no standing check remains on the default path. The check as written is vacuous offline - the repo's scripted-transport pattern cannot follow a planted instruction, so the digest is unchanged by construction - and unrunnable on the default path with a live model, where unchanged has no baseline because the prompt differs between runs. What protects the governed answer is the enumerated tool surface inbound and V1 outbound, neither of which the requirement nominates as its verification. The marker is not yet named."
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "SD7"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "SD7"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "SD9"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "SD1"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "SD9"
+    },
+    {
+      "id": "NFR15.2",
+      "status": "OK",
+      "target": "SD9"
+    },
+    {
+      "id": "NFR15.3",
+      "status": "OK",
+      "target": "SD9"
+    }
+  ]
+}

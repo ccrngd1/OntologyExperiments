@@ -1,0 +1,152 @@
+{
+  "stage": "nfr-design",
+  "unit": "u7-refusal-evaluation",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR8.5",
+    "NFR9.1",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR13.1",
+    "NFR14.1",
+    "NFR15.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "SD5 committed digest literal, fresh-interpreter comparison, W1 fails on a stale digest"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "SD4 one temp-file write plus one close_run on the passed store; AST scan"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "SD1 plain loop in question_identifier order; scripted-harness call order"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "SD3 iteration_identifier prefix route against the header"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "SD1 step 3 and SD3: seed parameter compared with header.seed, parameter written"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "SD1: start-time refusal is U9's (owed); U7 contributes the characterisation test"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "SD2 closed classifier table, named except clauses only, unlisted propagates"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "SD4 round-trip test of identifiers and texts"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "SD8 counting check: N questions, exactly N answer() calls; no cache in the unit"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "SD2 no append in this unit; SD8 obligation (4) harness self-appends"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "SD6 scripted GovernedAnswering double inside check 61's child"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "SD6 live_model marker and addopts deselection; collection test"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "SD6 fresh-interpreter import with boto3.client, time.time, datetime.now patched; planted control"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "SD6 fixture under tests/refusal_evaluation/fixtures with fixture- identifier, regenerated-bytes test; U9 half owed"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "SD8 five single-site U6 changes with named check updates and prompt digests"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "SD4 git ls-files lists neither output; ignore check owed to U9"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "SD6 runs inside check 61's child on the project venv"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "SD6 standard library and meaninggate imports only; import-graph walk"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "SD5 W1 rejects NPI, SSN and member-identifier shapes"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "SD4 hand-built payload of C14's fields only; planted credential absent"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "SD2 classifier never reads .prose; AST scan"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "SD5 and SD6: no shared state, scripted doubles; reverse-order run"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "SD7 render_scoring_summary ASCII within 80 columns, split by expectation"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "SD7 per-question stderr line when enabled, silent otherwise; harness progress off (owed)"
+    }
+  ]
+}

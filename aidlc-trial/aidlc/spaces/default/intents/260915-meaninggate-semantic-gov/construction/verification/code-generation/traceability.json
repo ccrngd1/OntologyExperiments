@@ -1,0 +1,1378 @@
+{
+  "stage": "code-generation",
+  "unit": "u8-verification",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.1.4",
+    "AC1.1.5",
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.1.3",
+    "AC3.1.4",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC3.2.3",
+    "AC3.2.4",
+    "AC3.2.5",
+    "AC3.2.6",
+    "AC3.2.7",
+    "AC3.4.1",
+    "AC3.4.2",
+    "AC3.4.3",
+    "AC3.4.4",
+    "AC3.4.5",
+    "AC3.6.1",
+    "AC3.6.2",
+    "AC3.6.3",
+    "AC3.6.4",
+    "AC3.6.5",
+    "AC3.6.6",
+    "AC7.1.12",
+    "AC9.1.1",
+    "AC9.1.2",
+    "AC9.2.1",
+    "AC9.2.2",
+    "AC9.2.3",
+    "AC9.2.4",
+    "AC9.3.1",
+    "AC9.3.2",
+    "AC9.3.3",
+    "AC9.3.4",
+    "AC9.3.5",
+    "AC9.4.1",
+    "AC9.4.2",
+    "AC9.5.1",
+    "AC9.5.2",
+    "AC9.5.3",
+    "AC9.5.4",
+    "AC9.5.5",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR3.5",
+    "NFR3.6",
+    "NFR3.7",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR4.7",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR7.5",
+    "NFR7.6",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR9.4",
+    "NFR9.5",
+    "NFR10.1",
+    "NFR10.2",
+    "NFR11.1",
+    "NFR11.2",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR13.5",
+    "NFR13.6",
+    "NFR13.7",
+    "NFR14.1",
+    "NFR14.2",
+    "NFR15.1",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8",
+    "BR1.9",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR4.5",
+    "BR5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.4",
+    "BR5.5",
+    "BR6.1",
+    "BR6.2",
+    "BR6.3",
+    "BR6.4",
+    "BR6.5",
+    "BR6.6",
+    "BR6.7",
+    "BR6.8",
+    "BR6.9",
+    "BR7.1",
+    "BR7.2",
+    "BR7.3",
+    "BR7.4",
+    "BR7.5",
+    "BR7.6",
+    "BR8.1",
+    "BR8.2",
+    "BR8.3",
+    "BR8.4",
+    "BR8.5",
+    "BR8.6",
+    "BR8.7",
+    "BR8.8",
+    "BR9.1",
+    "BR9.2",
+    "BR9.3",
+    "BR9.4",
+    "BR9.5",
+    "BR9.6",
+    "BR10.1",
+    "BR10.2",
+    "BR11.1",
+    "BR11.2",
+    "BR11.3",
+    "BR11.4",
+    "BR11.5",
+    "BR11.6"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V12, V13"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V14"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V40"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V41, V42"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V43"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V44"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py, tests/verification/test_live.py",
+      "notes": "checks V82, VL1"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/verification/test_correctness.py, tests/verification/test_manifest_identity.py",
+      "notes": "checks V29, V31, V33"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V34"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V35"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_correctness.py, tests/verification/test_structure.py",
+      "notes": "checks V15, V36"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py, tests/verification/test_correctness.py, tests/verification/test_manifest_identity.py",
+      "notes": "checks V32, V37, V84, V86, V87, V88, V89"
+    },
+    {
+      "id": "NFR3.6",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V38"
+    },
+    {
+      "id": "NFR3.7",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V26, V27, V28"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V45"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V39"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/verification/test_records.py",
+      "notes": "checks V52"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/verification/test_records.py",
+      "notes": "checks V52"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks V54"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V65, V67"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_report.py, tests/verification/test_structure.py",
+      "notes": "checks V19, V64, V66"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "checks V48"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "checks V49"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_report.py, tests/verification/test_shape.py",
+      "notes": "checks V50, V70"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V51"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V1, V4, V5"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/verification/test_records.py",
+      "notes": "checks V53"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V58"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V17, V22"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V18"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V61"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V59"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V60"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V62"
+    },
+    {
+      "id": "NFR7.6",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V63"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py",
+      "notes": "checks V76"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py, tests/verification/test_live.py",
+      "notes": "checks V82, VL1"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V24"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V67"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V16"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V7, V8"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V9"
+    },
+    {
+      "id": "NFR9.4",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V67"
+    },
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V3"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py",
+      "notes": "checks V82"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_independence.py, tests/verification/test_reference_pin.py",
+      "notes": "checks V1, V77"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py, whole default selection",
+      "notes": "checks V25, V91"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V8"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_independence.py, tests/verification/test_reference_pin.py",
+      "notes": "checks V8, V81"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V69"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V17"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py",
+      "notes": "checks V79"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py",
+      "notes": "checks V78"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py",
+      "notes": "checks V80"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V6"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V23"
+    },
+    {
+      "id": "NFR13.6",
+      "status": "OK",
+      "target": "tests/verification/negative_control_register.py",
+      "evidence": "tests/verification/test_negative_control_register.py",
+      "notes": "checks V72, V73, V74"
+    },
+    {
+      "id": "NFR13.7",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py",
+      "notes": "checks V77"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V65"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V70"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "meaninggate/verification/verifier.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V83"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V36"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V14"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V38"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py, tests/verification/test_correctness.py, tests/verification/test_manifest_identity.py",
+      "notes": "checks V29, V30, V31, V33, V85"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V39"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py, tests/verification/test_correctness.py, tests/verification/test_manifest_identity.py",
+      "notes": "checks V32, V37, V88"
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py, tests/verification/test_report.py",
+      "notes": "checks V33, V67"
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V34"
+    },
+    {
+      "id": "BR1.9",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "checks V35"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V43"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V43"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V43"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V44"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V40"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V41, V42"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "tests/verification/test_live.py",
+      "evidence": "tests/verification/test_live.py",
+      "notes": "checks VL1"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "checks V45"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "meaninggate/verification/gate_checks.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V46"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "meaninggate/verification/gate_checks.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V46"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "meaninggate/verification/gate_checks.py",
+      "evidence": "tests/verification/test_gate.py",
+      "notes": "checks V47"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "meaninggate/verification/gate_checks.py",
+      "evidence": "tests/verification/test_gate.py",
+      "notes": "checks V47"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "checks V48"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "checks V49"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "checks V50"
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V51"
+    },
+    {
+      "id": "BR4.5",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "checks V48"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/verification/test_records.py, tests/verification/test_report.py",
+      "notes": "checks V52, V67, V68"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/verification/test_records.py",
+      "notes": "checks V52"
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/verification/test_records.py",
+      "notes": "checks V52"
+    },
+    {
+      "id": "BR5.4",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/verification/test_records.py",
+      "notes": "checks V53"
+    },
+    {
+      "id": "BR5.5",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/verification/test_records.py, whole default selection",
+      "notes": "checks V52, V91"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V62"
+    },
+    {
+      "id": "BR6.2",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V58"
+    },
+    {
+      "id": "BR6.3",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V17"
+    },
+    {
+      "id": "BR6.4",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V59"
+    },
+    {
+      "id": "BR6.5",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V60"
+    },
+    {
+      "id": "BR6.6",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V62"
+    },
+    {
+      "id": "BR6.7",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V18"
+    },
+    {
+      "id": "BR6.8",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V61, V63"
+    },
+    {
+      "id": "BR6.9",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks V61"
+    },
+    {
+      "id": "BR7.1",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks V55"
+    },
+    {
+      "id": "BR7.2",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks V55"
+    },
+    {
+      "id": "BR7.3",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks V55"
+    },
+    {
+      "id": "BR7.4",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks V54"
+    },
+    {
+      "id": "BR7.5",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks V57"
+    },
+    {
+      "id": "BR7.6",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks V56"
+    },
+    {
+      "id": "BR8.1",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V1, V3"
+    },
+    {
+      "id": "BR8.2",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py, tests/verification/test_structure.py",
+      "notes": "checks V6, V24"
+    },
+    {
+      "id": "BR8.3",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V4, V5"
+    },
+    {
+      "id": "BR8.4",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V7, V8, V10, V11"
+    },
+    {
+      "id": "BR8.5",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V7"
+    },
+    {
+      "id": "BR8.6",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V10"
+    },
+    {
+      "id": "BR8.7",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/test_packaging.py, tests/verification/test_reference_pin.py",
+      "notes": "checks V11, V90"
+    },
+    {
+      "id": "BR8.8",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "checks V2"
+    },
+    {
+      "id": "BR9.1",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V20, V21"
+    },
+    {
+      "id": "BR9.2",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V26, V27, V28"
+    },
+    {
+      "id": "BR9.3",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V12, V13, V22"
+    },
+    {
+      "id": "BR9.4",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V23"
+    },
+    {
+      "id": "BR9.5",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py",
+      "notes": "checks V78, V80"
+    },
+    {
+      "id": "BR9.6",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_independence.py, tests/verification/test_report.py",
+      "notes": "checks V67, V82"
+    },
+    {
+      "id": "BR10.1",
+      "status": "OK",
+      "target": "tests/verification/negative_control_register.py",
+      "evidence": "tests/verification/test_negative_control_register.py",
+      "notes": "checks V72, V74, V75"
+    },
+    {
+      "id": "BR10.2",
+      "status": "OK",
+      "target": "tests/verification/negative_control_register.py",
+      "evidence": "tests/verification/test_negative_control_register.py",
+      "notes": "checks V71"
+    },
+    {
+      "id": "BR11.1",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_report.py, tests/verification/test_structure.py",
+      "notes": "checks V19, V66"
+    },
+    {
+      "id": "BR11.2",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V65"
+    },
+    {
+      "id": "BR11.3",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V64"
+    },
+    {
+      "id": "BR11.4",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V67, V68"
+    },
+    {
+      "id": "BR11.5",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "checks V16"
+    },
+    {
+      "id": "BR11.6",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/verification/test_report.py",
+      "notes": "checks V64, V65, V66, V67, V68"
+    },
+    {
+      "id": "AC1.1.1",
+      "status": "Deferred",
+      "target": "the six-rate command and its exit status are the runner unit's (U9); the six records are the semantic-layer unit's (U5)"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "Deferred",
+      "target": "naming each definition in domain terms is the semantic-layer unit's (U5) data and the runner unit's (U9) rendering"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "via BR4.3: checks V50"
+    },
+    {
+      "id": "AC1.1.4",
+      "status": "Deferred",
+      "target": "byte-identical command output is the runner unit's (U9)"
+    },
+    {
+      "id": "AC1.1.5",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_correctness.py, tests/verification/test_structure.py",
+      "notes": "via BR1.3 BR9.3: checks V12, V13, V22, V38"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py, tests/verification/test_correctness.py, tests/verification/test_manifest_identity.py, tests/verification/test_report.py",
+      "notes": "via BR1.4 BR1.5 BR1.6 BR1.7: checks V29, V30, V31, V32, V33, V37, V39, V67, V85, V88"
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "via BR1.2: checks V14"
+    },
+    {
+      "id": "AC3.1.3",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py",
+      "notes": "via BR1.9: checks V35"
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py, tests/verification/test_report.py",
+      "notes": "via BR1.7: checks V33, V67"
+    },
+    {
+      "id": "AC3.2.1",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "via BR2.2: checks V43"
+    },
+    {
+      "id": "AC3.2.2",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "via BR2.1 BR2.3: checks V43"
+    },
+    {
+      "id": "AC3.2.3",
+      "status": "Deferred",
+      "target": "the run header's model-call estimate is the runner unit's (U9)"
+    },
+    {
+      "id": "AC3.2.4",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py, tests/verification/test_identity.py",
+      "notes": "via BR2.5 BR1.3: checks V38, V40"
+    },
+    {
+      "id": "AC3.2.5",
+      "status": "OK",
+      "target": "tests/verification/test_live.py",
+      "evidence": "tests/verification/test_live.py",
+      "notes": "via BR2.7: checks VL1"
+    },
+    {
+      "id": "AC3.2.6",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "via BR2.4: checks V44"
+    },
+    {
+      "id": "AC3.2.7",
+      "status": "OK",
+      "target": "meaninggate/verification/provenance.py",
+      "evidence": "tests/verification/test_identity.py",
+      "notes": "via BR2.6: checks V41, V42"
+    },
+    {
+      "id": "AC3.4.1",
+      "status": "OK",
+      "target": "meaninggate/verification/manifest_comparison.py",
+      "evidence": "tests/verification/test_correctness.py, tests/verification/test_report.py",
+      "notes": "via BR11.2 BR11.3 BR1.7: checks V33, V64, V65, V67"
+    },
+    {
+      "id": "AC3.4.2",
+      "status": "Deferred",
+      "target": "showing the full contrast after a failure is the runner unit's (U9); this unit always produces every row (functional-spec W1)"
+    },
+    {
+      "id": "AC3.4.3",
+      "status": "Deferred",
+      "target": "exit status 1 is the runner unit's (U9), derived from this unit's failed_count"
+    },
+    {
+      "id": "AC3.4.4",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_report.py, tests/verification/test_structure.py",
+      "notes": "via BR11.3 BR11.1: checks V19, V64, V66"
+    },
+    {
+      "id": "AC3.4.5",
+      "status": "Deferred",
+      "target": "the exit-status register and its precedence are the runner unit's (U9); this unit supplies failed_count and thesis_outcome separately"
+    },
+    {
+      "id": "AC3.6.1",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_distribution.py, tests/verification/test_structure.py",
+      "notes": "via BR6.8 BR6.4 BR6.7: checks V18, V59, V61, V63"
+    },
+    {
+      "id": "AC3.6.2",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py, tests/verification/test_report.py",
+      "notes": "via BR6.8 BR11.3: checks V61, V63, V64"
+    },
+    {
+      "id": "AC3.6.3",
+      "status": "Deferred",
+      "target": "the prose note at exit 2 is the runner unit's (U9); this unit supplies thesis_outcome not_demonstrated beside the passing correctness rows"
+    },
+    {
+      "id": "AC3.6.4",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "via BR6.5: checks V60"
+    },
+    {
+      "id": "AC3.6.5",
+      "status": "Deferred",
+      "target": "exit status 2 is the runner unit's (U9), from this unit's thesis_outcome (BR6.9)"
+    },
+    {
+      "id": "AC3.6.6",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "via BR6.7: checks V18"
+    },
+    {
+      "id": "AC7.1.12",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_six_denial_rates.py",
+      "evidence": "tests/verification/test_reference_pin.py::test_reference_stdout_digest_equals_the_pin",
+      "notes": "Traced at build-and-test loop-back 1 step 55. U4 handed this criterion to U8 and the trace never listed it, although the evidence existed: the reference implementation's stdout is produced in a fresh interpreter and its sha256 compared with the committed pin"
+    },
+    {
+      "id": "AC9.1.1",
+      "status": "N/A",
+      "target": "delivered by synthetic-data: tests/synthetic_data/test_manifest.py test_the_emitter_reaches_neither_warehouse_nor_semantic_layer; registered, not duplicated"
+    },
+    {
+      "id": "AC9.1.2",
+      "status": "N/A",
+      "target": "delivered by synthetic-data: tests/synthetic_data/test_manifest.py test_no_warehouse_module_in_sys_modules_after_manifest_production; registered, not duplicated"
+    },
+    {
+      "id": "AC9.2.1",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "via BR9.1 BR9.3: checks V12, V13, V20, V21, V22"
+    },
+    {
+      "id": "AC9.2.2",
+      "status": "OK",
+      "target": "tests/verification/_static_scan.py",
+      "evidence": "tests/verification/test_structure.py",
+      "notes": "via BR9.2: checks V26, V27, V28"
+    },
+    {
+      "id": "AC9.2.3",
+      "status": "N/A",
+      "target": "delivered by semantic-layer and harnesses: test_no_governed_parameter_resolves_to_a_bare_str and test_no_governed_tool_parameter_is_str with its one-entry allowlist; this unit holds no governed tool"
+    },
+    {
+      "id": "AC9.2.4",
+      "status": "N/A",
+      "target": "delivered by semantic-layer: parameter binding at the compiler's execute sites"
+    },
+    {
+      "id": "AC9.3.1",
+      "status": "N/A",
+      "target": "delivered by synthetic-data: the generator takes a seed and owns its instance"
+    },
+    {
+      "id": "AC9.3.2",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py, tests/verification/test_structure.py",
+      "notes": "via BR9.4 BR8.2: checks V6, V23, V24"
+    },
+    {
+      "id": "AC9.3.3",
+      "status": "OK",
+      "target": "tests/verification/_children.py",
+      "evidence": "tests/verification/test_independence.py",
+      "notes": "via BR9.5: checks V78, V80"
+    },
+    {
+      "id": "AC9.3.4",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "via BR8.1: checks V1, V3"
+    },
+    {
+      "id": "AC9.3.5",
+      "status": "N/A",
+      "target": "delivered by synthetic-data: test_byte_identical_after_a_thousand_global_draws"
+    },
+    {
+      "id": "AC9.4.1",
+      "status": "OK",
+      "target": "tests/verification/negative_control_register.py",
+      "evidence": "tests/verification/test_negative_control_register.py",
+      "notes": "via BR10.1: checks V72, V74, V75"
+    },
+    {
+      "id": "AC9.4.2",
+      "status": "OK",
+      "target": "tests/verification/negative_control_register.py",
+      "evidence": "tests/verification/test_negative_control_register.py",
+      "notes": "via BR10.2: checks V71"
+    },
+    {
+      "id": "AC9.5.1",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "via BR8.5: checks V7"
+    },
+    {
+      "id": "AC9.5.2",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "via BR8.1 BR8.3: checks V1, V3, V4, V5"
+    },
+    {
+      "id": "AC9.5.3",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py",
+      "notes": "via BR8.6: checks V10"
+    },
+    {
+      "id": "AC9.5.4",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/test_packaging.py, tests/verification/test_reference_pin.py",
+      "notes": "via BR8.4 BR8.7: checks V7, V8, V10, V11, V90"
+    },
+    {
+      "id": "AC9.5.5",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_output.py",
+      "evidence": "tests/verification/test_reference_pin.py, tests/verification/test_structure.py",
+      "notes": "via BR8.2 BR8.3: checks V4, V5, V6, V24"
+    }
+  ]
+}

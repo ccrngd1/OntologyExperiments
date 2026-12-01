@@ -1,0 +1,112 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "synthetic-data",
+  "upstream_ids": [
+    "NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR1.5",
+    "NFR3.1", "NFR3.2", "NFR3.3",
+    "NFR4.1", "NFR4.2", "NFR4.3",
+    "NFR11.1",
+    "NFR12.1", "NFR12.2", "NFR12.3", "NFR12.4", "NFR12.5", "NFR12.6",
+    "NFR12.7", "NFR12.8", "NFR12.9", "NFR12.10", "NFR12.11"
+  ],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "check 28 - money columns are BIGINT and a SUM over one returns an exact integer" },
+    { "id": "NFR1.2", "status": "OK", "target": "check 32 - AST scan for interpolated SQL on the load path" },
+    { "id": "NFR1.3", "status": "OK", "target": "checks 4, 6 - no hash( on any generation path, and no module-level mutation of global random state at import" },
+    { "id": "NFR1.4", "status": "OK", "target": "checks 1, 4 - the committed evidence script plus the AST prohibition on hash()" },
+    { "id": "NFR1.5", "status": "OK", "target": "checks 2, 3, 5 - byte-identity at one seed, byte-identity after 1,000 prior global draws, and a negative control proving a different seed yields different bytes. See A4: the subject is the manifest and the world, not the DuckDB file." },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "checks 7, 8, 9, 10 - static import closure from the emitter, the sys.modules runtime half in a fresh subprocess, the import-graph walk from the GENERATOR as a second root (D2), and the VC-1 negative control. Check 10 is the most important check in the project: mutate one definition in U5 only and the diff must go non-zero, proving the two sides are not the same code."
+    },
+    { "id": "NFR3.2", "status": "OK", "target": "check 11 - no JSON float in a produced manifest. The closed-field-set construction itself is structural rather than separately checked; check 11 is what would catch a value escaping it." },
+    { "id": "NFR3.3", "status": "OK", "target": "checks 12, 13, 14, 15, 17 - exact repr() consistency, the zero-denominator case, a missing definition failing loudly, its negative control, and field_count agreeing with the actual field count" },
+    { "id": "NFR4.1", "status": "OK", "target": "check 40 - import-graph walk mirroring AC9.2.1 in reverse" },
+    { "id": "NFR4.2", "status": "OK", "target": "check 31 - the schema dump searched for definitional content, including any register field value" },
+    { "id": "NFR4.3", "status": "OK", "target": "check 31" },
+    { "id": "NFR11.1", "status": "OK", "target": "No new dependency is introduced, so packaging's test_requirements_is_fully_pinned continues to pass over the same 27 pins. Verified by the lock being byte-identical before and after this unit lands." },
+    {
+      "id": "NFR12.1",
+      "status": "PARTIAL",
+      "target": "check 26 scans for file reads, socket opens and fixture imports on generation paths, which is the strongest available check. It does NOT detect real data typed into a generated value or into the curated name list by hand. DC-1 remains honoured rather than guaranteed - unchanged from nfr-design, and consistent with every prior statement in this unit's chain."
+    },
+    { "id": "NFR12.2", "status": "OK", "target": "check 24 - the recorded synthetic prefix asserted on every member and subscriber identifier" },
+    { "id": "NFR12.3", "status": "OK", "target": "checks 22, 23 - every NPI fails a real Luhn validation, AND a negative control proving the validator accepts a known-valid check digit. Without check 23, check 22 would pass against a validator that rejected everything." },
+    {
+      "id": "NFR12.4",
+      "status": "PARTIAL",
+      "target": "check 25 asserts set membership against the curated invented-name list, but THE LIST DOES NOT EXIST YET and its collision review is a human judgement of the same kind AC6.1.3 required. The check is specified and currently has nothing to assert against. PARTIAL rather than OK for that reason - see A2."
+    },
+    { "id": "NFR12.5", "status": "PARTIAL", "target": "No independent check exists or is proposed, and none can: 'no real date of birth, address or contact detail' has no oracle. It is satisfied by the combination of checks 24, 25 and 26 - invented vocabularies plus no external source. The nfr-requirements review (finding R-02) flagged that this row's criterion is an argument rather than a test, and marking it OK here would repeat that overclaim one stage later." },
+    { "id": "NFR12.6", "status": "OK", "target": "check 11" },
+    { "id": "NFR12.7", "status": "OK", "target": "checks 33, 34 - the five settings asserted as RESOLVED on the live connection, plus the ordering control: a sixth setting attempted AFTER locking must be refused, which is the only way to prove lock_configuration ran last" },
+    { "id": "NFR12.8", "status": "OK", "target": "checks 35, 36, 37, 38 - four INDEPENDENT negative assertions, one per escape route (COPY TO, read_csv, glob, INSTALL). A single 'confinement works' test would pass with three routes open." },
+    { "id": "NFR12.9", "status": "OK", "target": "check 39 - a temp view created and queried on a confined connection. The counterweight: confinement must not be bought by breaking the demo." },
+    { "id": "NFR12.10", "status": "OK", "target": "Inherited from packaging's test_gitignore_excludes_the_environment_and_the_warehouse, which already asserts the warehouse path is excluded. No new check here; the per-run lifetime is a property of the code path rather than a separately assertable state." },
+    { "id": "NFR12.11", "status": "OK", "target": "check 32" }
+  ],
+  "obligations_on_later_bolts": [
+    {
+      "id": "check 10",
+      "on": "Bolt 6 (semantic-layer, U5)",
+      "obligation": "Check 10 - the VC-1 negative control - requires mutating one of the six definitions in U5 and asserting the manifest-versus-semantic-layer diff goes non-zero. U5 does not exist yet, so the check is specified now and becomes runnable when U5 lands.",
+      "why_specified_early": "D2 is what makes the check possible at all, and D2 is decided here. Deferring the check's specification to U5 risks it never being written, which would leave VC-1 with no negative control - the single largest honesty gap available in this project.",
+      "status": "RECORDED OBLIGATION, not a silently absent check"
+    },
+    {
+      "id": "check 25",
+      "on": "this unit's Code Generation",
+      "obligation": "Author the curated invented-name list and record its collision review. Check 25 has nothing to assert against until then, which is why NFR12.4 is PARTIAL.",
+      "status": "open"
+    }
+  ],
+  "corrections_owed": [
+    {
+      "id": "R-01 (functional-design review)",
+      "severity": "Major",
+      "artifact": "inception/contract-design/contract-summary.md, contract C5",
+      "change": "world_with() must return (GeneratedWorld, InjectedViolation), or the Protocol must gain last_injected_violation().",
+      "why": "Checks 41-43 assert the injector's own record is the comparison oracle (AC9.7.2). U4's gate tests, written against C5 alone, cannot reach that record - so they could only satisfy AC9.7.2 by inspecting the world WITH the gate, which is the circularity BR3.3 forbids.",
+      "status": "NOT APPLIED - contract-summary.md is review-frozen.",
+      "blocks": "U4 (ontology). Needs settling before Bolt 5.",
+      "needs": "a human decision"
+    },
+    {
+      "id": "R-03 (functional-design review)",
+      "severity": "Minor",
+      "artifact": "inception/contract-design/contract-summary.md, C3 naming_source and the Open Questions table",
+      "change": "Mark OQ1 RESOLVED with the 2026-09-24 sign-off and close its Open Questions row.",
+      "status": "NOT APPLIED - frozen upstream."
+    },
+    {
+      "id": "R-04 (functional-design review)",
+      "severity": "Minor",
+      "artifact": "construction/synthetic-data/functional-design/entities.md, PAT_RESP_AMT register row",
+      "change": "Reclassify ambiguity_class from meaning-carried-in-values to grain-underspecified.",
+      "status": "NOT APPLIED - frozen, AND the human signed off the register as it stands; amending it needs a fresh sign-off.",
+      "needs": "a human decision"
+    },
+    {
+      "id": "R-01 (nfr-requirements review)",
+      "severity": "Major",
+      "artifact": "construction/synthetic-data/nfr-requirements/traceability.json, coverage row NFR4",
+      "change": "Mark inception NFR4 N/A (VC-6 belongs to U5) and refile NFR4.1-NFR4.3 under NFR12.",
+      "why": "NFR4 is auditability - the four-part provenance on governed claims. NFR4.1-NFR4.3 test the register's unreachability, which protects VC-7 and DC-1. Marking NFR4 OK there could lead U5 to under-specify VC-6.",
+      "status": "NOT APPLIED - frozen upstream. The three requirements are correctly designed and correctly checked here (checks 31, 40); only their inception parent is wrong."
+    },
+    {
+      "id": "R-02 (nfr-requirements review)",
+      "severity": "Minor",
+      "artifact": "construction/synthetic-data/nfr-requirements/security-requirements.md, NFR12.5",
+      "change": "Note inline that NFR12.5 has no independent test.",
+      "status": "NOT APPLIED upstream, but ADDRESSED here: this stage marks NFR12.5 PARTIAL and states plainly that no check exists or can, so Code Generation will not hunt for one."
+    }
+  ],
+  "notes": [
+    "Two artifacts apply: synthetic-data is library-kind, so infrastructure-specification and monitoring-design are kind-scoped to service. The directive's produces list confirms cicd-pipeline.md and traceability.json.",
+    "Forty-three checks, seven of them negative controls (5, 10, 15, 19, 23, 34, 43). Counted from the table rather than estimated. This is the largest check list in the project because almost everything this unit produces is evidence rather than behaviour, and evidence needs a control.",
+    "Twenty-three rows: 20 OK, 3 PARTIAL, 0 GAP - counted, not estimated. The three PARTIAL rows are NFR12.1 (DC-1 honoured, not detected), NFR12.4 (the name list does not exist yet) and NFR12.5 (no independent test is possible). NFR12.5 is marked PARTIAL specifically because the nfr-requirements review flagged its criterion as an argument rather than a test; marking it OK here would repeat that overclaim one stage later.",
+    "Check 10 is recorded as an obligation on Bolt 6 rather than as a check that quietly does not exist. That distinction matters: an unrunnable check listed as present is the 'guard looks present while doing nothing' failure this project has caught repeatedly."
+  ]
+}

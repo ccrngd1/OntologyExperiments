@@ -1,0 +1,17 @@
+{
+  "stage": "code-generation",
+  "unit": "foundations",
+  "version": 1,
+  "writes": [
+    { "path": "meaninggate/foundations/__init__.py" },
+    { "path": "meaninggate/foundations/run_record.py" },
+    { "path": "meaninggate/foundations/model_client.py" },
+    { "path": "meaninggate/foundations/output_vocabulary.py" },
+    { "path": "tests/foundations/__init__.py" },
+    { "path": "tests/foundations/test_isolation.py" },
+    { "path": "tests/foundations/test_run_record.py" },
+    { "path": "tests/foundations/test_model_client.py" },
+    { "path": "tests/foundations/test_output_vocabulary.py" },
+    { "path": "pyproject.toml" }
+  ]
+}

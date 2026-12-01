@@ -1,0 +1,60 @@
+--- RUN --------------------------------------------------------------------
+MeaningGate (provisional working name)
+
+Seed: 7
+Question, verbatim:
+  "What is our first-pass line denial rate for outpatient imaging, what is
+   the allowed-dollar exposure, and what is the root cause?"
+
+Plan: 6 stages, 23 model calls, est. 6-19 min
+  governed harness    3 calls  (3 runs, for reproducibility)
+  ungoverned harness 20 calls  (20 runs, for the distribution)
+Model: global.anthropic.claude-opus-5-5   Temperature: unset   Region: us-east-1
+
+--- PROGRESS ---------------------------------------------------------------
+[1/6] Generating synthetic payor world (seed 7)      done  39,903 lines
+[2/6] Building warehouse                             done  39,903 rows
+[3/6] Validating ontology                            done  0 violations
+[4/6] Governed harness, run 1 of 3                   done
+[4/6] Governed harness, run 2 of 3                   error
+
+ERROR: the governed answer was rejected at stage 4, the governed harness by
+output check 1: the figure '$2.1M' has no marker
+
+  The rejected answer was recorded as an error iteration, without its prose.
+    No verification was run.
+
+  Rejected governed prose, not recorded, shown for diagnosis:
+    **The first-pass line denial rate is 12.6% [1], and the dollars at risk
+    are $2.1M [2]. That $2.1M is billed (charged) dollars, not the allowed
+    dollars you asked about.**
+
+    - **Rate:** 12.6% [1]. This comes from the governed definition,
+    `first_pass_line_denial_rate`. It counts each billed service line once,
+    on its first adjudication, and leaves out reversals and duplicates.
+    Lines where the patient owes money are correctly not counted as denials.
+    - **Not filtered to outpatient imaging:** I couldn't confirm that this
+    figure is limited to outpatient imaging. The tool has no
+    service-category filter, and the result doesn't show a scope, so treat
+    it as the overall rate unless the semantic layer owner confirms
+    otherwise.
+    - **Cost:** $2.1M [2]. This is the `dollars_at_risk` metric, which is
+    the charged amount on first-pass denied lines. None of the governed
+    metrics measures allowed dollars, so I can't give you allowed-dollar
+    exposure. Allowed dollars would normally be lower than charges.
+    - **Policy citation mismatch:** The two metric results point to
+    `citation:UMP0000:2.1`, but the policy search returned
+    `citation:UMP0002:2.1`. Someone should check which one is right.
+    - **Policy text is incomplete:** The quoted policy text is cut off, so
+    the full meaning of a CARC-197 denial isn't confirmed by the tool
+    output.
+
+    Root cause: The ontology found that this health system's contract
+    requires prior notice for the advanced imaging group, but no
+    authorization request was submitted for the governed cohort (finding
+    `absence:NC0002`, accountable party `HS0007`) [3]. Under the advanced
+    imaging prior-notification policy, `citation:UMP0002:2.1`, these claims
+    are denied under CARC-197 [4].
+
+RESULT: the demo could not complete - stage 4, the governed harness stopped
+with an error; see the message above.

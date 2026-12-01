@@ -1,0 +1,822 @@
+{
+  "stage": "code-generation",
+  "unit": "synthetic-data",
+  "upstream_ids": [
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8",
+    "BR1.9",
+    "BR1.10",
+    "BR1.11",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR4.5",
+    "BR4.6",
+    "BR4.7",
+    "BR4.8",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR12.5",
+    "NFR12.6",
+    "NFR12.7",
+    "NFR12.8",
+    "NFR12.9",
+    "NFR12.10",
+    "NFR12.11",
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.1.3",
+    "AC3.1.4",
+    "AC3.3.1",
+    "AC3.3.2",
+    "AC3.3.3",
+    "AC3.3.4",
+    "AC3.3.5",
+    "AC3.3.6",
+    "AC5.1.1",
+    "AC5.1.2",
+    "AC5.1.3",
+    "AC5.1.4",
+    "AC5.1.5",
+    "AC5.1.6",
+    "AC6.1.1",
+    "AC6.1.2",
+    "AC6.1.3",
+    "AC6.1.4",
+    "AC7.1.1",
+    "AC7.1.2",
+    "AC7.1.3",
+    "AC7.1.4",
+    "AC7.1.5",
+    "AC7.1.6",
+    "AC7.1.7",
+    "AC7.1.8",
+    "AC7.1.9",
+    "AC7.1.10",
+    "AC7.1.11",
+    "AC7.1.12",
+    "AC7.1.13",
+    "AC7.1.14",
+    "AC7.1.15",
+    "AC8.1.1",
+    "AC8.1.2",
+    "AC8.1.3",
+    "AC8.1.4",
+    "AC8.1.5",
+    "AC9.1.1",
+    "AC9.1.2",
+    "AC9.3.1",
+    "AC9.3.2",
+    "AC9.3.3",
+    "AC9.3.4",
+    "AC9.3.5",
+    "AC9.6.1",
+    "AC9.6.2",
+    "AC9.6.3",
+    "AC9.7.1",
+    "AC9.7.2",
+    "AC9.7.3"
+  ],
+  "coverage": [
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "SyntheticWorldGenerator.generate is a pure function of GenerationRequest; test_two_generations_at_one_seed_are_byte_identical, with NEGATIVE CONTROL test_a_different_seed_produces_a_different_world (without which the byte test passes against a generator that ignores its seed)"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/seeding.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "every draw comes from a random.Random built by seeding.rng_for or root_rng; test_importing_every_module_mutates_no_global_random_state (subprocess) and test_byte_identical_after_a_thousand_global_draws, which perturbs the global stream in-process and still matches a pristine subprocess"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/seeding.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "seeding.derive_sub_seed(root, identity) via blake2b; rng_for keys every entity by its own identity string. test_no_builtin_hash_on_any_generation_path (AST scan) proves hash() is nowhere on the path, since hash() over str is per-process randomised"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "SyntheticWorldGenerator._guard_against_degeneracy raises DegenerateWorldError naming every empty denominator; test_every_entity_type_is_present_above_its_minimum and test_all_six_denominators_are_non_empty as SEPARATE functions, with NEGATIVE CONTROL test_degenerate_parameters_fail_the_run (all-reversal world)"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "_cohorts omits health_systems[-1]; _contract_terms makes that one's notice_requirement True; _authorization_requests emits none for it. THREE separate tests: test_exactly_one_cohort_member_is_absent, test_the_absent_members_contract_requires_notice, test_no_authorization_request_exists_for_the_absent_member. Split deliberately - the absence alone proves nothing without the contract term"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "_providers parents round-robin over health_systems, so with 400 providers and 8 systems every parent has 50 children; test_several_tax_identifiers_roll_up_to_one_parent asserts min(counts) > 1 rather than merely that a parent exists"
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/names.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "names.py invented vocabularies; members carry the SYN- prefix; every NPI has a deliberately wrong Luhn check digit. test_every_member_identifier_carries_the_synthetic_prefix, test_every_organisation_name_comes_from_the_curated_list, test_every_npi_fails_a_real_luhn_validation with NEGATIVE CONTROL test_the_luhn_validator_accepts_a_known_valid_number"
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/__init__.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "test_no_generation_path_reads_a_file_or_opens_a_socket AST-scans every module except warehouse.py (whose purpose is writing the DuckDB file) for open/eval/exec/compile/input and for socket, urllib, requests, http, ftplib imports || Addendum, build-and-test loop-back 1 (U3 traceability repair): the target is the package surface rather than one module because the rule is a property of EVERY module on the generation path; the test's scan root is the package directory and warehouse.py is its one documented exemption."
+    },
+    {
+      "id": "BR1.9",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/parameters.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "parameters.GeneratorParameters holds the ladder, the rejection rate as a Rational integer pair, the line-outcome weights, the line-count weights and the CARC bag; as_recorded() puts them in the manifest. deliberately_differs_from_reference is asserted True in __post_init__"
+    },
+    {
+      "id": "BR1.10",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/records.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "money is int minor units in records.py and BIGINT in the DDL; Rational keeps probabilities as integer pairs. test_no_json_float_in_a_produced_manifest walks the written JSON for float-typed values; test_money_columns_are_bigint_and_sum_is_exact checks types then an exact integer SUM || Addendum, build-and-test loop-back 1 (U3 traceability repair): second evidence file tests/synthetic_data/test_manifest.py, which holds test_no_json_float_in_a_produced_manifest; the target field takes one path only."
+    },
+    {
+      "id": "BR1.11",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "rejected and header_denied are drawn so header_denied requires not rejected; a rejected claim emits no service lines. test_a_front_end_rejection_is_never_also_denied asserts both halves, and asserts rejections EXIST so the check is not vacuous"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "ManifestAccumulator is opened before generation and receives record_definition_membership as each eligibility decision is MADE; it is push-only with no reader, no query method and no reference to the world, so a pull design is not merely avoided but unrepresentable. test_the_accumulator_is_push_only_with_no_reader_and_no_world asserts it: an AST scan for a public reader or query method, plus the instance's own state checked for a reference to the world, with a planted reader as the control. Named at build-and-test loop-back 1 step 55, when the target described the design and cited no test; no source change was needed"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "test_the_emitter_reaches_neither_warehouse_nor_semantic_layer (static, transitive, rooted at manifest.py), test_the_generator_imports_nothing_from_the_semantic_layer (rooted at generator.py AND eligibility.py), test_no_warehouse_module_in_sys_modules_after_manifest_production (fresh subprocess, strictly stronger). NOTE: satisfying this forced __init__.py to lazy re-exports - see code-summary.md"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "GroundTruthManifest carries governed_denial_rate, dollars_at_risk, root_cause, accountable_party; close() refuses to emit without root cause and accountable party. test_all_four_required_values_are_present, which also asserts the rate IS the governed definition's value rather than a separately computed figure"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "manifest._JSON_KWARGS plus exact_value() returning repr() of the quotient as a string; test_no_json_float_in_a_produced_manifest and test_unrounded_value_equals_repr_of_the_quotient (exact comparison, not approximate)"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/seeding.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "seeding.logical_tick(seed, 0); no clock anywhere. test_the_logical_tick_is_a_function_of_the_seed (same seed same tick, different seed different tick - both halves, since an unchanging tick would satisfy the first vacuously) and test_no_generation_path_reads_a_wall_clock, added because generator.py now imports datetime for real date arithmetic and importing it is fine while calling a clock is not"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/eligibility.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "eligibility.DENIAL_CARCS, AUTHORIZATION_DEFECT_CARCS, CONTRACTUAL_REDUCTION_CARCS, DUPLICATE_CARCS, REVERSAL_STATUS_CODES as named frozensets; ClaimStatusCode and AdjustmentGroupCode enums make the remaining literals unrepresentable. parameters.other_denial_carc_bag deliberately excludes 197, 18 and 45 || Addendum, build-and-test loop-back 1 (U3 traceability repair): evidence is test_outcome_classification and test_a_reversal_is_never_counted_as_a_denial, which exercise the named frozensets and the two enums; the prose named no test."
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/violations.py",
+      "evidence": "tests/synthetic_data/test_violations.py",
+      "notes": "ViolationInjector generates a world then applies one shape with dataclasses.replace; no hand-written fixture exists. test_an_unknown_shape_is_refused ensures a shape the injector cannot produce fails loudly rather than returning the world unchanged"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/violations.py",
+      "evidence": "tests/synthetic_data/test_violations.py",
+      "notes": "one shape per world via all_shapes(); THREE separate test functions, one per shape, each asserting the injected world differs from the clean world in EXACTLY ONE row. A combined fixture would pass even if two of the three were never produced"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/violations.py",
+      "evidence": "tests/synthetic_data/test_violations.py",
+      "notes": "world_with() returns (GeneratedWorld, InjectedViolation); the record carries shape, subject_identifier, field_name and a description deliberately NOT copied from the gate's wording. test_the_injector_record_has_exactly_one_member_and_names_the_shape asserts against the injector's own record, never the gate's view"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "one table CLM_LN_FACT, 17 columns, both grains, four value-determined columns; test_one_wide_table_with_both_grains_and_a_value_determined_column asserts exactly one table exists in the database, not merely that ours is present"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "WarehouseSchemaDump is an explicit WHITELIST of table name and (column, type) pairs - not a filtered dump, so a field added later cannot leak by default. test_the_schema_dump_carries_no_definitional_content checks the rendered dump for every register naming source, every ambiguity class, and the X12 fragments"
+    },
+    {
+      "id": "BR4.3",
+      "status": "GAP",
+      "target": "partly discharged: the import half is now asserted in tests/harnesses/test_ungoverned_surface.py; the prompt half is asserted nowhere",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "The ungoverned harness does not exist yet (U7), so the full reachability assertion cannot be written. What IS enforced now: column_register.py is a leaf importing only records.py (asserted exactly), and WarehouseSchemaDump structurally carries no register field. test_nothing_on_the_ungoverned_path_imports_the_register includes a sanity assertion that the walker CAN see the register import, so the real assertion cannot pass vacuously. Completing this is an obligation on the unit that builds the harness || Addendum, build-and-test loop-back 1 (U3 traceability repair): status corrected from the invalid value PARTIAL. The blocker the prose records has HALF lifted: the ungoverned harness now exists (U6) and tests/harnesses/test_ungoverned_surface.py::test_only_column_names_is_imported_from_the_register walks the import closure from the harness as root, with a planted-import negative control and a one-symbol allowlist (COLUMN_NAMES, the bare column names the schema dump already discloses). The OTHER half of BR4.3's statement - 'no register content enters the ungoverned prompt' - is still asserted by nothing: meaninggate/harnesses/ungoverned.py::_render_prompt composes the preamble, the schema dump, the canonical question, the answer-format instruction, the transcript and the closing, and no test scans that rendered string for naming_convention_source or ambiguity_class values. The schema-dump section of it IS scanned (test_the_schema_dump_carries_no_definitional_content), so the uncovered surface is the static sections and the tool-result transcript. GAP rather than OK because a conjunctive rule with one unasserted conjunct is not covered, and GAP rather than Deferred because no unit has taken the prompt scan on."
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "test_the_seventeen_column_names_are_pinned_exactly pins all 17 names as a literal. Without the pin BR4.4 had no teeth: the register and the DDL are checked against each other, so a coordinated rename of both satisfied every other test while destroying the demonstration's premise. The test's docstring records that a failure means the change is wrong, not the test"
+    },
+    {
+      "id": "BR4.5",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/column_register.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "COLUMN_REGISTER's 17 rows, each with naming_convention_source and ambiguity_class; register_errors() self-checks count, duplicates, empty sources, both grains present and at least one value-determined column. test_every_column_has_exactly_one_register_row, which also asserts exactly three columns carry the warehouse-local sentinel"
+    },
+    {
+      "id": "BR4.6",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "CHG_AMT, PD_AMT, PAT_RESP_AMT are BIGINT in _DDL_COLUMNS; test_money_columns_are_bigint_and_sum_is_exact inspects the live types then asserts SUM equals the flattened total exactly and each total is an int"
+    },
+    {
+      "id": "BR4.7",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "test_no_column_represents_the_three_withheld_facts scans all 17 names for AUTH, NOTIC, NOTIF, COHORT, PARENT, CONTRACT, TERM, HS_, HEALTH, SYSTEM, POLICY, UMP. Deliberately over SUBSTRINGS, because the realistic danger is a well-meaning PARENT_HS_ID rather than a literal authorization_request. Supported by test_front_end_rejections_produce_no_warehouse_rows"
+    },
+    {
+      "id": "BR4.8",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "WarehouseError hierarchy; load() verifies the loaded row count against the flattened count and unlinks a stale file rather than appending to it; open_confined_connection closes a part-confined connection before re-raising. test_the_warehouse_raises_with_its_cause_on_an_inconsistent_world, test_a_stale_warehouse_file_is_replaced_not_appended, test_a_missing_warehouse_fails_informatively"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "money as BIGINT minor units end to end; test_money_columns_are_bigint_and_sum_is_exact"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/records.py",
+      "evidence": "meaninggate/synthetic_data/records.py - enforced by the @dataclass(frozen=True, slots=True) declaration on every record type; NO test asserts it separately",
+      "notes": "every collection on GeneratedWorld is a tuple; records are frozen and slotted, so the world cannot be mutated after generation || Addendum, build-and-test loop-back 1 (U3 traceability repair): stated plainly rather than papered over: immutability here is enforced by the language, not by an assertion. A frozen dataclass raises on attribute set, so the declaration is self-enforcing, but nothing would catch a NEW record type declared without frozen=True. That is a real, small hole and it is recorded here rather than dressed as test coverage."
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/parameters.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "parameters.Rational keeps every probability as an exact integer pair and __post_init__ rejects a denominator <= 0 or a numerator out of range; line_outcome_weights are integers asserted to sum to exactly 100000"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/seeding.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "seeding.derive_sub_seed uses hashlib.blake2b; test_no_builtin_hash_on_any_generation_path AST-scans for a hash( call. The seed-stability evidence script in nfr-requirements/ demonstrates hash() varies across PYTHONHASHSEED while blake2b does not"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "test_two_generations_at_one_seed_are_byte_identical over the world AND the manifest, plus test_byte_identical_after_a_thousand_global_draws against a fresh subprocess. Subject is the world and the manifest, NOT the DuckDB file - a database file may legitimately differ byte-wise while holding identical data, so asserting over it would be flakiness dressed as strictness"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/eligibility.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "eligibility.py implements the six definitions as this unit's own inline logic and imports nothing outside meaninggate.synthetic_data; test_the_generator_imports_nothing_from_the_semantic_layer rooted at both generator.py and eligibility.py, transitively"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "_manifest_payload builds the payload field by field from MANIFEST_TOP_LEVEL_FIELDS and RAISES if the payload's keys differ from that tuple; never asdict(). No credential material is reachable - this unit imports no SDK"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "read() validates in a fixed order with five typed exceptions and checks COMPLETENESS against expected_definitions. test_a_manifest_missing_a_definition_fails_loudly asserts the error NAMES the missing definition, with NEGATIVE CONTROL test_a_complete_manifest_reads_cleanly (without which the first passes against a reader that rejects everything)"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/column_register.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "Same boundary as BR4.3: the ungoverned harness does not exist. The register is asserted to be a leaf over records.py only, and the schema dump structurally carries no register field. Recorded as an obligation on the harness unit rather than claimed as covered here || Addendum, build-and-test loop-back 1 (U3 traceability repair): status corrected from the invalid value PARTIAL, and corrected UPWARDS because the stated blocker has lifted. NFR4.1's own pass criterion is exactly one thing - 'an import-graph assertion mirroring AC9.2.1 in reverse, walking from the ungoverned harness as root' - and that assertion now exists: tests/harnesses/test_ungoverned_surface.py::test_only_column_names_is_imported_from_the_register walks the closure from meaninggate/harnesses/ungoverned.py, asserts a non-vacuity sanity import, forbids importing the register module by name anywhere on the path, and proves the walker bites with a planted `from ... import REGISTER_BY_COLUMN`. test_ungoverned_closure_reaches_no_governed_module covers the metric-definitions half of the same sentence. ONE RECORDED NARROWING: the allowlist admits COLUMN_NAMES, the bare 17-name list the schema dump discloses to the agent anyway, so no register MEANING (naming_convention_source, ambiguity_class) is reachable. This unit's own half - the register is a leaf over records.py only, and WarehouseSchemaDump structurally carries no register field - is in tests/synthetic_data/test_warehouse.py::test_nothing_on_the_ungoverned_path_imports_the_register."
+    },
+    {
+      "id": "NFR4.2",
+      "status": "GAP",
+      "target": "partly discharged: the schema-dump half is asserted; the prompt half is asserted nowhere",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "The schema-dump half is fully covered by test_the_schema_dump_carries_no_definitional_content. The PROMPT half cannot be: no ungoverned prompt exists yet. Split explicitly rather than reported as OK on the strength of the half that is done || Addendum, build-and-test loop-back 1 (U3 traceability repair): status corrected from the invalid value PARTIAL, and the prose's own split is preserved as the reason. NFR4.2's pass criterion is a conjunction - 'a scan of the constructed prompt AND of WarehouseSchemaDump for any register field value'. The dump half is fully asserted (test_the_schema_dump_carries_no_definitional_content, which checks the rendered dump against every register naming source and every ambiguity class). The prompt half is asserted by nothing, now that the prompt exists: grepping tests/harnesses for an assertion over _render_prompt's output finds only transcript-fragment checks. The prompt is U6's artifact, so the scan belongs there, but no unit has taken it on - which is why this is GAP and not Deferred. Honest half-coverage, not OK."
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "WarehouseSchemaDump carries table_name and (column, type) pairs and nothing else, asserted over the dataclass's actual fields rather than by scanning source text - a text scan was tried first and produced a false positive on the docstring that explains the rule"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "requirements.txt",
+      "evidence": "tests/test_packaging.py",
+      "notes": "requirements.txt is byte-identical before and after this unit - confirmed by git diff. pyproject.toml gained only a ruff exclude for the aidlc/ record tree, which adds no distribution"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "GAP",
+      "target": "not discharged: nothing detects real PHI or PII introduced by hand, and no mechanism is proposed",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "DC-1 holds on discipline alone, unchanged from foundations. No code detects real PHI/PII entering by hand and none is proposed; all three mechanical enforcement options were declined upstream (unit-of-work A7). test_no_generation_path_reads_a_file_or_opens_a_socket closes the mechanism by which external data could be LOADED, which is narrower than the constraint. Recorded as a GAP rather than dressed as covered || Addendum, build-and-test loop-back 1 (U3 traceability repair): kept as GAP after re-examination, deliberately. The PASS/FAIL CRITERION's scan half IS discharged - test_no_generation_path_reads_a_file_or_opens_a_socket closes file and network reads on the generation path, and tests/synthetic_data/test_violations.py traces the three invalid worlds to the injection mode rather than to a committed fixture - so the narrow reading of NFR12.1 would let this row be flipped to OK in this very pass. It is not flipped, because NFR12.1's REQUIREMENT sentence is the repository-wide claim that every dataset here originates from this generator, and assumption A1 of ../nfr-requirements/security-requirements.md says in terms that nothing detects real data introduced by hand and that all three mechanical enforcement options were declined upstream. Relabelling that as OK in a pass whose purpose is to turn a sensor green is exactly the move this project's rules forbid. Nobody is owed this, so GAP and not Deferred."
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "GeneratorParameters.synthetic_identifier_prefix ('SYN-') applied to every member and subscriber identifier; test_every_member_identifier_carries_the_synthetic_prefix checks both fields"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/names.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "names.invalid_npi deliberately writes a wrong Luhn check digit; names.is_valid_npi implements the real algorithm with the 80840 prefix. test_every_npi_fails_a_real_luhn_validation over every generated provider, with NEGATIVE CONTROL test_the_luhn_validator_accepts_a_known_valid_number - whose valid number is CONSTRUCTED from the algorithm rather than taken from a real provider, since a genuine NPI in this repository is the thing NFR12.3 prevents"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/names.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "names.py holds the curated vocabularies and records the collision review with its grounds, dated 2026-09-24, in the same form as AC6.1.3's register sign-off. test_every_organisation_name_comes_from_the_curated_list asserts no generated organisation name falls outside ALL_ORGANISATION_NAMES. The review is a human judgement, not a registry lookup - see code-summary.md A3"
+    },
+    {
+      "id": "NFR12.5",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/records.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "Follows from NFR12.2 through NFR12.4 by construction: birth dates are integer day offsets into a fixed epoch, and no field sources from outside the generator (asserted by test_no_generation_path_reads_a_file_or_opens_a_socket). No address or contact field exists in any record type"
+    },
+    {
+      "id": "NFR12.6",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "test_no_json_float_in_a_produced_manifest walks the written JSON recursively for float-typed values, excluding bool (which is an int subclass and would otherwise read as a false negative)"
+    },
+    {
+      "id": "NFR12.7",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_confinement.py",
+      "notes": "CONFINEMENT_SETTINGS applied in order with lock_configuration last; test_the_five_settings_are_resolved_on_the_live_connection asserts the RESOLVED state via current_setting rather than the calls made, because a test counting SET calls would pass against a connection where every one was refused"
+    },
+    {
+      "id": "NFR12.8",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_confinement.py",
+      "notes": "FOUR separate tests, one per escape: COPY TO, read_csv over an arbitrary path, glob, INSTALL. Each asserts duckdb.PermissionException specifically, which proves the FIVE SETTINGS refused it rather than something else; a bare Exception would pass on a typo in the table name. test_the_two_refusal_mechanisms_are_distinguishable asserts the permission and read-only exception types are unrelated, which is what makes those four assertions evidence about which mechanism did the work"
+    },
+    {
+      "id": "NFR12.9",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_confinement.py",
+      "notes": "test_a_temp_view_still_works_on_a_confined_connection - the counterweight. Confinement must not be bought by breaking the demo, because VC-7 needs the ungoverned agent able to work"
+    },
+    {
+      "id": "NFR12.10",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "every test builds its warehouse under tmp_path or tmp_path_factory; no warehouse file is committed, and load() unlinks any stale file rather than appending || Addendum, build-and-test loop-back 1 (U3 traceability repair): second evidence file tests/test_packaging.py, whose git check-ignore assertion is the never-committed half."
+    },
+    {
+      "id": "NFR12.11",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "load() uses executemany with placeholders for all 17 columns; test_the_load_path_binds_every_value AST-scans warehouse.py so that any execute whose SQL is an f-string may interpolate only module-level constants, and an argument-free module builder (ddl()) is allowed because its output is a function of constants alone"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "Deferred",
+      "target": "owned by verification (U8): meaninggate/verification/manifest_comparison.py, asserted in tests/verification/test_correctness.py",
+      "notes": "Not this unit's. The per-field comparison, the separately labelled expected/observed lines, the count of fields compared and the floor that fails when that count is below the manifest's own field count all belong to U8's verifier. This unit supplies what it compares against - the manifest's four required values (BR2.3) and its own field count, asserted by tests/synthetic_data/test_manifest.py::test_field_count_matches_the_actual_field_count, a check that caught a hand-written 10 against 11 actual fields. U8 records AC3.1.1 as OK and cites this unit's test file alongside its own."
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "This unit's, and it is the whole point of the unit. The manifest is emitted during generation and never by querying: test_the_emitter_reaches_neither_warehouse_nor_semantic_layer (static, transitive, rooted at manifest.py), test_the_generator_imports_nothing_from_the_semantic_layer, and test_no_warehouse_module_in_sys_modules_after_manifest_production (fresh subprocess, strictly stronger). Mapped to BR2.1 and BR2.2 by ../functional-design/traceability.json. U8 asserts the same property independently from its own static scan."
+    },
+    {
+      "id": "AC3.1.3",
+      "status": "Deferred",
+      "target": "owned by verification (U8): meaninggate/verification/manifest_comparison.py, asserted in tests/verification/test_correctness.py",
+      "notes": "Not this unit's: substituting a deliberately wrong metric definition into the governed path needs U5's definitions and U8's verifier, and nothing here can produce the non-zero diff. This SUPERSEDES the first note under this file's top-level notes, written when U5 did not exist and check 10 of ../infrastructure-design/cicd-pipeline.md was an open obligation on Bolt 6; U8 now records AC3.1.3 as OK against tests/verification/test_correctness.py."
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "Deferred",
+      "target": "owned by verification (U8): meaninggate/verification/manifest_comparison.py, asserted in tests/verification/test_correctness.py",
+      "notes": "Not this unit's. The correctness line's wording - naming what was compared against what rather than only a verdict - is the verification report's, which this unit does not produce."
+    },
+    {
+      "id": "AC3.3.1",
+      "status": "Deferred",
+      "target": "owned by ontology (U4): meaninggate/ontology/shapes.ttl, asserted in tests/ontology/test_gate.py",
+      "notes": "Not this unit's: the gate's rejection and the report naming the violated shape are U4's. This unit's half is producing the world that carries only a denied line with no adjustment reason code, which tests/synthetic_data/test_violations.py asserts differs from the clean world in EXACTLY ONE row (BR3.2). U4 records this criterion as OK."
+    },
+    {
+      "id": "AC3.3.2",
+      "status": "Deferred",
+      "target": "owned by ontology (U4): meaninggate/ontology/shapes.ttl, asserted in tests/ontology/test_gate.py",
+      "notes": "Not this unit's: the gate's rejection and the report naming the violated shape are U4's. This unit's half is producing the world that carries only patient responsibility typed as a denial, which tests/synthetic_data/test_violations.py asserts differs from the clean world in EXACTLY ONE row (BR3.2). U4 records this criterion as OK."
+    },
+    {
+      "id": "AC3.3.3",
+      "status": "Deferred",
+      "target": "owned by ontology (U4): meaninggate/ontology/shapes.ttl, asserted in tests/ontology/test_gate.py",
+      "notes": "Not this unit's: the gate's rejection and the report naming the violated shape are U4's. This unit's half is producing the world that carries only a service date outside its coverage span, which tests/synthetic_data/test_violations.py asserts differs from the clean world in EXACTLY ONE row (BR3.2). U4 records this criterion as OK."
+    },
+    {
+      "id": "AC3.3.4",
+      "status": "Deferred",
+      "target": "owned by ontology (U4): meaninggate/ontology/shapes.ttl, asserted in tests/ontology/test_gate.py",
+      "notes": "Not this unit's: acceptance of a clean world is the gate's behaviour. This unit supplies the deliberately small clean world and asserts it carries an empty injected set (tests/synthetic_data/test_violations.py::test_the_clean_world_carries_an_empty_injected_set) - which matters because the first clean fixture built here already carried violation shape 3, a defect found by running the code and recorded in code-summary.md."
+    },
+    {
+      "id": "AC3.3.5",
+      "status": "Deferred",
+      "target": "owned by ontology (U4): meaninggate/ontology/gate.py, asserted in tests/ontology/test_gate.py",
+      "notes": "Not this unit's at all: an unparseable shapes file is a U4 artifact and U4 owns the three distinguishable outcomes. Nothing here contributes."
+    },
+    {
+      "id": "AC3.3.6",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/violations.py",
+      "evidence": "tests/synthetic_data/test_violations.py",
+      "notes": "This unit's: the three invalid worlds come from ViolationInjector, applied with dataclasses.replace over a generated world, and no hand-written fixture exists (BR3.1). test_an_unknown_shape_is_refused makes a shape the injector cannot produce fail loudly rather than returning the world unchanged. Mapped to BR3.1 by ../functional-design/traceability.json. U4 also records AC3.3.6 as OK from the gate side; both halves are real and neither is the other."
+    },
+    {
+      "id": "AC5.1.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "BR1.4. Every entity type at or above its stated minimum AND all six denominators non-empty, as two SEPARATE test functions (test_every_entity_type_is_present_above_its_minimum, test_all_six_denominators_are_non_empty), with test_degenerate_parameters_fail_the_run as the negative control over an all-reversal world. _guard_against_degeneracy raises DegenerateWorldError naming every empty denominator, so a degenerate world fails the run instead of being emitted."
+    },
+    {
+      "id": "AC5.1.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "BR1.5. Three separate assertions: test_exactly_one_cohort_member_is_absent, test_the_absent_members_contract_requires_notice, test_no_authorization_request_exists_for_the_absent_member. Split deliberately - the absence alone proves nothing without the contract term that makes it a defect rather than a permissible gap."
+    },
+    {
+      "id": "AC5.1.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "BR1.6. test_several_tax_identifiers_roll_up_to_one_parent asserts min(counts) > 1 rather than merely that some parent exists; _providers parents round-robin over the health systems, so with 400 providers and 8 systems every parent has 50 children."
+    },
+    {
+      "id": "AC5.1.4",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "BR2.3. test_all_four_required_values_are_present, which also asserts the rate IS the governed definition's value rather than a separately computed figure; test_accountable_party_is_the_omitted_health_system and test_dollars_at_risk_sums_charges_over_the_first_pass_denied_population pin the other two. close() refuses to emit without a root cause and an accountable party."
+    },
+    {
+      "id": "AC5.1.5",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "BR1.1 and BR2.5. test_two_generations_at_one_seed_are_byte_identical over the world AND the manifest, with test_a_different_seed_produces_a_different_world as the negative control without which the byte test passes against a generator that ignores its seed. The logical tick (seeding.logical_tick) is what keeps a wall clock out of the manifest; tests/synthetic_data/test_world.py::test_no_generation_path_reads_a_wall_clock asserts it."
+    },
+    {
+      "id": "AC5.1.6",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "BR2.1 and BR2.3, and this is the row VC-1 rests on. ManifestAccumulator is opened before generation and receives record_definition_membership as each eligibility decision is MADE, in the same generative pass; it is push-only with no reader, no query method and no reference to the world, asserted by test_the_accumulator_is_push_only_with_no_reader_and_no_world with a planted reader as the control. That is what makes the manifest an independent oracle rather than a second measurement."
+    },
+    {
+      "id": "AC6.1.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "BR4.1. test_one_wide_table_with_both_grains_and_a_value_determined_column asserts EXACTLY ONE table exists in the database, not merely that ours is present - a second table would give the ungoverned agent a join it could reason from."
+    },
+    {
+      "id": "AC6.1.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/column_register.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "BR4.5, the automatable half. COLUMN_REGISTER carries 17 rows each with naming_convention_source and ambiguity_class; register_errors() self-checks count, duplicates, empty sources, both grains present and at least one value-determined column. test_every_column_has_exactly_one_register_row also asserts exactly three columns carry the warehouse-local sentinel, and test_the_seventeen_column_names_are_pinned_exactly pins the names as a literal so a coordinated rename of register and DDL together cannot pass."
+    },
+    {
+      "id": "AC6.1.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/column_register.py",
+      "evidence": "meaninggate/synthetic_data/column_register.py and meaninggate/synthetic_data/names.py - the dated sign-off is recorded in source; there is deliberately NO test",
+      "notes": "HUMAN REVIEW, and it was actually performed: the human accepted public X12 837/835 implementation guides plus CMS and NUCC documentation as the cited source on 2026-09-24, with a 'warehouse-local, no X12 antecedent' sentinel for WH_ROW_ID, DNL_FLG and ADJ_TYP_CD. column_register.py line 22 records the sign-off and its date; names.py records the parallel collision review for the invented-name list. OK because the sign-off happened, NOT because an agent judged the naming adequate - which it cannot, and which is why OQ1 made this criterion human review rather than an automatable-looking check that could not bite."
+    },
+    {
+      "id": "AC6.1.4",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "BR4.2. test_the_schema_dump_carries_no_definitional_content checks the rendered dump against every register naming source, every ambiguity class and the X12 fragments. WarehouseSchemaDump is an explicit WHITELIST of table name and (column, type) pairs rather than a filtered dump, so a field added later cannot leak by default."
+    },
+    {
+      "id": "AC7.1.1",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_definitions.py",
+      "notes": "Not this unit's: the six denial-rate definitions and the dollars-at-risk metric are authored as data in U5. This unit's eligibility.py implements the same six membership rules as its OWN inline logic, deliberately and necessarily - A3 of ../functional-design/functional-spec.md records that the manifest must know what counts in order to be its oracle. U5 records AC7.1.1 as OK."
+    },
+    {
+      "id": "AC7.1.2",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_compiler.py",
+      "notes": "Not this unit's: there is no compiler here. Nothing in this unit constructs SQL except warehouse.py's DDL and its parameter-bound load path (NFR12.11)."
+    },
+    {
+      "id": "AC7.1.3",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_compiler.py and tests/semantic_layer/test_correctness.py",
+      "notes": "Not this unit's: the criterion requires the figure to be computed THROUGH the semantic layer's own metric interface, which is U5's. This unit supplies the exact oracle the criterion diffs against - the manifest's recorded numerator and denominator for the naive header-plus-rejections definition, committed 25.7% (AC5.1.6) - and nothing else here. U5 records this criterion as OK."
+    },
+    {
+      "id": "AC7.1.4",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_compiler.py and tests/semantic_layer/test_correctness.py",
+      "notes": "Not this unit's: the criterion requires the figure to be computed THROUGH the semantic layer's own metric interface, which is U5's. This unit supplies the exact oracle the criterion diffs against - the manifest's recorded numerator and denominator for the header-grain definition with duplicates and reversals, committed 22.8% (AC5.1.6) - and nothing else here. U5 records this criterion as OK."
+    },
+    {
+      "id": "AC7.1.5",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_compiler.py and tests/semantic_layer/test_correctness.py",
+      "notes": "Not this unit's: the criterion requires the figure to be computed THROUGH the semantic layer's own metric interface, which is U5's. This unit supplies the exact oracle the criterion diffs against - the manifest's recorded numerator and denominator for the line-grain definition counting patient responsibility, duplicates and reversals, committed 20.3% (AC5.1.6) - and nothing else here. U5 records this criterion as OK."
+    },
+    {
+      "id": "AC7.1.6",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_compiler.py and tests/semantic_layer/test_correctness.py",
+      "notes": "Not this unit's: the criterion requires the figure to be computed THROUGH the semantic layer's own metric interface, which is U5's. This unit supplies the exact oracle the criterion diffs against - the manifest's recorded numerator and denominator for the line-grain definition excluding reversals and duplicates, committed 15.8% (AC5.1.6) - and nothing else here. U5 records this criterion as OK."
+    },
+    {
+      "id": "AC7.1.7",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_compiler.py and tests/semantic_layer/test_correctness.py",
+      "notes": "Not this unit's: the criterion requires the figure to be computed THROUGH the semantic layer's own metric interface, which is U5's. This unit supplies the exact oracle the criterion diffs against - the manifest's recorded numerator and denominator for the governed first-pass line denial rate, committed 12.8% (AC5.1.6) - and nothing else here. U5 records this criterion as OK."
+    },
+    {
+      "id": "AC7.1.8",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_compiler.py and tests/semantic_layer/test_correctness.py",
+      "notes": "Not this unit's: the criterion requires the figure to be computed THROUGH the semantic layer's own metric interface, which is U5's. This unit supplies the exact oracle the criterion diffs against - the manifest's recorded numerator and denominator for the authorization-defect-only slice, committed 7.6% (AC5.1.6) - and nothing else here. U5 records this criterion as OK."
+    },
+    {
+      "id": "AC7.1.9",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_correctness.py",
+      "notes": "Not this unit's for the criterion as written (ordering and spread over the six rates computed through the metric interface); U5 records it as OK. This unit DOES hold the only check that validates the generator parameters producing that shape at all: tests/synthetic_data/test_world.py::test_the_six_rates_reproduce_the_reference_shape, added here because nothing else would have caught the ladder's original 9.4x spread against the required [2.87, 4.05]. Per the team rule the band is a shape sanity check subordinate to the exact manifest diff, not the correctness oracle."
+    },
+    {
+      "id": "AC7.1.10",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_record.py",
+      "notes": "Not this unit's: the metric result record with its four-part provenance is U5's. This unit produces the manifest, not a metric record; the two are deliberately different artifacts and the manifest must not be reachable from the metric path."
+    },
+    {
+      "id": "AC7.1.11",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_record.py",
+      "notes": "Not this unit's: the explicit undefined on an empty population belongs to U5's metric record. The manifest-side analogue IS asserted here - tests/synthetic_data/test_manifest.py::test_a_zero_denominator_yields_null_with_a_reason and ::test_an_empty_governed_population_is_refused_by_the_generator - but those are about the manifest and the generator, not about a metric result."
+    },
+    {
+      "id": "AC7.1.12",
+      "status": "Deferred",
+      "target": "owned by verification (U8): meaninggate/verification/reference_six_denial_rates.py, asserted in tests/verification/test_reference_pin.py::test_reference_stdout_matches_the_pinned_digest",
+      "notes": "Not this unit's: the reference spike's pinned stdout digest is U8's, and U5 also records it as Deferred to U8. Nothing in this unit imports or runs the reference implementation - which is itself the property AC9.3.2 depends on."
+    },
+    {
+      "id": "AC7.1.13",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_record.py",
+      "notes": "Not this unit's as written: 'when I read either metric result' is U5's record. The manifest-side counterpart is asserted here (tests/synthetic_data/test_world.py::test_definitions_five_and_six_share_their_denominator), which is what makes U5's shared-denominator statement checkable against an independent figure."
+    },
+    {
+      "id": "AC7.1.14",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_compiler.py",
+      "notes": "Not this unit's: whether the compiler ACTS on the stored grain field is U5's. This unit produces one wide table carrying both grains (BR4.1), which is the precondition that makes a grain-sensitive compiler meaningful."
+    },
+    {
+      "id": "AC7.1.15",
+      "status": "Deferred",
+      "target": "owned by semantic-layer (U5): meaninggate/semantic_layer/definitions.py, asserted in tests/semantic_layer/test_definitions.py::test_no_eligibility_predicate_exists_outside_a_definition",
+      "notes": "Not this unit's, and the boundary is worth stating because it looks like a violation and is not. U5's scan is scoped to U5's own modules (unit_module_paths(), excluding value_sets.py) and does NOT scan this unit. This unit's eligibility.py genuinely re-implements the same six membership rules in Python - deliberately, because VC-1 requires the oracle to be produced by an independent route, and a manifest computed by the path under test would make the zero diff prove that code equals itself. That is a recorded, intentional second implementation outside a metric definition, not drift; the exact diff in AC5.1.6 and AC7.1.3-AC7.1.8 is what keeps the two honest about each other."
+    },
+    {
+      "id": "AC8.1.1",
+      "status": "Deferred",
+      "target": "owned by harnesses (U6): meaninggate/harnesses/ungoverned.py, asserted in tests/harnesses/test_ungoverned_surface.py",
+      "notes": "Not this unit's: the tool surface is U6's. This unit supplies one of the two tools' content - warehouse.schema_dump(), which U6's describe_schema returns verbatim - and the confined connection the run_query tool executes against (NFR12.7-NFR12.9). U6 records AC8.1.1 as OK."
+    },
+    {
+      "id": "AC8.1.2",
+      "status": "Deferred",
+      "target": "owned by harnesses (U6): meaninggate/harnesses/ungoverned.py, asserted in tests/harnesses/test_ungoverned_surface.py::test_ungoverned_closure_reaches_no_governed_module",
+      "notes": "Not this unit's, but this unit's NFR4.1 is the half that nothing else would have covered: the column register sits inside ClaimWarehouse, whose dependent IS the ungoverned harness, so the register is in-process reachable by default. U6's closure walk now asserts both the governed-module half and the register half (test_only_column_names_is_imported_from_the_register)."
+    },
+    {
+      "id": "AC8.1.3",
+      "status": "Deferred",
+      "target": "owned by harnesses (U6): meaninggate/harnesses/transport.py, asserted in tests/harnesses/test_transport.py",
+      "notes": "Not this unit's: identical model identifier and temperature across both harnesses (TC-5) is U6's with U2's model client. Nothing in this unit constructs a model client at all, which is the other half of AC9.3.2."
+    },
+    {
+      "id": "AC8.1.4",
+      "status": "Deferred",
+      "target": "owned by harnesses (U6): meaninggate/harnesses/question.py, asserted in tests/harnesses/test_determinism.py",
+      "notes": "Not this unit's: the canonical question text and its identical delivery to both harnesses are U6's."
+    },
+    {
+      "id": "AC8.1.5",
+      "status": "Deferred",
+      "target": "owned by harnesses (U6) and the runner (U9): meaninggate/harnesses/governed.py, asserted in tests/harnesses/test_determinism.py",
+      "notes": "Not this unit's: the two section opening lines naming each harness's tools and available definitions are a presentation surface U6 and U9 own. U6 records AC8.1.5 as OK."
+    },
+    {
+      "id": "AC9.1.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "BR2.2, the static half. test_the_emitter_reaches_neither_warehouse_nor_semantic_layer walks Import and ImportFrom from the full syntax tree rooted at manifest.py and closes transitively over meaninggate.*, so function-local imports are caught; test_the_generator_imports_nothing_from_the_semantic_layer is rooted at generator.py AND eligibility.py. Satisfying this forced __init__.py to lazy re-exports - see code-summary.md. verification records AC9.1.1 as N/A, delivered here."
+    },
+    {
+      "id": "AC9.1.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/manifest.py",
+      "evidence": "tests/synthetic_data/test_manifest.py",
+      "notes": "BR2.2, the runtime half and strictly stronger. test_no_warehouse_module_in_sys_modules_after_manifest_production inspects sys.modules in a FRESH subprocess after manifest production, which static analysis alone cannot do because it misses importlib.import_module. verification records AC9.1.2 as N/A, delivered here."
+    },
+    {
+      "id": "AC9.3.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/seeding.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "BR1.2. Every draw comes from a random.Random built by seeding.rng_for or seeding.root_rng, and per-entity randomness derives from derive_sub_seed(root, identity) via blake2b so generation order cannot perturb unrelated entities. The signature half of the criterion is not signature-inspectable in any useful sense; AC9.3.5 is where its real content is asserted. verification records AC9.3.1 as N/A, delivered here."
+    },
+    {
+      "id": "AC9.3.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/__init__.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "BR1.2. test_importing_every_module_mutates_no_global_random_state imports EVERY module of this package in a subprocess and compares random.getstate() before and after - a subprocess because the state must start pristine. The criterion's second clause, 'and it constructs no model client', is true by construction and checkable: nothing under meaninggate/synthetic_data/ references boto3 or meaninggate.foundations.model_client, which is also what makes AC1.1.5's no-credential-error claim true. Stated rather than asserted: no test here fails if a future module adds that import. verification records its own AC9.3.2 row as OK for the reference-implementation side."
+    },
+    {
+      "id": "AC9.3.3",
+      "status": "Deferred",
+      "target": "owned by verification (U8): tests/verification/_children.py, asserted in tests/verification/test_independence.py",
+      "notes": "Not this unit's, and it cannot be: the criterion says in terms that it cannot be a member of the suite whose order-independence it asserts. U8 owns the separate command, the two recorded shuffle seeds and the disabled per-test reseeding. This unit's contribution is having no import-time global-state mutation for it to find (AC9.3.2)."
+    },
+    {
+      "id": "AC9.3.4",
+      "status": "Deferred",
+      "target": "owned by verification (U8): meaninggate/verification/reference_output.py, asserted in tests/verification/test_reference_pin.py",
+      "notes": "Not this unit's: the reference implementation is exercised as a SUBPROCESS by U8, never imported. Nothing in this unit imports it either, which is the condition that makes AC9.3.2's universal quantifier true at all."
+    },
+    {
+      "id": "AC9.3.5",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/seeding.py",
+      "evidence": "tests/synthetic_data/test_determinism.py",
+      "notes": "BR1.2 and BR1.3, and the criterion itself says this single assertion subsumes AC9.3.1's real content. test_byte_identical_after_a_thousand_global_draws perturbs the global stream in-process with 1,000 draws and still matches a pristine subprocess's output at the same seed. test_no_builtin_hash_on_any_generation_path (AST scan) proves hash() is nowhere on the path, since hash() over str is per-process randomised. verification records AC9.3.5 as N/A, delivered here."
+    },
+    {
+      "id": "AC9.6.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/generator.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "BR1.7 and NFR12.2. GeneratorParameters.synthetic_identifier_prefix ('SYN-') is applied to every member and subscriber identifier; test_every_member_identifier_carries_the_synthetic_prefix checks BOTH fields. The criterion was rewritten upstream to require a recorded prefix precisely because 'does not look real' has no oracle for identifiers with no universal format."
+    },
+    {
+      "id": "AC9.6.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/names.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "BR1.7 and NFR12.3, the one identifier class that is decidable. names.invalid_npi deliberately writes a wrong Luhn check digit and names.is_valid_npi implements the real algorithm with the 80840 prefix; test_every_npi_fails_a_real_luhn_validation runs it over every generated provider, with NEGATIVE CONTROL test_the_luhn_validator_accepts_a_known_valid_number whose valid number is CONSTRUCTED from the algorithm rather than taken from a real provider - a genuine NPI in this repository being the thing the requirement exists to prevent."
+    },
+    {
+      "id": "AC9.6.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/names.py",
+      "evidence": "tests/synthetic_data/test_world.py",
+      "notes": "BR1.7 and NFR12.4. names.py holds the curated invented vocabularies and records the collision review with its grounds, dated 2026-09-24, in the same form as AC6.1.3's register sign-off; test_every_organisation_name_comes_from_the_curated_list asserts no generated organisation name falls outside ALL_ORGANISATION_NAMES. The review is a human judgement, not a registry lookup - see code-summary.md A3."
+    },
+    {
+      "id": "AC9.7.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/violations.py",
+      "evidence": "tests/synthetic_data/test_violations.py",
+      "notes": "BR3.1 and BR3.2. ViolationInjector generates a world then applies ONE named shape with dataclasses.replace; world_with() returns (GeneratedWorld, InjectedViolation). test_an_unknown_shape_is_refused makes an unproducible shape fail loudly rather than returning the world unchanged. ontology records its own AC9.7.1 row from the gate-terms side; this is the generator side the criterion actually names."
+    },
+    {
+      "id": "AC9.7.2",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/violations.py",
+      "evidence": "tests/synthetic_data/test_violations.py",
+      "notes": "BR3.2 and BR3.3, and the non-circular form matters here. test_the_injector_record_has_exactly_one_member_and_names_the_shape asserts against the INJECTOR's own record - shape, subject_identifier, field_name, and a description deliberately NOT copied from the gate's wording - never against the gate's view, so the gate is not used to certify its own fixture. test_the_clean_world_carries_an_empty_injected_set is the control."
+    },
+    {
+      "id": "AC9.7.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/violations.py",
+      "evidence": "tests/synthetic_data/test_violations.py",
+      "notes": "BR3.2. all_shapes() enumerates the three shapes the gate must detect, and there are THREE separate test functions - test_denied_line_without_reason_code_is_injected_alone, test_patient_responsibility_typed_as_denial_is_injected_alone, test_service_date_outside_coverage_span_is_injected_alone - each asserting its injected world differs from the clean world in EXACTLY ONE row. One combined fixture would pass even if two of the three were never produced. test_the_service_date_violation_moves_the_date_not_the_span pins the shape of the third."
+    }
+  ],
+  "notes": [
+    "Check 10 of ../infrastructure-design/cicd-pipeline.md - the VC-1 negative control - is NOT implemented here. It requires changing a U5 metric definition and observing the exact diff go non-zero, and U5 does not exist. It stands as a recorded obligation on Bolt 6. Listing it as done would be the 'guard present but inert' failure this project keeps catching.",
+    "41 of the 43 checks are implemented: 43 minus check 1 (a dependency-install script, not a pytest check) and check 10 above.",
+    "All 51 tests named in unit-test-instructions.md exist, verified by collecting the suite and comparing names against the instruction list rather than by inspection. 11 further tests were added: test_the_six_rates_reproduce_the_reference_shape (VC-3/AC7.1.9, whose parameter choice nothing else would have validated), test_line_outcome_weights_must_sum_to_the_denominator, test_an_empty_governed_population_is_refused_by_the_generator, test_a_reversal_is_never_counted_as_a_denial, test_definitions_five_and_six_share_their_denominator (AC7.1.13), test_front_end_rejections_produce_no_warehouse_rows, test_a_stale_warehouse_file_is_replaced_not_appended, test_the_seventeen_column_names_are_pinned_exactly (BR4.4, previously toothless), test_the_warehouse_raises_with_its_cause_on_an_inconsistent_world (BR4.8), test_update_fails_on_the_ungoverned_connection, test_the_two_refusal_mechanisms_are_distinguishable, test_a_missing_warehouse_fails_informatively, test_an_unknown_shape_is_refused, test_no_generation_path_reads_a_wall_clock and test_the_logical_tick_is_a_function_of_the_seed (BR2.5).",
+    "world_with() returns (GeneratedWorld, InjectedViolation) rather than C5's bare GeneratedWorld. This is a deliberate divergence from a frozen contract, approved by the human on 2026-09-24 as an amendment to C5; contract-summary.md still needs that amendment applied.",
+    "Six defects were found by RUNNING the code rather than reading it: the ladder did not reproduce the reference shape (spread 9.4x against a required [2.87, 4.05]); the four independent line draws permitted states X12 does not produce; the band was under-powered at 4,000 claims (12 of 40 seeds failed on sampling noise alone); _date was non-monotonic so a fifth of coverage spans terminated before they began; the clean fixture already carried violation shape 3, which would have required U6's gate to be broken for its acceptance test to pass; and field_count was a hand-written 10 against 11 actual fields. All six are recorded in code-summary.md.",
+    "The frozen reference spike is untouched: six-denial-rates.py still produces stdout digest 096eb20d63602fb9afe416947cd953906ab2313a237b26192231164d71783ee7.",
+    "BUILD-AND-TEST LOOP-BACK 1, U3 TRACEABILITY REPAIR (2026-10-01), record-only - no file under meaninggate/, tests/ or README.md was touched. Three changes. (1) All 51 BR/NFR rows were converted to the schema the passing units use: `target` is now the implementing file path, `evidence` the test file, and every word of the previous prose was moved verbatim into `notes`, with any addendum appended after a `||` marker so the original text stays readable. Targets and evidence were derived from the prose itself - each named symbol resolved to its defining module and each named test function to the file that defines it - and every path was checked to exist. (2) The three rows carrying the invalid status PARTIAL were re-read and given honest statuses: NFR4.1 to OK (its stated blocker has lifted), BR4.3 and NFR4.2 to GAP (each is a conjunction with one conjunct still asserted by nothing). (3) 53 acceptance criteria were added, the set the sensor derives from the ten stories unit-of-work-story-map.md maps to U3 - the six it owns (US5.1, US6.1, US9.1, US9.3, US9.6, US9.7) and the four it also spans (US3.1, US3.3, US7.1, US8.1). 23 are OK here; 30 are Deferred, each naming the unit and the test file that actually discharges it, verified by reading that unit's own traceability.json rather than assumed.",
+    "THE PROMPT-CONTENT SCAN IS THE ONE REAL HOLE THIS PASS FOUND, and it was not visible before because PARTIAL hid it. BR4.3 and NFR4.2 both require that no register content enters the ungoverned prompt. The ungoverned prompt now exists - meaninggate/harnesses/ungoverned.py::_render_prompt composes a preamble, the schema dump, the canonical question, an answer-format instruction, the tool transcript and a closing - and nothing scans the rendered string for naming_convention_source or ambiguity_class values. The schema-dump section IS scanned, so the uncovered surface is the static sections plus the tool-result transcript. It is recorded as GAP rather than Deferred because no unit has taken it on: U6 owns the prompt, U6's own traceability does not claim it, and an unowned obligation dressed as Deferred would disappear.",
+    "WHY NFR12.1 STAYS A GAP. Its pass/fail criterion - a source scan finding no file read, no network call and no committed data fixture on the generation path, plus the invalid worlds tracing to the injection mode - is in fact discharged, so a narrow reading would let this row flip to OK in exactly the pass that wants the sensor green. It is not flipped. NFR12.1's requirement sentence is the repository-wide claim that every dataset here originates from this generator, and assumption A1 of ../nfr-requirements/security-requirements.md states plainly that nothing detects real data introduced by hand and that all three mechanical enforcement options were declined upstream. Nobody is owed it, so GAP rather than Deferred.",
+    "THE SENSOR STILL REPORTS pass:false, AND THAT IS THE HONEST OUTCOME. The traceability sensor counts every GAP as a finding, so a unit with any honest gap cannot reach pass:true. 104 findings became 3, all of them GAP rows: BR4.3, NFR4.2 and NFR12.1. The 47 invalid_targets, the 3 invalid_entries and the 53 missing_from_upstream_ids are all cleared. Turning the last three green would require relabelling two half-covered conjunctions and one unenforced constraint as OK, which is the move team.md and project.md forbid in terms."
+  ]
+}

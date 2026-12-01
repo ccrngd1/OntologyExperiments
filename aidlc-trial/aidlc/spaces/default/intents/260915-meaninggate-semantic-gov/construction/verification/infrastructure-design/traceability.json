@@ -1,0 +1,391 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u8-verification",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR3.5",
+    "NFR3.6",
+    "NFR3.7",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR4.7",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR7.5",
+    "NFR7.6",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR9.4",
+    "NFR9.5",
+    "NFR10.1",
+    "NFR10.2",
+    "NFR11.1",
+    "NFR11.2",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR13.5",
+    "NFR13.6",
+    "NFR13.7",
+    "NFR14.1",
+    "NFR14.2",
+    "NFR15.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "checks V12, V13"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "checks V14",
+      "notes": "The manifest's own independence from the semantic layer is U3's property and U3's tests."
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "checks V40"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "checks V41, V42"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "checks V43"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "checks V44"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "checks V82, VL1",
+      "notes": "The AC3.2.5 wording change is owed to User Stories."
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "checks V33, V29, V31"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "checks V34"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "checks V35"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "checks V36, V15"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "checks V37, V32, V84, V86, V87, V88, V89",
+      "notes": "The three new fields and the resolved claim count are U3's change, made in this unit's commit 2 (group Q)."
+    },
+    {
+      "id": "NFR3.6",
+      "status": "OK",
+      "target": "checks V38"
+    },
+    {
+      "id": "NFR3.7",
+      "status": "OK",
+      "target": "checks V26, V27, V28",
+      "notes": "The AC9.2.2 wording change (the executor, the loader, predicates.py) is owed to User Stories."
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "checks V45"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "checks V39"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "checks V52"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "checks V52",
+      "notes": "Appending the completion record before verification is owed to U9."
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "checks V54, V55"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "checks V65, V67"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "OK",
+      "target": "checks V19, V64, V66"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "checks V48"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "checks V49"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "checks V50, V70"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "checks V51",
+      "notes": "V51 uses a 300-claim world, not 4,000. Evaluating the row at the default 20,000 claims is owed to U9's model-free command test. The built class is GeneratorParameters."
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "checks V1, V4, V5"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "checks V53"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "checks V58"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "checks V17, V22"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "checks V18",
+      "notes": "Decimal(<str Constant>) is accepted as the literal form SD8 uses."
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "checks V61",
+      "notes": "Mapping thesis_outcome to exit status is owed to U9."
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "checks V59"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "checks V60"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "checks V62"
+    },
+    {
+      "id": "NFR7.6",
+      "status": "OK",
+      "target": "checks V63"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "checks V76, V77"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "checks V82, VL1"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "checks V24",
+      "notes": "The check imports every verification submodule, not only the lazy package root."
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "checks V67"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "checks V16"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "checks V7, V8"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "checks V9"
+    },
+    {
+      "id": "NFR9.4",
+      "status": "OK",
+      "target": "checks V67, V51, budget measurement",
+      "notes": "Measured at code generation, not asserted. The 20,000-claim end-to-end run is owed to U9."
+    },
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "checks V3"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "checks V82",
+      "notes": "The interpreter floor is U6's check 61, unchanged; V82 places this unit's tests inside its child."
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "checks V1, V77",
+      "notes": "Interpreter independence of the digest is evidence restated in the code summary, not a suite check."
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "checks V25, V91"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "checks V8"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "checks V81, V8"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "checks V69"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "checks V17"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "checks V79",
+      "notes": "Also the two runs of the order-independence command, invoked explicitly at code generation."
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "checks V78"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "checks V80",
+      "notes": "Both runs are recorded at code generation. The README entry is owed to U9."
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "checks V6"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "OK",
+      "target": "checks V23"
+    },
+    {
+      "id": "NFR13.6",
+      "status": "OK",
+      "target": "checks V72, V73, V74"
+    },
+    {
+      "id": "NFR13.7",
+      "status": "OK",
+      "target": "checks V77",
+      "notes": "The __pycache__ that U5's child writes is owed to U5. U1's .ruff_cache goes with the guard deleted in V90."
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "checks V65",
+      "notes": "Wrapping to 76 columns at indent 14 is owed to U9."
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "checks V70"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "checks V83",
+      "notes": "Where the gate's stdout progress lines sit beside the report is owed to U9."
+    }
+  ]
+}

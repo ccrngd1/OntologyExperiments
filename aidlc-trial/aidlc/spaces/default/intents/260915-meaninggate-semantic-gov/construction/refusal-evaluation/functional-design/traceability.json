@@ -1,0 +1,123 @@
+{
+  "stage": "functional-design",
+  "unit": "u7-refusal-evaluation",
+  "upstream_ids": [
+    "AC3.5.1",
+    "AC3.5.2",
+    "AC3.5.3",
+    "AC3.5.4",
+    "AC3.5.5"
+  ],
+  "coverage": [
+    {
+      "id": "AC3.5.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "AC3.5.2",
+      "status": "OK",
+      "target": "BR1.2 BR2.2",
+      "notes": "BR1.5's answer-expecting floor and BR2.7's split reporting are what make an always-refusing harness visible."
+    },
+    {
+      "id": "AC3.5.3",
+      "status": "OK",
+      "target": "BR1.3"
+    },
+    {
+      "id": "AC3.5.4",
+      "status": "OK",
+      "target": "BR2.1 BR2.4 BR2.8",
+      "notes": "A refusal now exists only with the explicit CANNOT ANSWER: token (Q3), so a figure-free unsupported claim is no longer scored as a refusal; a gate-caught figure is not_met (BR2.8)."
+    },
+    {
+      "id": "AC3.5.5",
+      "status": "OK",
+      "target": "BR1.4 BR2.3",
+      "notes": "Correctness of the canonical entry is verified by U8's VC-1 manifest diff on the full run (Q4, superseding Q1); this unit records the flag and the rationale."
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR1.6",
+      "status": "N/A",
+      "target": "authoring discipline: expected-answer entries ask only what the governed tools can express"
+    },
+    {
+      "id": "BR1.7",
+      "status": "N/A",
+      "target": "the set is literal authored content in stable order; derived from components.md and TC-7"
+    },
+    {
+      "id": "BR2.5",
+      "status": "N/A",
+      "target": "no cache or replay; derived from the project's forbidden-cached-response rule and FR7.7"
+    },
+    {
+      "id": "BR2.6",
+      "status": "N/A",
+      "target": "error-class branching and abandon-without-file on fatal; derived from C14's invariants and AC4.3.2"
+    },
+    {
+      "id": "BR3.1",
+      "status": "N/A",
+      "target": "C14 exactly, no persisted float"
+    },
+    {
+      "id": "BR3.2",
+      "status": "N/A",
+      "target": "traceable to the C6 scoring run record"
+    },
+    {
+      "id": "BR3.3",
+      "status": "N/A",
+      "target": "scored_at from an injected clock"
+    },
+    {
+      "id": "BR3.4",
+      "status": "N/A",
+      "target": "opt-in, marker-gated; keeps FR9.3's default at 23 calls"
+    },
+    {
+      "id": "BR3.5",
+      "status": "N/A",
+      "target": "required seed and claim count recorded in C14 (Q2, Q5); the preflight refusal is U9's, because U9 builds the world"
+    },
+    {
+      "id": "BR3.6",
+      "status": "N/A",
+      "target": "atomic write; C14's absent-by-default"
+    },
+    {
+      "id": "BR3.7",
+      "status": "N/A",
+      "target": "fixture lives under tests/ with a fixture- identifier, never at the runner's path"
+    },
+    {
+      "id": "BR1.5",
+      "status": "N/A",
+      "target": "answer-expecting floor; the set's negative control against an always-refusing harness"
+    },
+    {
+      "id": "BR2.7",
+      "status": "N/A",
+      "target": "scores split by expected behaviour; review iteration 1 finding A1"
+    },
+    {
+      "id": "BR3.8",
+      "status": "N/A",
+      "target": "one iteration per question, appended by the harness itself before any raise (a U6 obligation under BR3.10)"
+    },
+    {
+      "id": "BR3.9",
+      "status": "N/A",
+      "target": "the scoring run's record lives in its own file, and the command refuses to start onto an existing one"
+    },
+    {
+      "id": "BR3.10",
+      "status": "N/A",
+      "target": "five U6 obligations: the refusal token (governed non-canonical prompt only), the narrow glued-figure tokeniser fix, an error class on GovernedRunFailed, self-appended error iterations, and the conditioned format line"
+    }
+  ]
+}

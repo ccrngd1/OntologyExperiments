@@ -1,0 +1,79 @@
+{
+  "stage": "code-generation",
+  "unit": "harnesses",
+  "version": 1,
+  "writes": [
+    {
+      "path": "meaninggate/harnesses/__init__.py"
+    },
+    {
+      "path": "meaninggate/harnesses/question.py"
+    },
+    {
+      "path": "meaninggate/harnesses/transport.py"
+    },
+    {
+      "path": "meaninggate/harnesses/ungoverned.py"
+    },
+    {
+      "path": "meaninggate/harnesses/presentation.py"
+    },
+    {
+      "path": "meaninggate/harnesses/governed.py"
+    },
+    {
+      "path": "meaninggate/harnesses/governed_terms.py"
+    },
+    {
+      "path": "meaninggate/foundations/model_client.py"
+    },
+    {
+      "path": "meaninggate/foundations/answer_extraction.py"
+    },
+    {
+      "path": "pyproject.toml"
+    },
+    {
+      "path": "tests/harnesses/__init__.py"
+    },
+    {
+      "path": "tests/harnesses/_support.py"
+    },
+    {
+      "path": "tests/harnesses/test_confinement_probe.py"
+    },
+    {
+      "path": "tests/harnesses/test_transport.py"
+    },
+    {
+      "path": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "path": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "path": "tests/harnesses/test_governed_surface.py"
+    },
+    {
+      "path": "tests/harnesses/test_validation.py"
+    },
+    {
+      "path": "tests/harnesses/test_determinism.py"
+    },
+    {
+      "path": "tests/harnesses/test_live.py"
+    },
+    {
+      "path": "tests/foundations/test_model_client.py"
+    },
+    {
+      "path": "tests/foundations/test_answer_extraction.py"
+    },
+    {
+      "path": "tests/foundations/_recorded_run_6_ungoverned_answers.py"
+    },
+    {
+      "path": "tests/foundations/test_recorded_run_6_answer_extraction.py"
+    }
+  ]
+}

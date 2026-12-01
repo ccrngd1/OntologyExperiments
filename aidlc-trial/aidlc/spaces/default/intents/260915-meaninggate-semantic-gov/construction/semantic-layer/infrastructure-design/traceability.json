@@ -1,0 +1,164 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "semantic-layer",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR3.4",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR12.2",
+    "NFR12.4",
+    "NFR13.2",
+    "NFR15.1",
+    "NFR15.2",
+    "NFR15.3",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR13.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "checks 23, 24"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "checks 29, 30"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "checks 27, 28"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "checks 19, 21, 22, and check 1's own ORDER BY assertion"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "check 20"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "checks 57, 58"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "checks 31, 32"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "check 38"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "check 31 — the compiled-query identifier is one of the record fields checks 31 and 32 assert present and rejected-if-absent"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "checks 43, 44, 45"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "checks 1, 4, 5, 6, 7"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "checks 1, 10, 11, and the three mistake controls 13, 15, 17"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "check 18 — self-proving across at least five seeds. Recorded OK at this stage because a CHECK can exist for it even though no design decision could discharge it, which is why nfr-design marked it Deferred"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "checks 65, 66"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "check 67"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "check 68"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "check 77 — measures and reports rather than asserting a bound this unit does not own"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "checks 61, 62, 71"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "checks 69, 70, 71"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "check 76"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "check 72"
+    },
+    {
+      "id": "NFR15.2",
+      "status": "OK",
+      "target": "check 73"
+    },
+    {
+      "id": "NFR15.3",
+      "status": "OK",
+      "target": "check 74"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "checks 2, 3 — check 3 is the diff's negative control and the most important check in the unit"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "check 46 — valid only if the registry declares its own metric names rather than importing the generator's constant; see the artifact's note"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "check 75"
+    }
+  ]
+}

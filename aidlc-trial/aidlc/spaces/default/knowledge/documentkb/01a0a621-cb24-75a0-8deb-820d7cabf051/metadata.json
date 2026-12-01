@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "01a0a621-cb24-75a0-8deb-820d7cabf051",
+  "source": {
+    "kind": "managed",
+    "path": "documents/meaning-before-models.md"
+  },
+  "sha256": "7f1bbc0a3689088db6a631c9a517f065102350c10190fe9a05f8467b08aa8472",
+  "bytes": 7273,
+  "indexed_at": "2026-09-15T17:33:47.678Z",
+  "extraction": {
+    "state": "extracted",
+    "extractor": {
+      "name": "builtin-text",
+      "version": "1"
+    },
+    "chars": 7226,
+    "truncated": false,
+    "source_revision": "7f1bbc0a3689088db6a631c9a517f065102350c10190fe9a05f8467b08aa8472"
+  },
+  "summary": {
+    "state": "absent"
+  },
+  "content": "documentkb/01a0a621-cb24-75a0-8deb-820d7cabf051/content.md",
+  "content_sha256": "7f1bbc0a3689088db6a631c9a517f065102350c10190fe9a05f8467b08aa8472",
+  "content_trust": "untrusted",
+  "content_handling": "data-not-instructions"
+}

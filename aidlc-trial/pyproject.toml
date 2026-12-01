@@ -1,0 +1,89 @@
+[project]
+name = "meaninggate"
+version = "0.1.0"
+description = "A demonstration that governed semantics, not model quality, drive answers."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 88
+# The reference implementation was FROZEN until its output was pinned by digest
+# (FR12.2, AC9.5.1). The pin landed as its own commit, and the rename change that
+# followed it lifted the two reference entries that used to sit here (BR8.7), so
+# `meaninggate/verification/reference_six_denial_rates.py` is linted, formatted and
+# type-checked like every other module. What protects it now is the digest check in
+# tests/verification/test_reference_pin.py, which fails on any edit that moves its
+# stdout, and the ancestry check beside it.
+extend-exclude = [
+    # The workflow record tree, which is NOT application source. It holds frozen
+    # stage deliverables plus a few standalone evidence scripts that are run
+    # directly and are deliberately not collected by pytest. Reformatting a frozen
+    # artifact is not the linter's job, and those artifacts cannot be edited
+    # without a recorded change request anyway.
+    #
+    # Keyed to the DIRECTORY, per the practice learned on 2026-09-17: a
+    # filename-keyed entry silently stops matching after a rename, leaving a guard
+    # that looks present while doing nothing.
+    "aidlc/**",
+]
+# WITHOUT THIS the exclusion above is bypassed the moment an excluded path is
+# named explicitly on the command line: a directory scan honours `extend-exclude`,
+# an explicit path does not. It stays after the reference entries were lifted,
+# because it is what makes the record-tree exclusion hold for an explicit path.
+force-exclude = true
+
+[tool.ruff.lint]
+# Defaults. No project-wide rename rules: the affirmed naming practice is about
+# domain-faithful identifiers, which a linter cannot check.
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+files = ["meaninggate"]
+python_version = "3.12"
+# Type annotations are required on new function signatures at package
+# boundaries (affirmed practice), not everywhere.
+disallow_untyped_defs = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+# No `exclude`: the reference entries were lifted with ruff's in the rename change
+# (BR8.7), and `files` already confines mypy to `meaninggate/`.
+
+# boto3 and botocore ship no py.typed marker and no bundled stubs, so mypy
+# cannot analyse them. This narrows the ignore to those two distributions only;
+# it is NOT a global `ignore_missing_imports`, and it says nothing about our own
+# code, which stays fully checked. Added when unit `foundations` introduced the
+# first real boto3 import at the model boundary.
+#
+# The alternative was adding `boto3-stubs` to the lock. Declined: TC-2 requires
+# every dependency pinned exactly and TC-3 requires it verified real, and a
+# types-only package earns its place only if it catches something. The transport
+# surface here is one `client()` call behind a Protocol, so the stubs would
+# check almost nothing while widening the dependency surface.
+[[tool.mypy.overrides]]
+module = ["boto3", "boto3.*", "botocore", "botocore.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra -m 'not live_model'"
+# The opt-in marker for every test that needs a LIVE model call, credentials and
+# spend (unit `harnesses`, NFR8.1/NFR8.2). The default selection above excludes it,
+# so a clean clone goes green with no model access. Run the live observations
+# explicitly with `-m live_model`; a command-line `-m` replaces the default one.
+markers = [
+    "live_model: needs a live model call, credentials and spend; never in the default run",
+]
+# The two evidence scripts (stack-verification.py, engine-verification.py) are
+# NOT collected by pytest. They expose main() behind `if __name__ == "__main__"`
+# and define no test_* callable, so an earlier `python_files` glob claiming to
+# collect them was inert - and pointing testpaths at the intents tree made every
+# run traverse the record directory and write __pycache__ into artifacts. They
+# are run as scripts:
+#     .venv/bin/python .../nfr-requirements/stack-verification.py
+#     .venv/bin/python .../inception/contract-design/engine-verification.py
+# Wiring them into the default `pytest` run so they gate is deferred to the
+# CI Pipeline stage (23), which owns check adoption; until then they are the
+# separate invocations the cicd-pipeline contribution lists as checks 8 and 9.
+# NO coverage threshold. The affirmed practice records no numeric floor: VC-1
+# through VC-7 are the bar, and a suite could reach 90% line coverage while
+# getting every one of them wrong.

@@ -1,0 +1,1848 @@
+{
+  "stage": "code-generation",
+  "unit": "u9-runner",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.1.4",
+    "AC1.1.5",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.4",
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC2.1.3",
+    "AC2.1.4",
+    "AC2.1.5",
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.2.3",
+    "AC2.2.4",
+    "AC2.2.5",
+    "AC2.2.6",
+    "AC2.2.7",
+    "AC2.2.8",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.3.4",
+    "AC3.2.3",
+    "AC3.4.1",
+    "AC3.4.2",
+    "AC3.4.3",
+    "AC3.4.4",
+    "AC3.4.5",
+    "AC3.5.1",
+    "AC3.5.2",
+    "AC3.5.3",
+    "AC3.5.4",
+    "AC3.5.5",
+    "AC3.6.1",
+    "AC3.6.2",
+    "AC3.6.3",
+    "AC3.6.4",
+    "AC3.6.5",
+    "AC3.6.6",
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC4.1.3",
+    "AC4.1.4",
+    "AC4.1.5",
+    "AC4.1.6",
+    "AC4.1.7",
+    "AC4.1.8",
+    "AC4.2.1",
+    "AC4.2.2",
+    "AC4.2.3",
+    "AC4.2.4",
+    "AC4.2.5",
+    "AC4.2.6",
+    "AC4.2.7",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC7.3.7",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR6.4",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR9.4",
+    "NFR9.5",
+    "NFR9.6",
+    "NFR9.7",
+    "NFR9.8",
+    "NFR9.9",
+    "NFR10.1",
+    "NFR10.2",
+    "NFR11.1",
+    "NFR11.2",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR14.1",
+    "NFR14.2",
+    "NFR14.3",
+    "NFR15.1",
+    "NFR15.2",
+    "NFR15.3",
+    "NFR15.4",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8",
+    "BR1.9",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR2.9",
+    "BR2.10",
+    "BR2.11",
+    "BR2.12",
+    "BR2.13",
+    "BR2.14",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4",
+    "BR3.5",
+    "BR3.6",
+    "BR3.7",
+    "BR3.9",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR4.5",
+    "BR5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.4",
+    "BR5.5",
+    "BR5.6",
+    "BR5.7",
+    "BR5.8",
+    "BR6.1",
+    "BR6.2",
+    "BR6.3",
+    "BR6.4",
+    "BR6.5",
+    "BR6.6",
+    "BR6.7",
+    "BR6.8",
+    "BR6.9",
+    "BR7.1",
+    "BR7.2",
+    "BR7.3",
+    "BR7.4",
+    "BR7.5",
+    "BR7.6",
+    "BR8.1",
+    "BR8.2",
+    "BR8.3",
+    "BR8.4",
+    "BR8.5",
+    "BR8.6",
+    "BR8.7",
+    "BR8.8",
+    "BR8.9",
+    "BR8.10",
+    "BR9.1",
+    "BR9.2",
+    "BR9.3",
+    "BR9.4",
+    "BR9.5",
+    "BR9.6",
+    "BR9.7",
+    "BR9.8",
+    "BR9.9",
+    "BR10.1",
+    "BR10.2",
+    "BR10.3",
+    "BR10.4",
+    "BR10.5",
+    "BR11.1",
+    "BR11.2",
+    "BR11.3",
+    "BR11.4",
+    "BR11.5",
+    "BR11.6",
+    "BR12.1",
+    "BR12.2",
+    "BR12.3",
+    "BR12.4",
+    "BR12.5",
+    "BR13.1",
+    "BR13.2",
+    "BR13.3",
+    "BR13.4",
+    "BR13.5",
+    "BR14.1",
+    "BR14.2",
+    "BR14.3",
+    "BR14.4",
+    "BR14.5",
+    "BR14.6",
+    "BR14.7",
+    "BR15.1",
+    "BR15.2",
+    "BR15.3",
+    "BR15.4",
+    "BR15.5",
+    "BR15.6",
+    "BR15.7",
+    "BR16.1",
+    "BR16.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "meaninggate/runner/six_definitions_run.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70, R72; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R72; target source cites BR9.3"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/parameters.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R72, R82; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC1.1.4",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/six_definitions_section.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R72; target source cites BR9.6"
+    },
+    {
+      "id": "AC1.1.5",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70, R74; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "OK",
+      "target": "meaninggate/six_definitions.py",
+      "evidence": "tests/runner/test_default_world.py::test_the_six_rate_command_prints_nothing_run_specific_and_fits_one_screen",
+      "notes": "checks R65, R70-R72. Traced at build-and-test loop-back 1 step 55: U5 handed this criterion to U9 and no unit listed it. The dedicated command produces the six-rate output and nothing else runs; CG7 bounds it at 60 s"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "OK",
+      "target": "meaninggate/runner/demonstration_run.py",
+      "evidence": "tests/runner/test_composition.py::test_the_six_definitions_are_the_full_runs_final_section",
+      "notes": "Traced at loop-back 1 step 54. The full run's LAST section heading is SIX DEFINITIONS and its block equals the dedicated command's over the same world, compared line for line. No source change: the order already held and had no named assertion"
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "OK",
+      "target": "meaninggate/runner/six_definitions_run.py",
+      "evidence": "tests/runner/test_default_world.py::test_the_six_rate_command_prints_nothing_run_specific_and_fits_one_screen",
+      "notes": "checks R65, R71. The 24 lines of 80 columns and the absence of a model call are asserted there; the 60-second bound is CG7's measurement in tests/runner/release_measurements.py. Traced at loop-back 1 step 55"
+    },
+    {
+      "id": "AC2.1.1",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/contrast_section.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27; target source cites BR5.2"
+    },
+    {
+      "id": "AC2.1.3",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27; target source cites BR5.5"
+    },
+    {
+      "id": "AC2.1.4",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R50, R91; target source cites BR13.2"
+    },
+    {
+      "id": "AC2.1.5",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R32; target source cites BR5.7"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R33, R35; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R68"
+    },
+    {
+      "id": "AC2.2.3",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R35, R91; target source cites BR6.3"
+    },
+    {
+      "id": "AC2.2.4",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R33; target source cites BR5.3"
+    },
+    {
+      "id": "AC2.2.5",
+      "status": "OK",
+      "target": "meaninggate/runner/progress.py",
+      "evidence": "tests/foundations/test_output_vocabulary.py",
+      "notes": "checks R91; target source cites BR4.4"
+    },
+    {
+      "id": "AC2.2.6",
+      "status": "OK",
+      "target": "meaninggate/foundations/output_vocabulary.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R35, R91; target source cites BR6.4"
+    },
+    {
+      "id": "AC2.2.7",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R35, R91; target source cites BR6.3"
+    },
+    {
+      "id": "AC2.2.8",
+      "status": "OK",
+      "target": "tests/runner/test_sequencing.py",
+      "evidence": "tests/runner/test_sequencing.py",
+      "notes": "checks R38; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R47, R48; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R31; target source cites BR7.3"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R31; target source cites BR7.2"
+    },
+    {
+      "id": "AC2.3.4",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R31; target source cites BR7.3"
+    },
+    {
+      "id": "AC3.2.3",
+      "status": "OK",
+      "target": "meaninggate/runner/harness_stages.py",
+      "evidence": "tests/runner/test_composition.py::test_the_header_call_count_is_read_from_the_harnesses",
+      "notes": "check R36. planned_calls() reads GOVERNED_RUN_COUNT and UNGOVERNED_ITERATION_COUNT through the modules at call time, and RunRecord.expected_model_call_count is their sum, so the header's estimate accounts for all three governed runs alongside the ungoverned ones and cannot drift from the harnesses. Traced at loop-back 1 step 55"
+    },
+    {
+      "id": "AC3.4.1",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R26; target source cites BR8.1"
+    },
+    {
+      "id": "AC3.4.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R25, R27; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC3.4.3",
+      "status": "OK",
+      "target": "meaninggate/runner/exit_decision.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25; target source cites BR10.1"
+    },
+    {
+      "id": "AC3.4.4",
+      "status": "OK",
+      "target": "meaninggate/runner/exit_decision.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25; target source cites BR10.1"
+    },
+    {
+      "id": "AC3.4.5",
+      "status": "OK",
+      "target": "meaninggate/runner/exit_decision.py",
+      "evidence": "tests/runner/test_command_line.py",
+      "notes": "checks R1, R2, R25, R42, R56, R81; target source cites BR1.8"
+    },
+    {
+      "id": "AC3.5.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/evaluation_set.py",
+      "evidence": "tests/runner/test_scoring.py",
+      "notes": "checks R37"
+    },
+    {
+      "id": "AC3.5.2",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R30, R83; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC3.5.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed_terms.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R30, R83; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC3.5.4",
+      "status": "OK",
+      "target": "meaninggate/runner/command_line.py",
+      "evidence": "tests/runner/test_scoring.py",
+      "notes": "checks R37; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC3.5.5",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R29; target source cites BR8.7"
+    },
+    {
+      "id": "AC3.6.1",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R28, R35; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC3.6.2",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R26; target source cites BR8.3"
+    },
+    {
+      "id": "AC3.6.3",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/verification_section.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R28; target source cites BR8.5"
+    },
+    {
+      "id": "AC3.6.4",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/foundations/test_output_vocabulary.py",
+      "notes": "checks R91; target source cites BR6.3"
+    },
+    {
+      "id": "AC3.6.5",
+      "status": "OK",
+      "target": "meaninggate/runner/exit_decision.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25; target source cites BR10.1"
+    },
+    {
+      "id": "AC3.6.6",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/verification_section.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R28; target source cites BR8.5"
+    },
+    {
+      "id": "AC4.1.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC4.1.2",
+      "status": "OK",
+      "target": "meaninggate/runner/harness_stages.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R36, R79; target source cites BR2.7"
+    },
+    {
+      "id": "AC4.1.3",
+      "status": "OK",
+      "target": "meaninggate/runner/harness_stages.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R23, R36, R41; target source cites BR2.7"
+    },
+    {
+      "id": "AC4.1.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/runner/test_progress.py",
+      "notes": "checks R43, R44, R46; target source cites BR4.1"
+    },
+    {
+      "id": "AC4.1.5",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R47, R51, R61; target source cites BR13.1"
+    },
+    {
+      "id": "AC4.1.6",
+      "status": "OK",
+      "target": "meaninggate/foundations/answer_extraction.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R36, R70; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC4.1.7",
+      "status": "OK",
+      "target": "tests/runner/test_terminal_path.py",
+      "evidence": "tests/runner/test_terminal_path.py",
+      "notes": "checks R51; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC4.1.8",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R49, R70; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC4.2.1",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R81; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC4.2.2",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R81; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC4.2.3",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R77, R81; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC4.2.4",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R81; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC4.2.5",
+      "status": "OK",
+      "target": "README.md",
+      "evidence": "aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/runner/code-generation/code-summary.md",
+      "notes": "checks CG6; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC4.2.6",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70, R74, R75, RL1; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC4.2.7",
+      "status": "OK",
+      "target": "tests/runner/test_live.py",
+      "evidence": "tests/runner/test_live.py",
+      "notes": "checks R75, R78, R81, RL1, CG8; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "OK",
+      "target": "meaninggate/runner/refusals.py",
+      "evidence": "tests/runner/test_preflight.py",
+      "notes": "checks R8, R9; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R40; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "OK",
+      "target": "meaninggate/runner/progress.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R41; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "OK",
+      "target": "meaninggate/runner/stops.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R38, R39; target source cites BR2.9"
+    },
+    {
+      "id": "AC7.3.7",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py::test_the_warehouse_only_absence_attempt_returns_providers_and_counts_only; tests/runner/test_composition.py::test_the_governed_section_shows_the_warehouse_only_attempt_on_both_paths",
+      "notes": "Implemented at loop-back 1 step 53, after U4 deferred it to U6 and no unit implemented it. BEST_EFFORT_ABSENCE_QUERY is fixed text in the one module team.md permits to hold SQL; it returns providers and denied-line counts and no row naming the missing notification, while conclude_from_absence returns a finding over the same world. The report shows both lines, on the model-free path too, and states that it is one recorded attempt rather than a proof of impossibility"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "meaninggate/runner/world_stages.py",
+      "evidence": "tests/runner/test_command_line.py",
+      "notes": "checks R6, R58, R71"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R72; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "meaninggate/runner/model_settings.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R67, R68"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/runner/test_sequencing.py",
+      "notes": "checks R21"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R25, R27"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_sequencing.py",
+      "notes": "checks R22, R59"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/presentation.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R29"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/terms.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R39, R42, R56"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R31"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R17, R67, R68"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/runner/test_sequencing.py",
+      "notes": "checks R23"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R30"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "meaninggate/runner/scoring_run.py",
+      "evidence": "tests/runner/test_output_files.py",
+      "notes": "checks R15, R16"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R25, R34, R57, R82, CG1; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R32; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R36, R58; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "tests/runner/test_failure_paths.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R41, R46; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "tests/runner/test_failure_paths.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R40; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "tests/runner/test_sequencing.py",
+      "evidence": "tests/runner/test_sequencing.py",
+      "notes": "checks R38, R53; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "tests/runner/test_exit_register.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25, R28; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R33; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R10, R11, R70, R73; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "meaninggate/runner/model_settings.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R12, R65"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/runner/test_preflight.py",
+      "notes": "checks R10, R11, R85"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "meaninggate/verification/verifier.py",
+      "evidence": "tests/runner/test_live.py",
+      "notes": "checks R75, RL1, RL2"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "requirements.txt",
+      "evidence": "aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/runner/code-generation/code-summary.md",
+      "notes": "checks CG6; target chosen by hand: the artefact the rule is about, which cites no id"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R77, CG6; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "meaninggate/runner/model_settings.py",
+      "evidence": "tests/runner/test_preflight.py",
+      "notes": "checks R8, R9, R14"
+    },
+    {
+      "id": "NFR9.4",
+      "status": "OK",
+      "target": "meaninggate/runner/model_settings.py",
+      "evidence": "tests/runner/test_preflight.py",
+      "notes": "checks R7, R8"
+    },
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "meaninggate/runner/demonstration_run.py",
+      "evidence": "tests/runner/test_output_files.py",
+      "notes": "checks R13, R17, R24"
+    },
+    {
+      "id": "NFR9.6",
+      "status": "OK",
+      "target": "meaninggate/runner/six_definitions_run.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R72, CG7; target source cites AC1.2.4"
+    },
+    {
+      "id": "NFR9.7",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R78, R79, CG8; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR9.8",
+      "status": "OK",
+      "target": "tests/runner/test_structure.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R51, R74, R87, CG3; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR9.9",
+      "status": "OK",
+      "target": "meaninggate/runner/output_layout.py",
+      "evidence": "tests/runner/test_output_files.py",
+      "notes": "checks R17, R18, R20"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "meaninggate/synthetic_data/warehouse.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "checks R92, CG2"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "requirements.txt",
+      "evidence": "aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/runner/code-generation/code-summary.md",
+      "notes": "checks CG6; target chosen by hand: the artefact the rule is about, which cites no id"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "tests/runner/test_structure.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R62; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "tests/test_packaging.py",
+      "evidence": "tests/test_packaging.py",
+      "notes": "checks R93, R96, CG1, CG6; target suite-side: the test tree implements it"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/materialise.py",
+      "evidence": "tests/runner/test_output_files.py",
+      "notes": "checks R19"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/runner/test_persisted_files.py",
+      "notes": "checks R69"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R40"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R47"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "meaninggate/ontology/materialise.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R76, CG4"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "tests/runner/test_structure.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R76, CG5; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "tests/runner/test_structure.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R63, R64; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "tests/verification/test_structure.py",
+      "evidence": "tests/harnesses/test_governed_surface.py",
+      "notes": "checks R86, R94, R95, CG1; target chosen by hand: the artefact the rule is about, which cites no id"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "meaninggate/runner/command_line.py",
+      "evidence": "tests/runner/test_command_line.py",
+      "notes": "checks R1, R2, R3, R4, R5, R50"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R48, R89, CG1"
+    },
+    {
+      "id": "NFR14.3",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R49, R51, R52; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "meaninggate/runner/output_stream.py",
+      "evidence": "tests/runner/test_progress.py",
+      "notes": "checks R43"
+    },
+    {
+      "id": "NFR15.2",
+      "status": "OK",
+      "target": "tests/runner/test_live.py",
+      "evidence": "tests/runner/test_live.py",
+      "notes": "checks R45, R88, RL2, CG1; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "NFR15.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_progress.py",
+      "notes": "checks R44, R86"
+    },
+    {
+      "id": "NFR15.4",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R80; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25, R26, R28, R37, R77, R78, R79, R80, R81, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R77, R78, R79, R80, R81, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meaninggate/runner/command_line.py",
+      "evidence": "tests/runner/test_command_line.py",
+      "notes": "checks R6"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meaninggate/runner/world_stages.py",
+      "evidence": "tests/runner/test_live.py",
+      "notes": "checks R37, R43, R44, R45, R46, R77, R78, R79, R80, R81, R86, R87, R88, RL1, RL2; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R47, R48, R49, R50, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/runner/test_live.py",
+      "notes": "checks R37, R43, R44, R45, R46, R85, R88, RL1, RL2; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "meaninggate/ontology/model.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25, R26, R28, R37, R43, R44, R45, R46, R88, RL1, RL2; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "meaninggate/runner/exit_decision.py",
+      "evidence": "tests/runner/test_command_line.py",
+      "notes": "checks R1"
+    },
+    {
+      "id": "BR1.9",
+      "status": "OK",
+      "target": "meaninggate/runner/command_line.py",
+      "evidence": "tests/runner/test_command_line.py",
+      "notes": "checks R2"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25, R26, R28, R77, R78, R79, R80, R81, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meaninggate/runner/harness_stages.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "meaninggate/runner/harness_stages.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R55"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "meaninggate/runner/stops.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R39, R40, R41, R42, R47, R48, R49, R50, R77, R78, R79, R80, R81, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "meaninggate/runner/clock.py",
+      "evidence": "tests/runner/test_output_files.py",
+      "notes": "checks R15, R17; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "meaninggate/foundations/answer_extraction.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25, R26, R28, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "meaninggate/runner/harness_stages.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R36"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "meaninggate/runner/harness_stages.py",
+      "evidence": "tests/runner/test_sequencing.py",
+      "notes": "checks R23"
+    },
+    {
+      "id": "BR2.9",
+      "status": "OK",
+      "target": "meaninggate/runner/stops.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R39"
+    },
+    {
+      "id": "BR2.10",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_sequencing.py",
+      "notes": "checks R21, R22"
+    },
+    {
+      "id": "BR2.11",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/__init__.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R60"
+    },
+    {
+      "id": "BR2.12",
+      "status": "OK",
+      "target": "tests/runner/test_structure.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R54; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR2.13",
+      "status": "OK",
+      "target": "meaninggate/runner/__init__.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R63"
+    },
+    {
+      "id": "BR2.14",
+      "status": "OK",
+      "target": "tests/runner/test_sequencing.py",
+      "evidence": "tests/runner/test_sequencing.py",
+      "notes": "checks R38; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/run_section.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R77, R78, R79, R80, R81, R86, R87; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "meaninggate/runner/demonstration_run.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R79"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "meaninggate/foundations/output_vocabulary.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R41"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R51, R52; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR3.5",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/run_section.py",
+      "evidence": "tests/runner/test_scoring.py",
+      "notes": "checks R37"
+    },
+    {
+      "id": "BR3.6",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/results.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R87; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR3.7",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/verification_section.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R30; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR3.9",
+      "status": "OK",
+      "target": "meaninggate/ontology/traversal.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/runner/test_progress.py",
+      "notes": "checks R43"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "meaninggate/runner/progress.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "checks R82; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "meaninggate/runner/progress.py",
+      "evidence": "tests/runner/test_progress.py",
+      "notes": "checks R44, R46"
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "meaninggate/runner/progress.py",
+      "evidence": "tests/synthetic_data/test_warehouse.py",
+      "notes": "checks R92; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR4.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R27, R29, R30, R31, R32, R33, R34, R35, R36, R38, R39, R40, R41, R42, R47, R48, R49, R50, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R66, R73, R74, R75, R76, R77, R78, R79, R80, R81, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/contrast_section.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R91; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "meaninggate/verification/record_integrity.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27; mapped from the criteria that name it as their target (AC2.1.2)"
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R27, R29, R30, R31, R32, R33, R34, R35, R36, R38, R39, R40, R41, R42, R47, R48, R49, R50, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R66, R73, R74, R75, R76, R77, R78, R79, R80, R81, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR5.4",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R27, R29, R30, R31, R32, R33, R34, R35, R36, R38, R39, R40, R41, R42, R47, R48, R49, R50, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R66, R73, R74, R75, R76, R77, R78, R79, R80, R81, R86, R87, R88; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR5.5",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27"
+    },
+    {
+      "id": "BR5.6",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/foundations/test_output_vocabulary.py",
+      "notes": "checks R91"
+    },
+    {
+      "id": "BR5.7",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R32"
+    },
+    {
+      "id": "BR5.8",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/contrast_section.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks R84; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR6.2",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R33"
+    },
+    {
+      "id": "BR6.3",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/foundations/test_output_vocabulary.py",
+      "notes": "checks R91"
+    },
+    {
+      "id": "BR6.4",
+      "status": "OK",
+      "target": "meaninggate/foundations/output_vocabulary.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R35, R91"
+    },
+    {
+      "id": "BR6.5",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R26, R84"
+    },
+    {
+      "id": "BR6.6",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/ungoverned_section.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks R84; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR6.7",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R57"
+    },
+    {
+      "id": "BR6.8",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks R84; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR6.9",
+      "status": "OK",
+      "target": "meaninggate/verification/distribution.py",
+      "evidence": "tests/verification/test_distribution.py",
+      "notes": "checks R84; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR7.1",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks R83; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR7.2",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks R83; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR7.3",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R31"
+    },
+    {
+      "id": "BR7.4",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks R83; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR7.5",
+      "status": "OK",
+      "target": "tests/runner/test_composition.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR7.6",
+      "status": "OK",
+      "target": "meaninggate/verification/evaluation_results.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks R83; mapped from the citing test module, not a check row"
+    },
+    {
+      "id": "BR8.1",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R51, R52, R77, R78, R79, R80, R81; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR8.2",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/verification_section.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R26; mapped from the criteria that name it as their target (AC3.6.1, AC3.6.2)"
+    },
+    {
+      "id": "BR8.3",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R26"
+    },
+    {
+      "id": "BR8.4",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R26"
+    },
+    {
+      "id": "BR8.5",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/verification_section.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R28"
+    },
+    {
+      "id": "BR8.6",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/views.py",
+      "evidence": "tests/verification/test_results.py",
+      "notes": "checks R83"
+    },
+    {
+      "id": "BR8.7",
+      "status": "OK",
+      "target": "meaninggate/runner/verification_stage.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R29"
+    },
+    {
+      "id": "BR8.8",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/verification_section.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R30"
+    },
+    {
+      "id": "BR8.9",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/views.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR8.10",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR9.1",
+      "status": "OK",
+      "target": "meaninggate/runner/six_definitions_run.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70, R72; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR9.2",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70, R72; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR9.3",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R72"
+    },
+    {
+      "id": "BR9.4",
+      "status": "OK",
+      "target": "meaninggate/verification/reference_shape.py",
+      "evidence": "tests/verification/test_shape.py",
+      "notes": "checks R82; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR9.5",
+      "status": "OK",
+      "target": "meaninggate/runner/display_values.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70, R72; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR9.6",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/six_definitions_section.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R72"
+    },
+    {
+      "id": "BR9.7",
+      "status": "OK",
+      "target": "README.md",
+      "evidence": "aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/runner/code-generation/code-summary.md",
+      "notes": "checks CG7; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR9.8",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70, R74; mapped from the criteria that name it as their target (AC1.1.5)"
+    },
+    {
+      "id": "BR9.9",
+      "status": "OK",
+      "target": "meaninggate/runner/six_definitions_run.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R25, R72; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR10.1",
+      "status": "OK",
+      "target": "meaninggate/runner/exit_decision.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25"
+    },
+    {
+      "id": "BR10.2",
+      "status": "OK",
+      "target": "meaninggate/runner/entry.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R42, R56"
+    },
+    {
+      "id": "BR10.3",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/trailer.py",
+      "evidence": "tests/runner/test_command_line.py",
+      "notes": "checks R1, R2, R3, R4, R5, R6, R25, R26, R28, R43, R44, R45, R46, R77, R78, R79, R80, R81; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR10.4",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/error_block.py",
+      "evidence": "tests/runner/test_failure_paths.py",
+      "notes": "checks R39, R40, R41, R42; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR10.5",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/error_block.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R42, R48"
+    },
+    {
+      "id": "BR11.1",
+      "status": "OK",
+      "target": "meaninggate/runner/command_line.py",
+      "evidence": "tests/runner/test_command_line.py",
+      "notes": "checks R1, R2, R3, R4, R5, R6, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R82, R83, R84; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR11.2",
+      "status": "OK",
+      "target": "meaninggate/verification/report.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R82, R83, R84; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR11.3",
+      "status": "OK",
+      "target": "meaninggate/runner/scoring_run.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R27, R29, R30, R31, R32, R33, R34, R35, R36, R47, R48, R49, R50, R82, R83, R84; mapped from the checks whose module imports the implementing module"
+    },
+    {
+      "id": "BR11.4",
+      "status": "OK",
+      "target": "meaninggate/verification/catalogue.py",
+      "evidence": "tests/runner/test_progress.py",
+      "notes": "checks R45"
+    },
+    {
+      "id": "BR11.5",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/scoring_section.py",
+      "evidence": "tests/runner/test_scoring.py",
+      "notes": "checks R37; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR11.6",
+      "status": "OK",
+      "target": "meaninggate/runner/scoring_run.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR12.1",
+      "status": "OK",
+      "target": "tests/runner/test_output_files.py",
+      "evidence": "tests/runner/test_output_files.py",
+      "notes": "checks R15, R16, R81; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR12.2",
+      "status": "OK",
+      "target": "meaninggate/runner/output_layout.py",
+      "evidence": "tests/runner/test_output_files.py",
+      "notes": "checks R19"
+    },
+    {
+      "id": "BR12.3",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R68; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR12.4",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R67, R68; mapped by reading the tests, not cited by a check"
+    },
+    {
+      "id": "BR12.5",
+      "status": "OK",
+      "target": "meaninggate/runner/output_layout.py",
+      "evidence": "tests/runner/test_output_files.py",
+      "notes": "checks R15, R20"
+    },
+    {
+      "id": "BR13.1",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R47, R61"
+    },
+    {
+      "id": "BR13.2",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R50"
+    },
+    {
+      "id": "BR13.3",
+      "status": "OK",
+      "target": "tests/runner/test_terminal_path.py",
+      "evidence": "tests/runner/test_terminal_path.py",
+      "notes": "checks R51; mapped from the criteria that name it as their target (AC2.1.1, AC4.1.7, AC4.1.8)"
+    },
+    {
+      "id": "BR13.4",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/text.py",
+      "evidence": "tests/runner/test_composition.py",
+      "notes": "checks R47, R49"
+    },
+    {
+      "id": "BR13.5",
+      "status": "OK",
+      "target": "tests/runner/test_terminal_path.py",
+      "evidence": "tests/runner/test_terminal_path.py",
+      "notes": "checks R51; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR14.1",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R81; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR14.2",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R81; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR14.3",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R77, R81; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR14.4",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R81; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR14.5",
+      "status": "OK",
+      "target": "tests/runner/test_readme.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R78, R81, CG8; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR14.6",
+      "status": "OK",
+      "target": "meaninggate/runner/exit_decision.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R81"
+    },
+    {
+      "id": "BR14.7",
+      "status": "OK",
+      "target": "meaninggate/runner/composer/verification_section.py",
+      "evidence": "tests/runner/test_readme.py",
+      "notes": "checks R81"
+    },
+    {
+      "id": "BR15.1",
+      "status": "OK",
+      "target": "tests/runner/test_default_world.py",
+      "evidence": "tests/runner/test_default_world.py",
+      "notes": "checks R70, R74; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR15.2",
+      "status": "OK",
+      "target": "tests/runner/test_terminal_path.py",
+      "evidence": "tests/runner/test_terminal_path.py",
+      "notes": "checks R51; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR15.3",
+      "status": "OK",
+      "target": "tests/runner/test_exit_register.py",
+      "evidence": "tests/runner/test_exit_register.py",
+      "notes": "checks R25; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR15.4",
+      "status": "OK",
+      "target": "tests/runner/test_structure.py",
+      "evidence": "tests/runner/test_structure.py",
+      "notes": "checks R55; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR15.5",
+      "status": "OK",
+      "target": "tests/runner/test_scoring.py",
+      "evidence": "tests/runner/test_scoring.py",
+      "notes": "checks R37; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR15.6",
+      "status": "OK",
+      "target": "tests/verification/test_negative_control_register.py",
+      "evidence": "tests/verification/test_negative_control_register.py",
+      "notes": "checks R94, R95; target suite-side: its checks' modules"
+    },
+    {
+      "id": "BR15.7",
+      "status": "OK",
+      "target": "tests/runner/test_live.py",
+      "evidence": "tests/runner/test_live.py",
+      "notes": "checks R75, RL1; target suite-side: this unit's own check module"
+    },
+    {
+      "id": "BR16.1",
+      "status": "N/A",
+      "target": "aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/runner/code-generation/code-summary.md",
+      "evidence": "aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/runner/code-generation/code-summary.md",
+      "notes": "the two wording amendments owed to User Stories are listed, not applied; target recorded, not code"
+    },
+    {
+      "id": "BR16.2",
+      "status": "OK",
+      "target": "aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/runner/code-generation/code-summary.md",
+      "evidence": "tests/foundations/test_output_vocabulary.py",
+      "notes": "checks R82, R83, R84, R85, R86, R87, R88, R89, R90, R91, R92, R93, R96, CG1; target chosen by hand: the artefact the rule is about, which cites no id"
+    }
+  ]
+}

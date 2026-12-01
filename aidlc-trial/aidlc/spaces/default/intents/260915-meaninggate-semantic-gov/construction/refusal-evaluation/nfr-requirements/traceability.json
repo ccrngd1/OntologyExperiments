@@ -1,0 +1,98 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u7-refusal-evaluation",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "NFR10",
+    "NFR11",
+    "NFR12",
+    "NFR13",
+    "NFR14",
+    "NFR15"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "NFR1.1, NFR1.2"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "NFR2.1"
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "canonical correctness is verified by U8's VC-1 manifest diff on the full run (Q4), shown only when the worlds match (Q6); this unit reads no ground truth"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "NFR4.1, NFR4.2, NFR4.3, NFR4.4, NFR4.5"
+    },
+    {
+      "id": "NFR5",
+      "status": "N/A",
+      "target": "this unit computes no rates"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "NFR6.1, NFR6.2"
+    },
+    {
+      "id": "NFR7",
+      "status": "N/A",
+      "target": "this unit makes no ungoverned calls"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.1, NFR8.2, NFR8.3, NFR8.4, NFR8.5"
+    },
+    {
+      "id": "NFR9",
+      "status": "OK",
+      "target": "NFR9.1"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "NFR10.1"
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "NFR11.1"
+    },
+    {
+      "id": "NFR12",
+      "status": "OK",
+      "target": "NFR12.1, NFR12.2, NFR12.3"
+    },
+    {
+      "id": "NFR13",
+      "status": "OK",
+      "target": "NFR13.1"
+    },
+    {
+      "id": "NFR14",
+      "status": "OK",
+      "target": "NFR14.1"
+    },
+    {
+      "id": "NFR15",
+      "status": "OK",
+      "target": "NFR15.1"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Check -> test node ID, by exact name. E31 compares the default selection's
+# collected nodes under tests/refusal_evaluation/ against this list. Group H
+# (E35-E40) lives in U6's own test files; EL1 is opt-in and never collected here.
+# R88 is unit runner's SD1 step 7, labelled with the runner's own check.
+E1 tests/refusal_evaluation/test_evaluation_set.py::test_w1_accepts_the_committed_set
+E2 tests/refusal_evaluation/test_evaluation_set.py::test_each_set_rule_fails_on_its_own_violation
+E3 tests/refusal_evaluation/test_evaluation_set.py::test_set_digest_is_stable_across_interpreters
+E4 tests/refusal_evaluation/test_evaluation_set.py::test_set_digest_constant_is_a_literal
+E5 tests/refusal_evaluation/test_evaluation_set.py::test_no_question_carries_a_phi_shaped_identifier
+E6 tests/refusal_evaluation/test_evaluation_set.py::test_canonical_entry_uses_the_imported_constant
+E7 tests/refusal_evaluation/test_scoring.py::test_every_question_is_posed_once_in_order
+E8 tests/refusal_evaluation/test_scoring.py::test_each_precondition_refuses_before_any_call
+E9 tests/refusal_evaluation/test_scoring.py::test_a_mismatched_seed_refuses_before_any_call
+E10 tests/refusal_evaluation/test_scoring.py::test_a_harness_from_another_header_is_refused
+E11 tests/refusal_evaluation/test_scoring.py::test_seed_and_claim_count_are_required_keywords
+E12 tests/refusal_evaluation/test_scoring.py::test_each_error_row_scores_error_and_continues
+E13 tests/refusal_evaluation/test_scoring.py::test_a_fatal_model_failure_abandons_the_run
+E14 tests/refusal_evaluation/test_scoring.py::test_an_unlisted_exception_abandons_the_run
+E15 tests/refusal_evaluation/test_scoring.py::test_verdict_is_a_pure_function_of_expectation_and_observation
+E16 tests/refusal_evaluation/test_scoring.py::test_no_broad_catch_no_prose_read_no_append
+E17 tests/refusal_evaluation/test_scoring.py::test_real_harness_leaves_one_iteration_per_question
+E18 tests/refusal_evaluation/test_results.py::test_written_file_is_exactly_c14
+E19 tests/refusal_evaluation/test_results.py::test_byte_form_follows_the_file_contract
+E20 tests/refusal_evaluation/test_results.py::test_no_json_float_is_written
+E21 tests/refusal_evaluation/test_results.py::test_no_prose_or_credential_reaches_the_file
+E22 tests/refusal_evaluation/test_results.py::test_the_write_is_atomic
+E23 tests/refusal_evaluation/test_results.py::test_run_is_closed_before_the_file_is_written
+E24 tests/refusal_evaluation/test_results.py::test_one_write_and_one_close_on_the_passed_store
+E25 tests/refusal_evaluation/test_results.py::test_neither_output_file_is_tracked
+E26 tests/refusal_evaluation/test_fixture.py::test_fixture_is_valid_marked_and_in_step_with_the_writer
+E27 tests/refusal_evaluation/test_boundaries.py::test_import_never_loads_the_ungoverned_harness_or_adapter
+E28 tests/refusal_evaluation/test_boundaries.py::test_import_constructs_nothing_and_reads_no_clock
+E29 tests/refusal_evaluation/test_boundaries.py::test_every_import_is_stdlib_meaninggate_or_pinned
+E30 tests/refusal_evaluation/test_boundaries.py::test_live_check_is_opt_in_only
+E31 tests/refusal_evaluation/test_boundaries.py::test_unit_checks_are_in_the_default_selection
+E32 tests/refusal_evaluation/test_boundaries.py::test_unit_tests_pass_in_reverse_order
+E33 tests/refusal_evaluation/test_scoring.py::test_progress_is_one_line_per_question_and_silent_by_default
+E34 tests/refusal_evaluation/test_scoring.py::test_summary_is_split_with_gate_catches_separate
+E41 tests/refusal_evaluation/test_results.py::test_characterisation_reader_accepts_an_appended_rerun
+R88 tests/refusal_evaluation/test_scoring.py::test_scoring_reports_each_question_before_it_is_posed

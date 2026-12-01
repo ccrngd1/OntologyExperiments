@@ -1,0 +1,304 @@
+{
+  "stage": "code-generation",
+  "unit": "runner",
+  "version": 1,
+  "writes": [
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "meaninggate/__main__.py"
+    },
+    {
+      "path": "meaninggate/foundations/__init__.py"
+    },
+    {
+      "path": "meaninggate/foundations/answer_extraction.py"
+    },
+    {
+      "path": "meaninggate/foundations/model_client.py"
+    },
+    {
+      "path": "meaninggate/foundations/output_vocabulary.py"
+    },
+    {
+      "path": "meaninggate/foundations/run_record.py"
+    },
+    {
+      "path": "meaninggate/harnesses/__init__.py"
+    },
+    {
+      "path": "meaninggate/harnesses/governed.py"
+    },
+    {
+      "path": "meaninggate/harnesses/progress.py"
+    },
+    {
+      "path": "meaninggate/harnesses/transport.py"
+    },
+    {
+      "path": "meaninggate/harnesses/ungoverned.py"
+    },
+    {
+      "path": "meaninggate/refusal_evaluation/scoring.py"
+    },
+    {
+      "path": "meaninggate/runner/__init__.py"
+    },
+    {
+      "path": "meaninggate/runner/clock.py"
+    },
+    {
+      "path": "meaninggate/runner/command_line.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/__init__.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/contrast_section.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/error_block.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/governed_section.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/run_section.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/scoring_section.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/six_definitions_section.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/text.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/trailer.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/ungoverned_section.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/verification_section.py"
+    },
+    {
+      "path": "meaninggate/runner/composer/views.py"
+    },
+    {
+      "path": "meaninggate/runner/demonstration_run.py"
+    },
+    {
+      "path": "meaninggate/runner/dependencies.py"
+    },
+    {
+      "path": "meaninggate/runner/display_values.py"
+    },
+    {
+      "path": "meaninggate/runner/entry.py"
+    },
+    {
+      "path": "meaninggate/runner/exit_decision.py"
+    },
+    {
+      "path": "meaninggate/runner/harness_stages.py"
+    },
+    {
+      "path": "meaninggate/runner/model_settings.py"
+    },
+    {
+      "path": "meaninggate/runner/output_layout.py"
+    },
+    {
+      "path": "meaninggate/runner/output_stream.py"
+    },
+    {
+      "path": "meaninggate/runner/progress.py"
+    },
+    {
+      "path": "meaninggate/runner/refusals.py"
+    },
+    {
+      "path": "meaninggate/runner/scoring_run.py"
+    },
+    {
+      "path": "meaninggate/runner/six_definitions_run.py"
+    },
+    {
+      "path": "meaninggate/runner/stops.py"
+    },
+    {
+      "path": "meaninggate/runner/verification_stage.py"
+    },
+    {
+      "path": "meaninggate/runner/world_stages.py"
+    },
+    {
+      "path": "meaninggate/semantic_layer/definitions.py"
+    },
+    {
+      "path": "meaninggate/six_definitions.py"
+    },
+    {
+      "path": "meaninggate/synthetic_data/generator.py"
+    },
+    {
+      "path": "meaninggate/synthetic_data/warehouse.py"
+    },
+    {
+      "path": "meaninggate/verification/__init__.py"
+    },
+    {
+      "path": "meaninggate/verification/distribution.py"
+    },
+    {
+      "path": "meaninggate/verification/evaluation_results.py"
+    },
+    {
+      "path": "meaninggate/verification/reference_shape.py"
+    },
+    {
+      "path": "requirements.txt"
+    },
+    {
+      "path": "tests/foundations/_recorded_run_6_ungoverned_answers.py"
+    },
+    {
+      "path": "tests/foundations/test_model_client.py"
+    },
+    {
+      "path": "tests/foundations/test_output_vocabulary.py"
+    },
+    {
+      "path": "tests/foundations/test_recorded_run_6_answer_extraction.py"
+    },
+    {
+      "path": "tests/foundations/test_run_record.py"
+    },
+    {
+      "path": "tests/harnesses/test_confinement_probe.py"
+    },
+    {
+      "path": "tests/harnesses/test_determinism.py"
+    },
+    {
+      "path": "tests/harnesses/test_governed_surface.py"
+    },
+    {
+      "path": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "path": "tests/harnesses/test_transport.py"
+    },
+    {
+      "path": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "path": "tests/refusal_evaluation/test_boundaries.py"
+    },
+    {
+      "path": "tests/refusal_evaluation/test_node_ids.txt"
+    },
+    {
+      "path": "tests/refusal_evaluation/test_scoring.py"
+    },
+    {
+      "path": "tests/runner/__init__.py"
+    },
+    {
+      "path": "tests/runner/_guard.py"
+    },
+    {
+      "path": "tests/runner/_scan.py"
+    },
+    {
+      "path": "tests/runner/_support.py"
+    },
+    {
+      "path": "tests/runner/release_measurements.py"
+    },
+    {
+      "path": "tests/runner/test_command_line.py"
+    },
+    {
+      "path": "tests/runner/test_composition.py"
+    },
+    {
+      "path": "tests/runner/test_default_world.py"
+    },
+    {
+      "path": "tests/runner/test_exit_register.py"
+    },
+    {
+      "path": "tests/runner/test_failure_paths.py"
+    },
+    {
+      "path": "tests/runner/test_live.py"
+    },
+    {
+      "path": "tests/runner/test_output_files.py"
+    },
+    {
+      "path": "tests/runner/test_persisted_files.py"
+    },
+    {
+      "path": "tests/runner/test_preflight.py"
+    },
+    {
+      "path": "tests/runner/test_progress.py"
+    },
+    {
+      "path": "tests/runner/test_readme.py"
+    },
+    {
+      "path": "tests/runner/test_scoring.py"
+    },
+    {
+      "path": "tests/runner/test_sequencing.py"
+    },
+    {
+      "path": "tests/runner/test_structure.py"
+    },
+    {
+      "path": "tests/runner/test_terminal_path.py"
+    },
+    {
+      "path": "tests/synthetic_data/_u4_support.py"
+    },
+    {
+      "path": "tests/synthetic_data/test_manifest.py"
+    },
+    {
+      "path": "tests/synthetic_data/test_warehouse.py"
+    },
+    {
+      "path": "tests/test_packaging.py"
+    },
+    {
+      "path": "tests/verification/_static_scan.py"
+    },
+    {
+      "path": "tests/verification/negative_control_register.py"
+    },
+    {
+      "path": "tests/verification/test_distribution.py"
+    },
+    {
+      "path": "tests/verification/test_negative_control_register.py"
+    },
+    {
+      "path": "tests/verification/test_node_ids.txt"
+    },
+    {
+      "path": "tests/verification/test_results.py"
+    },
+    {
+      "path": "tests/verification/test_shape.py"
+    },
+    {
+      "path": "tests/verification/test_structure.py"
+    }
+  ]
+}

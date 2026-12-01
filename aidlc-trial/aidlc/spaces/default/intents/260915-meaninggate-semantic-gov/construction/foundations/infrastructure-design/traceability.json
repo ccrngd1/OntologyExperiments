@@ -1,0 +1,51 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "foundations",
+  "upstream_ids": [
+    "NFR6.1", "NFR6.2", "NFR6.3",
+    "NFR8.1", "NFR8.2", "NFR8.3", "NFR8.4",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1", "NFR12.2", "NFR12.3", "NFR12.4", "NFR12.5", "NFR12.6", "NFR12.7", "NFR12.8",
+    "NFR14.1", "NFR14.2", "NFR14.3", "NFR14.4",
+    "NFR15.1"
+  ],
+  "coverage": [
+    { "id": "NFR6.1", "status": "OK", "target": "checks 1, 11, 12 - the committed evidence script, the two-throttle retry-accounting test, and the resolved total_max_attempts assertion on the constructed client" },
+    { "id": "NFR6.2", "status": "OK", "target": "checks 13, 14 - duplicate provider identifier refused, with its negative control proving distinct identifiers are accepted" },
+    { "id": "NFR6.3", "status": "OK", "target": "check 15 - a response with no provider request identifier is an error, not an iteration with a minted substitute" },
+    { "id": "NFR8.1", "status": "OK", "target": "check 6 - subprocess import of every module with a poisoned credential chain" },
+    { "id": "NFR8.2", "status": "OK", "target": "check 6, plus packaging's existing credential-shaped-string scan over committed files" },
+    { "id": "NFR8.3", "status": "OK", "target": "the whole check set by construction: no check in this document makes a network call or needs a credential. Stated as a property of the list rather than a single check." },
+    { "id": "NFR8.4", "status": "PARTIAL", "target": "Not checkable here. Least privilege (invoke-only in one region) is a property of the PRINCIPAL the operator supplies, not of this code. Nothing in this unit can assert the ambient credential is narrowly scoped, and the operator's recorded probe used an Admin role. The design commitment is that no code path depends on broader reach; that is an absence, and absences of this kind are not testable without attempting the privileged action." },
+    { "id": "NFR10.1", "status": "OK", "target": "inherited from packaging's test_interpreter_floor; no check here re-asserts it, and the suite runs under 3.12.13" },
+    { "id": "NFR11.1", "status": "OK", "target": "this unit ships no new dependency, so packaging's test_requirements_is_fully_pinned continues to pass unchanged over the same 27 pins. Verified by the lock being byte-identical before and after." },
+    { "id": "NFR12.1", "status": "GAP", "target": "No check exists or is proposed. DC-1 holds on discipline alone; all three mechanical enforcement options were declined upstream (unit-of-work.md A7). Recorded as a GAP rather than dressed as covered - this is the project's one knowingly unchecked hard constraint, and a plausible-looking check here would be worse than none." },
+    { "id": "NFR12.2", "status": "OK", "target": "checks 7, 8 - the closed key-set assertion and its negative control, which proves an extra attribute on the source object produces no extra key" },
+    { "id": "NFR12.3", "status": "OK", "target": "check 10 - a sentinel-bearing exception per fatal class; the sentinel must be absent while the model id and region are present" },
+    { "id": "NFR12.4", "status": "OK", "target": "packaging's test_gitignore_does_not_hide_the_evidence keeps the record visible; check 7 and its control are what make what lands in it publishable. The pairing is the coverage." },
+    { "id": "NFR12.5", "status": "PARTIAL", "target": "checks in this list write only to temporary paths, and no check opens a second output file - but nothing asserts the NEGATIVE, that the unit writes no file other than the record. An import-graph or source scan for write-mode file opens outside the record store would close it; not proposed here because it would be the fifth isolation assertion and its value is lower than the four that exist." },
+    { "id": "NFR12.6", "status": "OK", "target": "check 9 - scan a produced record for float-shaped JSON values" },
+    { "id": "NFR12.7", "status": "OK", "target": "check 16 - four read-failure shapes asserted INDEPENDENTLY, following the three-violation-shapes discipline: one combined dirty fixture would pass even if three of the four were never detected" },
+    { "id": "NFR12.8", "status": "OK", "target": "check 2 - import-graph assertion that no database driver is reachable from this unit" },
+    { "id": "NFR14.1", "status": "OK", "target": "check 19 - byte scan asserting every output character ordinal is below 128" },
+    { "id": "NFR14.2", "status": "OK", "target": "checks 17, 18 - neutralisation per source, plus the ordering control proving neutralisation runs BEFORE the ASCII assertion (a fixture whose only offence is ESC would otherwise pass the ordinal check untouched)" },
+    { "id": "NFR14.3", "status": "OK", "target": "check 17 - three sources asserted separately: the ungoverned answer, the model-authored SQL, and provider error text. See A5: the third is a guard against regression rather than a current path." },
+    { "id": "NFR14.4", "status": "OK", "target": "checks 4, 5 - the vocabulary imports neither the record store nor the model client, and no output-rendering module imports a non-stdlib package" },
+    { "id": "NFR15.1", "status": "OK", "target": "checks 20, 21 - four terminal contexts from three inputs, and both output paths exercised rather than one" }
+  ],
+  "design_constraint_imposed": [
+    {
+      "id": "injectable transport seam",
+      "on": "Code Generation for this unit",
+      "requirement": "ModelClient must take its underlying caller as a constructor parameter rather than reaching for boto3 at the call site.",
+      "why": "Check 11 must prove two throttled attempts yield one iteration with retry_attempts == 2. A throttle is not summonable on demand, so the check needs a test double injected from outside. Without the seam the check is unwritable and AC2.2.5's 'retries are visible' has no test.",
+      "not_a_violation_of": "FR7.7 / AC4.3.4 / BR2.3 forbid the PRODUCTION path from substituting a canned answer for a live call. A double injected by a test process is not a production branch; no fallback is added and nothing is presented to a reader as a live result."
+    }
+  ],
+  "notes": [
+    "Two artifacts apply, not five. foundations is library-kind: infrastructure-specification and monitoring-design are scoped to service by produces_kinds, and the run-stage directive's produces list confirms exactly cicd-pipeline.md and traceability.json. There is no infrastructure to specify and nothing runs to be monitored (Q9).",
+    "Twenty-four checks, four of them negative controls (8, 14, 18, and 21's second direction). The affirmed practice requires a control for any check whose value lies in failing.",
+    "Three rows are not OK and each says why: NFR12.1 is a GAP (DC-1 is unchecked by design decision upstream), NFR8.4 is PARTIAL (a property of the operator's principal, not of this code), NFR12.5 is PARTIAL (the positive is covered, the negative assertion is not proposed). Marking any of the three OK would have been the easy and dishonest option - NFR12.1 especially, since a check that merely grepped for obvious identifier shapes would look like coverage while detecting nothing."
+  ]
+}

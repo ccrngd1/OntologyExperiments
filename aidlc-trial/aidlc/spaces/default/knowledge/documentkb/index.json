@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "id": "01a0a600-3270-743b-bc3d-4f54bf76400d",
+      "source": {
+        "kind": "managed",
+        "path": "documents/reqs-probe.md"
+      },
+      "sha256": "5a63a572c8b196832cbd123bab7a2428443b8fe68b67a888e32e52675494906d",
+      "bytes": 176,
+      "indexed_at": "2026-09-15T16:57:05.902Z",
+      "extraction": {
+        "state": "unsupported_type",
+        "detectedType": "removed"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "removed_at": "2026-09-15T16:57:20.436Z"
+    },
+    {
+      "id": "01a0a621-cb23-76ab-a6d2-729ab82cd634",
+      "source": {
+        "kind": "managed",
+        "path": "documents/buildPlan.md"
+      },
+      "sha256": "ca9f633eba38793c440dbfbfabd9d5cca8da424a698c70dab2f51eed320ed258",
+      "bytes": 13901,
+      "indexed_at": "2026-09-15T17:33:47.678Z",
+      "extraction": {
+        "state": "extracted",
+        "extractor": {
+          "name": "builtin-text",
+          "version": "1"
+        },
+        "chars": 13014,
+        "truncated": false,
+        "source_revision": "ca9f633eba38793c440dbfbfabd9d5cca8da424a698c70dab2f51eed320ed258"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "content": "documentkb/01a0a621-cb23-76ab-a6d2-729ab82cd634/content.md",
+      "content_sha256": "ca9f633eba38793c440dbfbfabd9d5cca8da424a698c70dab2f51eed320ed258"
+    },
+    {
+      "id": "01a0a621-cb24-75a0-8deb-820d7cabf051",
+      "source": {
+        "kind": "managed",
+        "path": "documents/meaning-before-models.md"
+      },
+      "sha256": "7f1bbc0a3689088db6a631c9a517f065102350c10190fe9a05f8467b08aa8472",
+      "bytes": 7273,
+      "indexed_at": "2026-09-15T17:33:47.678Z",
+      "extraction": {
+        "state": "extracted",
+        "extractor": {
+          "name": "builtin-text",
+          "version": "1"
+        },
+        "chars": 7226,
+        "truncated": false,
+        "source_revision": "7f1bbc0a3689088db6a631c9a517f065102350c10190fe9a05f8467b08aa8472"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "content": "documentkb/01a0a621-cb24-75a0-8deb-820d7cabf051/content.md",
+      "content_sha256": "7f1bbc0a3689088db6a631c9a517f065102350c10190fe9a05f8467b08aa8472"
+    },
+    {
+      "id": "01a0a621-cb26-7bfd-8fa9-1653bff635c3",
+      "source": {
+        "kind": "managed",
+        "path": "documents/requirements.md"
+      },
+      "sha256": "090f1a255e0c50f5f524d5517c835437aab4ab0c4fd933dc7e9995ad49a4ff63",
+      "bytes": 15335,
+      "indexed_at": "2026-09-15T17:33:47.678Z",
+      "extraction": {
+        "state": "extracted",
+        "extractor": {
+          "name": "builtin-text",
+          "version": "1"
+        },
+        "chars": 15190,
+        "truncated": false,
+        "source_revision": "090f1a255e0c50f5f524d5517c835437aab4ab0c4fd933dc7e9995ad49a4ff63"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "content": "documentkb/01a0a621-cb26-7bfd-8fa9-1653bff635c3/content.md",
+      "content_sha256": "090f1a255e0c50f5f524d5517c835437aab4ab0c4fd933dc7e9995ad49a4ff63"
+    },
+    {
+      "id": "01a0a621-cb27-7d42-9509-99a9685fbfc1",
+      "source": {
+        "kind": "managed",
+        "path": "documents/semantic-layer-and-ontology.md"
+      },
+      "sha256": "ac7d686fae33f211d62a19677d1174545424fc8d6678043930e0430c758b8b64",
+      "bytes": 5341,
+      "indexed_at": "2026-09-15T17:33:47.678Z",
+      "extraction": {
+        "state": "extracted",
+        "extractor": {
+          "name": "builtin-text",
+          "version": "1"
+        },
+        "chars": 5302,
+        "truncated": false,
+        "source_revision": "ac7d686fae33f211d62a19677d1174545424fc8d6678043930e0430c758b8b64"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "content": "documentkb/01a0a621-cb27-7d42-9509-99a9685fbfc1/content.md",
+      "content_sha256": "ac7d686fae33f211d62a19677d1174545424fc8d6678043930e0430c758b8b64"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "stage": "functional-design",
+  "unit": "synthetic-data",
+  "upstream_ids": [
+    "AC5.1.1", "AC5.1.2", "AC5.1.3", "AC5.1.4", "AC5.1.5", "AC5.1.6",
+    "AC6.1.1", "AC6.1.2", "AC6.1.3", "AC6.1.4",
+    "AC9.1.1", "AC9.1.2",
+    "AC9.3.1", "AC9.3.2", "AC9.3.5",
+    "AC9.6.1", "AC9.6.2", "AC9.6.3",
+    "AC9.7.1", "AC9.7.2", "AC9.7.3",
+    "AC3.1.2", "AC3.3.6", "AC7.3.5"
+  ],
+  "coverage": [
+    { "id": "AC5.1.1", "status": "OK", "target": "BR1.4", "note": "Every entity type at or above a stated minimum, with all six denominators non-empty. W1 step 9 fails the run rather than emitting a degenerate world; the Degenerate state is a designed terminal state in the run state machine." },
+    { "id": "AC5.1.2", "status": "OK", "target": "BR1.5", "note": "Exactly one cohort member absent AND its contract terms require notice. Without the contract term the omission would be a permissible gap rather than a defect." },
+    { "id": "AC5.1.3", "status": "OK", "target": "BR1.6" },
+    { "id": "AC5.1.4", "status": "OK", "target": "BR2.3", "note": "All four FR1.4 values. FR9.4 needs two dollar figures and two root-cause conclusions in the contrast table, so omitting any would leave those cells with no oracle." },
+    { "id": "AC5.1.5", "status": "OK", "target": "BR1.1, BR2.5", "note": "Byte-identical reruns require both the determinism contract and the logical tick; a wall clock would break it regardless of how deterministic the generation was." },
+    { "id": "AC5.1.6", "status": "OK", "target": "BR2.1, BR2.3", "note": "Per-definition numerator and denominator computed in the SAME generative pass. W1 step 7 pushes each eligibility decision as it is made, which is what makes this an independent oracle rather than a second measurement." },
+    { "id": "AC6.1.1", "status": "OK", "target": "BR4.1" },
+    { "id": "AC6.1.2", "status": "OK", "target": "BR4.5", "note": "The automatable half: every column has a register row, every ambiguity_class is in the enumerated set, no column absent. The seventeen citations are tabled in entities.md." },
+    { "id": "AC6.1.3", "status": "OK", "target": "BR4.5", "note": "HUMAN REVIEW, and it is SIGNED OFF. The human accepted public X12 837/835 implementation guides plus CMS and NUCC documentation as the cited source on 2026-09-24, with the 'warehouse-local, no X12 antecedent' sentinel for WH_ROW_ID, DNL_FLG and ADJ_TYP_CD. This closes OQ1, which VC-7's credibility rested on. Recorded as OK because the sign-off actually happened - not because an agent judged the naming adequate, which it cannot." },
+    { "id": "AC6.1.4", "status": "OK", "target": "BR4.2" },
+    { "id": "AC9.1.1", "status": "OK", "target": "BR2.2", "note": "Static import-graph closure from the named emitter as root node." },
+    { "id": "AC9.1.2", "status": "OK", "target": "BR2.2", "note": "The runtime half: sys.modules inspected in a FRESH subprocess after manifest production. Strictly stronger than static analysis, which misses importlib.import_module." },
+    { "id": "AC9.3.1", "status": "OK", "target": "BR1.2" },
+    { "id": "AC9.3.2", "status": "OK", "target": "BR1.2", "note": "No module-level mutation of process-global random state at import. This unit's modules are the ones the criterion's universal quantifier actually binds, since the reference implementation is exempted by never being imported." },
+    { "id": "AC9.3.5", "status": "OK", "target": "BR1.2, BR1.3", "note": "The real content of the constraint: output byte-identical after 1,000 global draws have already been consumed. BR1.2 gives the own-instance property and BR1.3 removes order dependence, which together make it true." },
+    { "id": "AC9.6.1", "status": "OK", "target": "BR1.7" },
+    { "id": "AC9.6.2", "status": "OK", "target": "BR1.7", "note": "NPIs must FAIL a real Luhn check-digit validation - the decidable form." },
+    { "id": "AC9.6.3", "status": "OK", "target": "BR1.7" },
+    { "id": "AC9.7.1", "status": "OK", "target": "BR3.1, BR3.2" },
+    { "id": "AC9.7.2", "status": "OK", "target": "BR3.2, BR3.3", "note": "Exactly one member in the injected set, AND the injector's own record is the comparison oracle rather than the gate inspecting its own fixture." },
+    { "id": "AC9.7.3", "status": "OK", "target": "BR3.2" },
+    { "id": "AC3.1.2", "status": "OK", "target": "BR2.1, BR2.2", "note": "Traced how the manifest was produced: emitted during generation, never by querying. This unit owns the property; U8 owns the check that consumes it." },
+    { "id": "AC3.3.6", "status": "OK", "target": "BR3.1", "note": "The three invalid worlds originate in the generator's injection mode. This unit's half; U4's gate tests are the other half." },
+    { "id": "AC7.3.5", "status": "OK", "target": "BR4.7", "note": "The warehouse holds NO column for the authorization request, the contract notice term, or the tax-identifier-to-parent relation. This is a deliberate absence and the most fragile property in the unit: adding any of the three would collapse the central contrast into a query-skill difference while every existing test still passed." }
+  ],
+  "reverse": [
+    { "id": "BR1.8", "status": "N/A", "target": "DC-1 as a forbidden rule and a mandated rule, not an acceptance criterion. It holds on discipline: all three mechanical enforcement options were declined upstream (unit-of-work A7), so no criterion could bite even if one existed." },
+    { "id": "BR1.9", "status": "N/A", "target": "ADR-017's requirement that the generator's parameter set be declared as data and recorded as deliberately different from the reference spike's. An architecture decision rather than a story criterion; assumption A3 of user-stories assigned it to Domain Design, which resolved it in ADR-017." },
+    { "id": "BR1.10", "status": "N/A", "target": "C3 money_column_types plus the project-level no-JSON-float learning. A contract and a recorded learning rather than an acceptance criterion; BR4.6 is its warehouse-side counterpart." },
+    { "id": "BR1.11", "status": "N/A", "target": "FR5.1 and AC7.2.2 make denial/rejection disjointness U4's axiom to define and U4's gate to detect. This rule is the GENERATOR-side precondition: if the generator conflated them, U4's axiom would be unfalsifiable. No criterion binds the generator side directly." },
+    { "id": "BR2.4", "status": "N/A", "target": "C4's serialization rules and the project no-JSON-float learning. AC7.1.3-AC7.1.8 consume the repr() decimal strings but are U5's and U8's criteria, not this unit's." },
+    { "id": "BR2.6", "status": "N/A", "target": "The affirmed no-semantic-literal rule in team.md Code Style. A practice rather than a criterion." },
+    { "id": "BR4.3", "status": "N/A", "target": "C3's unreachable_from_ungoverned rule and TC-9. AC9.2.1 asserts only the governed-does-not-import-ungoverned direction; this is the REVERSE direction and has no criterion of its own, which is precisely why the contract had to state it - components.md places the register inside ClaimWarehouse, whose dependent IS the ungoverned harness." },
+    { "id": "BR4.4", "status": "N/A", "target": "VC-7, PU-2 and the Q6 naming exception, carried as a forbidden rule in project.md. A prohibition with no positive criterion: nothing can assert that a rename did NOT happen, which is why it is a rule and why the register plus the human sign-off carry the positive half." },
+    { "id": "BR4.6", "status": "N/A", "target": "C3 money_column_types, verified by execution at Contract Design. A contract-level type decision protecting TC-7 and VC-2 on the dollar figure." },
+    { "id": "BR4.8", "status": "N/A", "target": "The construction-phase Error Handling guardrail and the affirmed error-surfacing rule. No acceptance criterion covers the warehouse boundary's error behaviour." }
+  ],
+  "notes": [
+    "Twenty-four acceptance criteria, all OK. AC6.1.3 is the one that needed a human and got one: the OQ1 sign-off of 2026-09-24. Marking it OK before that answer would have been a fabrication, and marking it GAP afterwards would have been false.",
+    "Ten of the twenty-eight rules have no acceptance criterion, and each names its source. Four are contract-level (C3, C4), three are affirmed practices or recorded learnings, one is an ADR, one is a prohibition that no positive assertion can cover (BR4.4), and one is a generator-side precondition for a criterion that binds another unit (BR1.11). None is an orphan.",
+    "A3 of functional-spec.md records the one place strict bottom-up layering bends: W1 step 7 must know the six definitions' membership rules to record what counts, and those definitions are authored as data in U5. It is unavoidable - a manifest that did not know the definitions could not be their oracle - and it is stated rather than hidden."
+  ]
+}

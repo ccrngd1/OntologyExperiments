@@ -1,0 +1,210 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "ontology",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR15.1",
+    "NFR16.1",
+    "NFR16.2",
+    "NFR16.3",
+    "NFR16.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "checks 2, 3"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "checks 5, 6"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "check 38"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "check 4"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "check 39"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "check 40"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "checks 41, 42"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "check 10"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "check 43"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "check 44"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "N/A",
+      "target": "see note",
+      "note": "A REPORTED FIGURE, not a gate. Measured: the four-shape gate is 8.83 s at 1,200 claims against the slowest synthetic-data test at 7.48 s, a ratio of 1.2x inside the 10x bound. Asserting a wall-clock ratio in the suite would make it fail on a loaded machine, which trades a real check for a flaky one. The figure belongs in the run report, and NFR9.2's check 44 is what actually keeps it true by bounding the working set."
+    },
+    {
+      "id": "NFR10.1",
+      "status": "N/A",
+      "target": "see note",
+      "note": "Owned by packaging. The 3.11 floor is enforced by mypy's python_version setting and by the interpreter the venv is built on, neither of which is a test this unit can write. Nothing in the seven modules uses syntax above the floor - PEP 562 module __getattr__ is 3.7+, NewType 3.5.2+, dataclass slots 3.10+."
+    },
+    {
+      "id": "NFR11.1",
+      "status": "N/A",
+      "target": "see note",
+      "note": "Owned by packaging. 'This unit adds no dependency' is a property of requirements.txt, which packaging asserts is byte-identical across a change. rdflib, pyshacl and owlrl were already pinned; check 43 asserts the narrower property that no GRAPH-STORE client is importable, which is this unit's own concern."
+    },
+    {
+      "id": "NFR12.1",
+      "status": "GAP",
+      "target": "see note",
+      "note": "DC-1 holds on discipline, inherited unchanged from foundations and synthetic-data. No check detects real PHI or PII introduced by hand, and all three mechanical enforcement options were declined upstream. What IS checked is the narrower, checkable property: checks 45, 46 and 48 close every route by which external data could enter or leave the graph - no URL to parse(), no write-mode open, no network import - so the only way in is materialisation from U3's records."
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "check 45"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "check 46"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "check 47"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "check 7"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "check 48"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "N/A",
+      "target": "see note",
+      "note": "DELIBERATELY not checked, and cicd-pipeline.md A4 says so. NFR15.1 is satisfied by routing progress output through foundations' render path, which has its own tests for the ASCII assertion and terminal-capability resolution. A check here asserting 'progress was printed' would test the renderer rather than this unit. Its absence from the list is a choice, not an oversight."
+    },
+    {
+      "id": "NFR16.1",
+      "status": "OK",
+      "target": "checks 1, 14, 15, 16"
+    },
+    {
+      "id": "NFR16.2",
+      "status": "OK",
+      "target": "check 1"
+    },
+    {
+      "id": "NFR16.3",
+      "status": "OK",
+      "target": "checks 27, 28, 29, 30"
+    },
+    {
+      "id": "NFR16.4",
+      "status": "OK",
+      "target": "checks 1, 17"
+    }
+  ],
+  "obligations_on_later_units": [
+    {
+      "id": "VC-1 negative control",
+      "owner": "U8",
+      "note": "Change one metric definition in U5 alone and assert the zero diff goes non-zero. Carried from synthetic-data's deferred check 10; this unit computes no rate so it cannot host it."
+    },
+    {
+      "id": "AC9.2.3 across all governed tools",
+      "owner": "U7",
+      "note": "The mechanised get_type_hints check spans every governed tool, not this unit's alone. Now PASSABLE because C9 was amended on 2026-09-24 to use NewType aliases - verified by executing the amended block: six parameter fields, zero annotated str."
+    },
+    {
+      "id": "Register unreachable from the ungoverned path",
+      "owner": "U7",
+      "note": "Check 10 asserts the half that exists today - no module in THIS unit reaches U3's column_register. The full property needs the harness to exist as a walk target."
+    },
+    {
+      "id": "AC7.3.7's warehouse-only attempt",
+      "owner": "U7",
+      "note": "BR3.8 fixes how the result must be DESCRIBED - one recorded failed attempt, never a proof of impossibility. The query itself belongs to the harness."
+    },
+    {
+      "id": "AC9.4.1 and AC9.4.2 gate register",
+      "owner": "this unit's code-generation stage",
+      "note": "A register pairing every gate with its negative-control TEST IDENTIFIER cannot exist before the tests do. This document supplies the pairing (9 controls, 17 checks pointing at them); code generation supplies the identifiers."
+    }
+  ],
+  "corrections_owed": [
+    {
+      "against": "../nfr-design/security-design.md",
+      "finding": "Two stale 'two exception types' counts and D2's attribution framing overclaiming that pre-parsing always names the broken shape. Reviewer R-03 and R-04, both Minor.",
+      "status": "OWED, carried from nfr-design. Frozen behind a second READY verdict; the accurate statement is on the NFR16.3 row of ../nfr-design/traceability.json, and check 29 encodes the correct behaviour."
+    },
+    {
+      "against": "../nfr-requirements/security-requirements.md",
+      "finding": "A3 records NFR2.1's SPARQL ordering instability as assumed by analogy and not measured. It was later measured on rdflib and found STABLE, so the caveat is stale.",
+      "status": "OWED, carried from nfr-design. The corrected basis is in ../nfr-design/logical-components.md and check 38 asserts the property regardless of which justification holds."
+    },
+    {
+      "against": "../functional-design/functional-spec.md",
+      "finding": "OQ-U4-1's heading says RESOLVED but its body still reads as if the C9 amendment were pending.",
+      "status": "OWED. C9 is amended and verified; ../functional-design/traceability.json records AC9.2.3 as OK."
+    }
+  ],
+  "notes": [
+    "Twenty-four NFR sub-requirements: 19 covered by a check, 4 not a unit check with their owner named, 1 GAP (NFR12.1, DC-1 on discipline, inherited).",
+    "48 checks, 9 of them negative controls, 14 checks explicitly paired to one and 3 more self-proving. The NFR-to-check mapping in this file was DERIVED from the cicd-pipeline table rather than written by hand, and that is how a real gap was caught: an earlier draft of the table had 38 checks and left 14 of the 24 NFRs with no check at all - the whole of NFR4.x (auditability) and NFR12.x (confidentiality). Ten checks (39-48) were added in response. Hand-writing this file would have produced a traceability document that looked complete over a check list that was not.",
+    "CHECK 20 - clean data is accepted - is the single most valuable check in the unit. Three of the six defence layers enumerated in nfr-design would have passed the inverted-sh:not formulation that flagged 2,000 of 2,000 clean claims; only this one failed it. Checks 17, 18 and 19 are each individually satisfied by a gate that rejects everything.",
+    "CHECK 24 is a negative control over a NEGATIVE RESULT: it asserts owlrl does NOT flag the disjointness violation. That is what proves check 23's SHACL shape is doing the work rather than riding on reasoning that happens to be enabled - and it means a later 'simplification' that deleted the shape and turned on inference='owlrl' would fail rather than silently pass.",
+    "Five NFRs are honestly not unit checks rather than quietly uncovered: NFR9.3 (a reported figure - asserting a wall-clock ratio would trade a real check for a flaky one), NFR10.1 and NFR11.1 (packaging's), NFR15.1 (deliberately not checked - it would test foundations' renderer), and NFR12.1 (the standing DC-1 GAP, with checks 45, 46 and 48 closing the routes that CAN be closed).",
+    "No check here gates a merge: there is no CI and no remote. Adoption belongs to the CI Pipeline stage.",
+    "SECOND REVISION after a redo jump, addressing four reviewer findings. R-01 (Major) was a genuine logical error rather than prose: checks 27-29 were paired to control 20, which is a CATEGORY ERROR because control 20 runs clean data against a VALID shapes file and so cannot detect a gate that silently returns Conformant on a MALFORMED one. Those three are self-proving - each injects a specific broken fixture and asserts a specific outcome - and are now marked as such. R-02: A1's control counts were stale again, so they are now computed from the table rather than restated. R-03: checks 45 and 46 were described as AST scans that prove more than a plain AST can - they cannot resolve a variable argument without data-flow analysis - and are now labelled heuristics with A6 explaining what actually closes the residual risk. R-04: NFR8 was cited as a trace target but is not one of this unit's sub-requirements; the two citations now point at US3.3 and NFR13.2."
+  ]
+}

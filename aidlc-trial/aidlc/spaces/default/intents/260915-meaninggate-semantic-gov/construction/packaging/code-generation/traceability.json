@@ -1,0 +1,69 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-packaging",
+  "upstream_ids": [
+    "US4.2",
+    "FR10.1",
+    "FR10.2",
+    "FR10.3",
+    "FR12.1",
+    "FR12.2",
+    "FR12.4",
+    "NFR8",
+    "NFR9",
+    "NFR10",
+    "NFR11",
+    "NFR12",
+    "AC3.4.5",
+    "AC9.5.1",
+    "AC9.5.4",
+    "TC-1",
+    "TC-2",
+    "TC-3",
+    "TC-4",
+    "TC-6",
+    "DC-1",
+    "LC-1",
+    "LC-2",
+    "SR-1",
+    "SR-2",
+    "SR-3",
+    "SR-4"
+  ],
+  "coverage": [
+    { "id": "US4.2", "status": "OK", "target": "requirements.txt, pyproject.toml, README.md - a clean clone installs and the suite runs" },
+
+    { "id": "FR10.1", "status": "OK", "target": "README.md - the pitch, the prerequisites including model access, and the install and run instructions" },
+    { "id": "FR10.2", "status": "OK", "target": "README.md 'Start with the six-rate command' - the model-free command is the documented first step" },
+    { "id": "FR10.3", "status": "OK", "target": "pyproject.toml - ruff, mypy and pytest configuration all in one place" },
+
+    { "id": "FR12.1", "status": "Deferred", "target": "Bolt 2 - the rename to an importable module name must follow the digest pin per FR12.2; pyproject.toml already carries the post-rename glob" },
+    { "id": "FR12.2", "status": "OK", "target": "pyproject.toml extend-exclude plus force-exclude, asserted by test_reference_implementation_is_excluded_from_tooling; verified that an explicit path is now refused and the pinned stdout digest is unchanged" },
+    { "id": "FR12.4", "status": "OK", "target": "six-denial-rates.py is now tracked (git ls-files confirms); test_gitignore_does_not_hide_the_evidence asserts it is not ignored" },
+
+    { "id": "NFR8", "status": "OK", "target": "tests/test_packaging.py - all eight tests run with no credentials and no spend" },
+    { "id": "NFR9", "status": "GAP", "target": "requirements.txt installs and freezes identically in a clean environment on ONE platform; the cross-platform clause of Bolt 1's definition of done is met only via the README stating the limitation, not by verification", "notes": "Addendum, build-and-test gate revision 2 (2026-10-06, step 87): status corrected from the invalid value `Partial`, which is outside the closed set OK|GAP|ORPHAN|Deferred|N/A and so made this row invisible to the traceability sensor - counted as neither met nor gapped. GAP and not OK: the cross-platform clause asks for VERIFICATION on more than one platform, and the lock is regenerated and verified on Linux with CPython 3.11 and 3.12 only. README.md:22 STATES that limitation ('It has not been exercised on another platform'), which is honest disclosure and is not the verification the clause asks for. GAP and not Deferred: no unit owes a second platform and none is available here. Same repair unit synthetic-data received in loop-back 1." },
+    { "id": "NFR10", "status": "OK", "target": "pyproject.toml requires-python, asserted by test_interpreter_floor" },
+    { "id": "NFR11", "status": "OK", "target": "requirements.txt 27 exact pins, asserted by test_requirements_is_fully_pinned" },
+    { "id": "NFR12", "status": "OK", "target": ".gitignore carries no broad data wildcard, so git status remains the only detection DC-1 has" },
+
+    { "id": "AC3.4.5", "status": "OK", "target": "README.md 'Exit statuses' - all three stated with the precedence that 1 outranks 2" },
+    { "id": "AC9.5.1", "status": "OK", "target": "pyproject.toml exclusions; no modification to the reference implementation has occurred, so the pin's commit can still be an ancestor of every commit that modifies it" },
+    { "id": "AC9.5.4", "status": "OK", "target": "README.md 'Development' states the freeze and what it permits; neither exempt move has been performed yet" },
+
+    { "id": "TC-1", "status": "OK", "target": "pyproject.toml requires-python >=3.11; the .venv was built with 3.12.13" },
+    { "id": "TC-2", "status": "OK", "target": "requirements.txt - every dependency exact, transitive included" },
+    { "id": "TC-3", "status": "OK", "target": "all 27 installed from the public index in a clean environment; stack-verification.py asserts three library versions at runtime" },
+    { "id": "TC-4", "status": "OK", "target": "requirements.txt pins rdflib 7.6.0 and pyshacl 0.40.1; stack-verification.py proves the gate validates in both directions" },
+    { "id": "TC-6", "status": "OK", "target": "requirements.txt pins boto3 1.42.3 and botocore; asserted by test_the_model_sdk_is_pinned and verified by constructing a bedrock-runtime client offline" },
+
+    { "id": "DC-1", "status": "GAP", "target": ".gitignore's no-broad-wildcard decision preserves git status as a signal; NO mechanical enforcement exists and none can be added - all three mechanisms were declined at practices discovery (Q5 -> D)", "notes": "Addendum, build-and-test gate revision 2 (2026-10-06, step 87): status corrected from the invalid value `Partial`. GAP and not OK: DC-1 holds on operator discipline alone - all three mechanical enforcement options were declined at practices discovery (Q5 -> D), so nothing in this repository DETECTS real PHI or PII introduced by hand. The .gitignore decision narrows the way such data could arrive unnoticed; it does not discharge the constraint. This is the reading unit synthetic-data's NFR12.1 row took in loop-back 1, where it was deliberately KEPT as GAP for the same reason. GAP and not Deferred: nobody is owed this." },
+    { "id": "LC-1", "status": "OK", "target": "meaninggate/ exists at the repository root with an __init__.py carrying only the public surface" },
+    { "id": "LC-2", "status": "GAP", "target": "pip install -r requirements.txt plus the documented command works in a clean environment; see NFR9 - one platform only", "notes": "Addendum, build-and-test gate revision 2 (2026-10-06, step 87): status corrected from the invalid value `Partial`. LC-2 is a CONFIRMED SUCCESS CRITERION, which is why of the six rows repaired here this one mattered most: left invalid it counted as neither met nor gapped. GAP and not OK: `pip install -r requirements.txt` plus the documented command is verified from a clean environment on ONE platform (Linux, CPython 3.11 and 3.12). The criterion names no platform, but Bolt 1's definition of done does, and that clause is met by README.md:22's statement of the limitation rather than by a run. Flipping this to OK to quiet the sensor would relabel a shortfall as coverage, which this project's own rules forbid. GAP and not Deferred: see NFR9." },
+
+    { "id": "SR-1", "status": "GAP", "target": ".gitignore specific paths, no data wildcard; unenforceable by construction - see DC-1", "notes": "Addendum, build-and-test gate revision 2 (2026-10-06, step 87): status corrected from the invalid value `Partial`. GAP for DC-1's reason exactly, recorded on its own row rather than only by cross-reference so the sensor counts it: .gitignore names specific paths and carries no data wildcard, which is the right construction, and no mechanism enforces it." },
+    { "id": "SR-2", "status": "OK", "target": "no credential in any shipped file; README names the AWS credential chain and gives no placeholder key; asserted by test_no_credential_shaped_strings" },
+    { "id": "SR-3", "status": "Deferred", "target": "harnesses (the five-setting connection lockdown) and synthetic-data (the per-run file); packaging's contribution is the .gitignore entry, asserted by test_gitignore_excludes_the_environment_and_the_warehouse" },
+    { "id": "SR-4", "status": "OK", "target": ".gitignore does NOT exclude run-record.jsonl, asserted by test_gitignore_does_not_hide_the_evidence - the negative control" }
+  ]
+}

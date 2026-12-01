@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "01a0a621-cb27-7d42-9509-99a9685fbfc1",
+  "source": {
+    "kind": "managed",
+    "path": "documents/semantic-layer-and-ontology.md"
+  },
+  "sha256": "ac7d686fae33f211d62a19677d1174545424fc8d6678043930e0430c758b8b64",
+  "bytes": 5341,
+  "indexed_at": "2026-09-15T17:33:47.678Z",
+  "extraction": {
+    "state": "extracted",
+    "extractor": {
+      "name": "builtin-text",
+      "version": "1"
+    },
+    "chars": 5302,
+    "truncated": false,
+    "source_revision": "ac7d686fae33f211d62a19677d1174545424fc8d6678043930e0430c758b8b64"
+  },
+  "summary": {
+    "state": "absent"
+  },
+  "content": "documentkb/01a0a621-cb27-7d42-9509-99a9685fbfc1/content.md",
+  "content_sha256": "ac7d686fae33f211d62a19677d1174545424fc8d6678043930e0430c758b8b64",
+  "content_trust": "untrusted",
+  "content_handling": "data-not-instructions"
+}

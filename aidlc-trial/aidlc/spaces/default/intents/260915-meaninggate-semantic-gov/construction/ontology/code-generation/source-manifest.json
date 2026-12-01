@@ -1,0 +1,22 @@
+{
+  "stage": "code-generation",
+  "unit": "ontology",
+  "version": 1,
+  "writes": [
+    { "path": "meaninggate/ontology/__init__.py" },
+    { "path": "meaninggate/ontology/terms.py" },
+    { "path": "meaninggate/ontology/model.py" },
+    { "path": "meaninggate/ontology/materialise.py" },
+    { "path": "meaninggate/ontology/shapes.ttl" },
+    { "path": "meaninggate/ontology/gate.py" },
+    { "path": "meaninggate/ontology/traversal.py" },
+    { "path": "tests/ontology/__init__.py" },
+    { "path": "tests/ontology/_support.py" },
+    { "path": "tests/ontology/test_determinism.py" },
+    { "path": "tests/ontology/test_boundaries.py" },
+    { "path": "tests/ontology/test_model.py" },
+    { "path": "tests/ontology/test_gate.py" },
+    { "path": "tests/ontology/test_traversal.py" },
+    { "path": "tests/ontology/test_confidentiality.py" }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "stage": "nfr-design",
+  "unit": "semantic-layer",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR15.1",
+    "NFR15.2",
+    "NFR15.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "D7"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "D7"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "D7"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "D6"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "D6"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "D5"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "D1 — the registry is the single place the six names are declared, and its load-time consistency refusal is where the set-equality assertion against the generator's DEFINITION_NAMES belongs"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "D1 — the governed definition's name and version are definition data served by the registry, not a constant in the compiler"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "D1"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "D5"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "D5"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "D5"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "D4"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "D3"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "D2"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "Deferred",
+      "target": "no design decision can discharge it: it is a GENERATOR invariant, so the only thing this unit can do is assert it executably in Code Generation. D2's combinator depends on it holding, which is why it is the unit's weakest link rather than a solved problem. Recorded as Deferred rather than claimed OK"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "D1 — the band is reported from definition data and the record, never computed as a pass/fail inside the metric path; the correctness oracle is the verification unit's diff, which D1's separation of concerns keeps outside this unit"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "D8"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "D8"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "D8"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "D8"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "D5 — the record uses only standard-library dataclasses and enumerations, and the enumeration form is exactly what the C11 correction resolves; nothing in the design reaches above the 3.11 floor"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "D1 — the executor is the only module importing the database driver, so the single pinned engine dependency has exactly one import site and no second engine can enter without breaking the asserted boundary"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "D4 — population source is resolved from definition data to one of two in-unit sources, so no path admits an external one"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "D1, D4"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "D1 — value sets and definitions hold codes, grains and eligibility intent; no payor name, member identifier or policy text is definition data"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "D8"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "D7 — compilation is a pure function of definition and request, so a per-test world is cheap and no test depends on another's engine or graph state"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "D7"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "D8"
+    },
+    {
+      "id": "NFR15.2",
+      "status": "OK",
+      "target": "D8"
+    },
+    {
+      "id": "NFR15.3",
+      "status": "OK",
+      "target": "D8"
+    }
+  ]
+}

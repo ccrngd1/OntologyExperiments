@@ -1,0 +1,187 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "ontology",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "NFR10",
+    "NFR11",
+    "NFR12",
+    "NFR13",
+    "NFR14",
+    "NFR15",
+    "NFR16"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "NFR1.1, NFR1.2",
+      "note": "Determinism reaches this unit as a property of the GRAPH rather than of generation. Minted IRIs are deterministic functions of the record identifiers they represent (NFR1.1), and no wall clock, uuid4 or built-in hash() appears on any materialisation or traversal path (NFR1.2). A graph whose node identities varied per run would make every GraphPath differ between runs while describing the same traversal, which TC-7 forbids and which no test of the rate alone would catch."
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "NFR2.1, NFR2.2",
+      "note": "Reproducibility of the governed answer includes the graph path the answer cites, so it binds here. NFR2.1 requires an explicit ORDER BY over a total ordering on every compiled traversal; NFR2.2 asserts run-to-run identity within a process and across a fresh interpreter. IMPORTANT LIMIT: the SPARQL ordering instability is assumed by analogy to the SQL instability this project measured (21 distinct orderings in 30 runs), NOT measured on rdflib. Recorded in security-requirements.md A3 so it is never cited as measured."
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "U5 and U8. This unit computes no rate and performs no diff.",
+      "note": "Correctness of the governed answer is a zero diff against the ground-truth manifest. This unit supplies the graph path, the absence finding and the policy citation that the answer CITES, but it does not produce the answer, so there is nothing here for the diff to compare. Marked N/A rather than OK: claiming coverage for a criterion this unit cannot satisfy would be the false-OK pattern the ontology functional-design review corrected twice."
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "NFR4.1, NFR4.2, NFR4.3, NFR4.4",
+      "note": "THIS UNIT OWNS TWO OF VC-6's FOUR PARTS - the graph path and the policy citation - which makes auditability a correctness obligation here rather than a reporting nicety. NFR4.2 is the one that looks redundant and is not: an AbsenceFinding carries the path traversed to ESTABLISH the absence, because without it 'nothing is there' is indistinguishable from 'nothing was looked for', and VC-6's provenance would have no path to cite for a conclusion drawn from absence."
+    },
+    {
+      "id": "NFR5",
+      "status": "N/A",
+      "target": "U3 (the generator's ladder) and U5 (the compiled definitions).",
+      "note": "Six-rate fidelity is a shape check over the six denial-rate definitions. This unit holds no metric definitions and computes no rates; the formal model's reason-code taxonomy is what lets a rate be ATTRIBUTED to a policy, not what makes it correct."
+    },
+    {
+      "id": "NFR6",
+      "status": "N/A",
+      "target": "U7, the ungoverned harness.",
+      "note": "Ungoverned sample size. This unit makes no model call and is never reachable from the ungoverned path - which is the structural reason the demonstration's contrast is not a query-skill difference."
+    },
+    {
+      "id": "NFR7",
+      "status": "N/A",
+      "target": "U7 and U8.",
+      "note": "The ungoverned variance expectation is stated before any run and reported against rather than passed or failed. Nothing in this unit observes or reports it."
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR13.2",
+      "note": "Test-run independence from model access holds trivially and is worth asserting rather than assuming: this unit imports no SDK, makes no model call, and NFR12.2 additionally bars fetching a remote namespace at runtime, so the gate's tests need no credentials, no network and no spend. That last clause matters because rdflib WILL resolve a URL if handed one to parse()."
+    },
+    {
+      "id": "NFR9",
+      "status": "OK",
+      "target": "NFR9.1, NFR9.2, NFR9.3",
+      "note": "Clone-and-run binds this unit in an unusual way: the graph is in-process so nothing must be installed or started (NFR9.1), but the gate's RUNTIME is what could break the demo. Measured for the adopted formulation on a clean world: 3.66 s at 500 claims, 8.83 s at 1,200, 14.76 s at 2,000, and ~148 s estimated at the default 20,000. NFR9.2 therefore fixes the gate's working set to a small world - which is AC3.3.4's own wording ('a SMALL clean generated world'), read as a requirement rather than as incidental phrasing."
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "NFR10.1",
+      "note": "Interpreter floor. No syntax or stdlib API above 3.11; mypy runs at python_version 3.12 and every measurement in this stage ran on the verified 3.12.13 interpreter."
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "NFR11.1",
+      "note": "Dependency reproducibility, and THIS UNIT ADDS NO DEPENDENCY. rdflib==7.6.0, pyshacl==0.40.1 and owlrl==7.6.2 were already pinned; all three were imported and executed during this stage, which converts 'pinned and real' from an assertion into an observation. owlrl is retained as a pin with NO load-bearing role - see tech-stack-decisions.md D2 - and that is recorded so its presence is not read as reasoning doing work."
+    },
+    {
+      "id": "NFR12",
+      "status": "GAP",
+      "target": "NFR12.1, NFR12.2, NFR12.3, NFR12.4",
+      "note": "GAP, inherited unchanged from foundations and synthetic-data rather than newly opened here. DC-1 holds on discipline: no code detects real PHI or PII introduced by hand, and all three mechanical enforcement options were declined upstream (unit-of-work A7). What this unit ADDS is that the only route data can enter the graph is materialisation from U3's generated records, which is narrower than the constraint and is checkable by an import-graph assertion plus an AST scan for open(, socket, urllib and requests. Recorded as a GAP rather than dressed as covered, consistent with the two sibling units."
+    },
+    {
+      "id": "NFR13",
+      "status": "OK",
+      "target": "NFR13.1, NFR13.2",
+      "note": "Test independence. Each test materialises its own graph, so no test depends on another's graph state or on being first to draw from a shared stream. The suite must pass in reverse order and under no:randomly."
+    },
+    {
+      "id": "NFR14",
+      "status": "N/A",
+      "target": "foundations, which owns output_vocabulary and the ASCII assertion.",
+      "note": "Output portability. This unit renders nothing to a terminal: it returns typed values - GateOutcome, GraphPath, AbsenceFinding, PolicyCitation - and the presentation layer decides what to show. If a violation message ever reaches a terminal it goes through foundations' render path, where the ASCII assertion already lives."
+    },
+    {
+      "id": "NFR15",
+      "status": "OK",
+      "target": "NFR15.1",
+      "note": "Observability of a long run becomes relevant HERE for the first time on a non-model path. NFR15 requires that no interval longer than one model call passes without output, and a silent SHACL validation pass would violate that: measured 8.83 s at 1,200 claims and ~148 s estimated at the default 20,000. A multi-minute silent pass reads as a hang, which is a credibility problem for a demo whose whole claim is rigour."
+    },
+    {
+      "id": "NFR16",
+      "status": "OK",
+      "target": "NFR16.1, NFR16.2, NFR16.3, NFR16.4",
+      "note": "A NEW GROUP, not in the inception register, for gate integrity - see security-requirements.md A1. The register's fifteen groups have no home for 'the gate must be able to name what it rejected', which is this unit's central quality property and the one most easily lost. Additive and traces to VC-4, C10 and AC3.3.1; amends nothing. All four sub-requirements rest on execution rather than documentation, and three contradict the formulation a reasonable author would have written first."
+    }
+  ],
+  "derived_requirements": [
+    {
+      "id": "NFR16.1",
+      "derived_from": "C10, AC3.3.1, measured pyshacl behaviour",
+      "note": "Every shape is a named sh:NodeShape with its constraint attached at NODE level. Measured: a top-level sh:property reports sh:sourceShape as a blank node (observed 'n9d3923df257b41e6b1db38ed1721ad92b1'), which is not a name, so C10's violated_shape_names and AC3.3.1's 'names the violated shape' are unsatisfiable that way."
+    },
+    {
+      "id": "NFR16.2",
+      "derived_from": "AC3.3.4 (the clean control), measured SHACL semantics",
+      "note": "Where a shape is sh:not [ ... ], the inner shape states the VIOLATION condition. sh:not reports when the focus node CONFORMS to the inner shape, so an inverted formulation inverts the gate. This failure was REALISED during this stage: the inverted form flagged 2,000 of 2,000 claims in a clean world, and would have passed all three VC-4 rejection tests, because a gate that rejects everything rejects the dirty fixtures too."
+    },
+    {
+      "id": "NFR16.3",
+      "derived_from": "FR5.6, AC3.3.5, C10",
+      "note": "Three outcomes, and the two library failure modes caught by naming their types: rdflib.plugins.parsers.notation3.BadSyntax for unparseable Turtle and pyshacl.errors.ConstraintLoadError for invalid SHACL. Never a bare or broad except. AC3.3.5 exercises only the first, which makes the second the more likely defect in practice because a shapes file usually parses."
+    },
+    {
+      "id": "NFR16.4",
+      "derived_from": "VC-4, AC3.3.1-AC3.3.4, AC9.7.2",
+      "note": "Both directions, per shape, with the gate's reported focus node compared against the INJECTOR's own record rather than the gate's view of itself."
+    },
+    {
+      "id": "NFR9.2",
+      "derived_from": "AC3.3.4, measured per-focus-node cost",
+      "note": "The gate's working set is a small world. Derived because AC3.3.4 says 'small' and the measurements explain why that word is load-bearing: sh:sparql re-runs its SELECT per focus node, so cost tracks targeted instances rather than graph size."
+    },
+    {
+      "id": "NFR15.1",
+      "derived_from": "NFR15, measured gate runtime",
+      "note": "Progress output at stage boundaries of a gate run. Derived from applying NFR15's 'no interval longer than one model call without output' to a non-model path that can take minutes."
+    }
+  ],
+  "evidence": [
+    {
+      "artifact": "./shacl-formulation-verification.py",
+      "covers": "NFR16.1, NFR16.2, NFR16.3 (partly), NFR16.4, and D1-D4 in tech-stack-decisions.md",
+      "result": "exit 0, seven checks passing against rdflib 7.6.0 / pyshacl 0.40.1 / owlrl 7.6.2 on Python 3.12.13",
+      "note": "Executable rather than narrated, so a library upgrade that changes any measured property fails the script instead of silently invalidating a requirement. It keeps the INVERTED formulation and asserts that it flags clean data, which is the only way that trap stays documented as a trap rather than as a paragraph nobody re-checks."
+    }
+  ],
+  "corrections_carried": [
+    {
+      "against": "../functional-design/functional-spec.md",
+      "finding": "The shape table lists sh:sparql for all three VC-4 shapes. Measurement showed three of them are better expressed as node-level core constraints: 15.5x faster, equally nameable, verified in both directions. Only the coverage-span shape needs sh:sparql, because it compares values across a path and the core alternative is unnameable.",
+      "status": "RESOLVED 2026-09-25 via a deliberate redo jump. The W2 shape table in ../functional-design/functional-spec.md now specifies node-level sh:not for the three convertible shapes and sh:sparql only for the coverage-span shape, with a dated correction note; BR2.12 was added recording that the inner shape of an sh:not states the VIOLATION condition. Reviewer confirmed the table and D1 agree exactly."
+    },
+    {
+      "against": "../../../inception/contract-design/contract-summary.md",
+      "finding": "C9 annotates TraversalQuery.start_node_iri, AbsenceQuery.cohort_identifier and both PolicySubject fields as str. The human's OQ-U4-1 decision adopts NewType aliases so mypy enforces that an IRI came from the ontology; the contract text must be sharpened to match or a generator following C9 emits str and AC9.2.3 fails.",
+      "status": "RESOLVED 2026-09-24. C9's four parameter annotations were sharpened to the NewType aliases NodeIri, CohortIdentifier, PolicyIdentifier and SectionIdentifier in inception/contract-design/contract-summary.md, with the amendment and its rationale recorded inline above the block. Verified by executing the amended block and resolving get_type_hints over all three parameter dataclasses: six fields, zero annotated str, mechanised AC9.2.3 check PASSES."
+    },
+    {
+      "against": "../functional-design/functional-spec.md",
+      "finding": "OQ-U4-1's heading says RESOLVED but its body still reads as if the C9 amendment were pending - 'The DIRECTION is settled; the SATISFACTION is not', and 'AC9.2.3 is recorded as Deferred'. Both are now false: C9 is amended and AC9.2.3 is OK. Reviewer finding R-04, Minor. The body and the heading give opposite signals to a reader.",
+      "status": "OWED. functional-spec.md is this stage's review artifact and is frozen behind a final READY verdict; the only route is another human-gated Request Changes. Not worth a third unlock cycle for a prose contradiction in one section when C9 itself is unambiguous and traceability.json is correct - carried to the functional-design approval gate instead. The two sibling Minors from the same review (stale 'four rules' and 'twenty-eight rules' counts in the notes sections of rules.md and traceability.json) WERE fixed, because those files are not the review artifact."
+    }
+  ],
+  "notes": [
+    "Sixteen NFR groups assessed: the fifteen from the inception register plus NFR16, new here for gate integrity. Nine OK, five N/A, one GAP (NFR12), and NFR16 OK.",
+    "NFR16 is declared in upstream_ids as well as in coverage. It is not an inception-register group, so the traceability sensor refused it as an unknown id until it was declared; declaring it is the honest encoding, because it IS an upstream obligation for this unit's later stages even though no earlier artifact states it.",
+    "The five N/A groups (NFR3, NFR5, NFR6, NFR7, NFR14) belong to U5, U7, U8 or foundations. Each is marked N/A with its real owner named rather than OK, because this unit cannot satisfy them and a status that claimed otherwise is the false-OK pattern the functional-design review corrected twice in this same unit.",
+    "NFR12's GAP is inherited unchanged from foundations and synthetic-data, not newly opened. DC-1 holds on discipline; what this unit adds is that the only route into the graph is materialisation from generated records, which is checkable.",
+    "Twenty-four sub-requirements across the ten groups this unit touches. Six are DERIVED rather than traced - NFR16.1 through NFR16.4, NFR9.2 and NFR15.1 - and all six come from measurement taken during this stage rather than from an upstream statement.",
+    "THE MOST CONSEQUENTIAL FINDING is NFR16.2's, and it was a realised failure rather than a hypothetical: an inverted sh:not formulation flagged every claim in a clean world while passing all three VC-4 rejection tests. Only the clean control distinguished it from a working gate. It is the clearest evidence in this project so far for the affirmed practice that every gate gets a negative control.",
+    "A SECOND trap was found and closed: owlrl's OWL RL closure expands the graph by 121 triples but does NOT flag an owl:disjointWith violation, and pyshacl with inference='owlrl' reports Conforms: True. Since owlrl is pinned, it is the obvious tool to reach for, and the visible expansion would have made an implementer believe the axiom was being enforced. AC7.2.2 is met by a named SHACL shape instead.",
+    "A timing table in an earlier draft of tech-stack-decisions.md mixed runs taken under two different materialisation shapes and so read non-monotonically, with 500 claims appearing slower than 1,200. It was replaced by a single consistent series and the all-sh:sparql baseline is now reported separately rather than interleaved. The 2,000-claim figure also corrected from 46.2 s to 14.76 s: the larger number is the baseline formulation, not the adopted one."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "stage": "code-generation",
+  "unit": "packaging",
+  "version": 1,
+  "writes": [
+    { "path": "pyproject.toml" },
+    { "path": "requirements.txt" },
+    { "path": ".gitignore" },
+    { "path": "LICENSE" },
+    { "path": "README.md" },
+    { "path": "meaninggate/__init__.py" },
+    { "path": "tests/test_packaging.py" }
+  ]
+}

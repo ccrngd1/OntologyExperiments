@@ -1,0 +1,24 @@
+{
+  "stage": "code-generation",
+  "unit": "semantic-layer",
+  "version": 1,
+  "writes": [
+    { "path": "meaninggate/semantic_layer/__init__.py" },
+    { "path": "meaninggate/semantic_layer/terms.py" },
+    { "path": "meaninggate/semantic_layer/value_sets.py" },
+    { "path": "meaninggate/semantic_layer/definitions.py" },
+    { "path": "meaninggate/semantic_layer/registry.py" },
+    { "path": "meaninggate/semantic_layer/predicates.py" },
+    { "path": "meaninggate/semantic_layer/compiler.py" },
+    { "path": "meaninggate/semantic_layer/executor.py" },
+    { "path": "meaninggate/semantic_layer/result.py" },
+    { "path": "tests/semantic_layer/__init__.py" },
+    { "path": "tests/semantic_layer/_support.py" },
+    { "path": "tests/semantic_layer/test_definitions.py" },
+    { "path": "tests/semantic_layer/test_compiler.py" },
+    { "path": "tests/semantic_layer/test_correctness.py" },
+    { "path": "tests/semantic_layer/test_record.py" },
+    { "path": "tests/semantic_layer/test_boundaries.py" },
+    { "path": "tests/semantic_layer/test_determinism.py" }
+  ]
+}

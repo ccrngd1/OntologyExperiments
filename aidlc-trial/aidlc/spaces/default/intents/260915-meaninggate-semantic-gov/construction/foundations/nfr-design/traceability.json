@@ -1,0 +1,150 @@
+{
+  "stage": "nfr-design",
+  "unit": "foundations",
+  "upstream_ids": [
+    "NFR6.1", "NFR6.2", "NFR6.3",
+    "NFR8.1", "NFR8.2", "NFR8.3", "NFR8.4",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1", "NFR12.2", "NFR12.3", "NFR12.4", "NFR12.5", "NFR12.6", "NFR12.7", "NFR12.8",
+    "NFR14.1", "NFR14.2", "NFR14.3", "NFR14.4",
+    "NFR15.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "D4 lazy construction with retries={max_attempts: 0, mode: standard}, plus the in-process retry loop that owns the attempt count. Verified value: transport-verification.py confirms total_max_attempts resolves to exactly 1."
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "D1 whitelist serialization carries the provider's own request identifier; the write path refuses a duplicate (BR1.3). Distinctness is a property of the record rather than a claim by the harness."
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "D5 fail-closed reads: a response with no provider request identifier raises rather than being recorded with a locally minted substitute."
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "D4 no module-level client, no module-level credential read, no module-level configuration; transport built on first invocation and memoised."
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "D4 credentials resolved only from the default provider chain; no repository-local credential file is read and no credential literal exists."
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "D4, reinforced by the component isolation in logical-components.md: RunRecordStore and OutputVocabulary are offline and deterministic, so two of the three components are fully exercisable with no credentials and no spend."
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "D2 least-privilege framing: the documented prerequisite is model invocation in one region. No design path depends on administrative reach, explicitly not on the Admin assumed role the control-plane probe happened to use."
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "Inherited from packaging's environment; no design element in this unit uses a syntax or stdlib API above the 3.11 floor. Nothing here re-decides the interpreter."
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "D1, D3 and D4 are all satisfied with the standard library plus the already-pinned boto3. No design decision in this stage introduces a dependency, so the 27-pin lock is unchanged."
+    },
+    {
+      "id": "NFR12.1",
+      "status": "PARTIAL",
+      "target": "Stated, not mitigated. No design in this unit detects a DC-1 breach; all three mechanical enforcement options were declined upstream (unit-of-work.md A7). Recorded as threat T4 with one layer, that layer being discipline. Marked PARTIAL rather than OK deliberately - claiming coverage here would be the dishonesty DC-1 most invites."
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "D1 whitelist serialization. The record is built field-by-field from a closed set; never asdict(), __dict__ or repr() of a provider object or exception. Fails closed: an unknown field cannot appear. error_class carries an enum value, never the exception."
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "D2 message builder whose only parameters are the error class, model identifier and region. The caught exception is not in scope and therefore cannot be interpolated; classification returns an enum and only the enum crosses into message construction."
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "Treated as designed-for rather than mitigated: D1 exists BECAUSE the record is published. packaging's test_gitignore_does_not_hide_the_evidence keeps it visible; this unit's job is to ensure what lands in it is publishable."
+    },
+    {
+      "id": "NFR12.5",
+      "status": "OK",
+      "target": "D1: the unit writes the run record and nothing else, to a path it is handed. No design element opens another file for writing."
+    },
+    {
+      "id": "NFR12.6",
+      "status": "OK",
+      "target": "D1's explicit builder emits integers for counts and a decimal string for temperature; no JSON float is constructible because no float is passed to the serializer."
+    },
+    {
+      "id": "NFR12.7",
+      "status": "OK",
+      "target": "D5 typed fail-closed reads in fixed order (absent, malformed, version mismatch, missing field), each naming the file and cause, with no bare or broad except on the path. Three distinguishable outcomes, mirroring U4's gate pattern."
+    },
+    {
+      "id": "NFR12.8",
+      "status": "OK",
+      "target": "D6 negative structural guarantee: foundations imports no database driver, so the stored model-authored SQL has no execution path here. Checkable by import-graph assertion rather than by code reading."
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "D3 chokepoint asserts every remaining ordinal is below 128, AFTER neutralisation - the order matters, since asserting first would pass on ESC and could skip the stripping."
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "D3 render_untrusted() is the only entry point for outside text; C0 control characters are neutralised, keeping only the terminating LF. Open question A3 is RESOLVED here: escapes are rendered visibly inert rather than silently stripped, because stripping would edit the measurement VC-5 reports."
+    },
+    {
+      "id": "NFR14.3",
+      "status": "OK",
+      "target": "D3 applies to all three named outside sources - the ungoverned answer text, the model-authored SQL, and provider error text echoed into a message - each with its own assertion rather than one combined fixture."
+    },
+    {
+      "id": "NFR14.4",
+      "status": "OK",
+      "target": "Stdlib-only emission per tech-stack D2, enforced by the isolation assertion in logical-components.md that no output-rendering module imports a non-stdlib package. This is also what makes NFR14.2 assertable: the only escapes in the output are ours, and there are none in untrusted text."
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "BR3.5's single terminal decision drives both colour and progress mode; logical-components.md records the terminal as the one genuinely contended shared resource, with the in-place/append mode resolved once so the two writers cannot disagree. The progress line's CONTENT remains U9's."
+    }
+  ],
+  "corrections_applied_here": [
+    {
+      "id": "T2 severity",
+      "source": "nfr-requirements adversarial review, finding R-03",
+      "change": "Threat T2 (terminal escapes in model output) is re-rated High inherent, with D3 reducing residual risk to Low. The requirements document rated it Medium while its own rationale described a High impact.",
+      "why_here": "security-requirements.md is review-frozen with a recorded READY verdict. The re-rating is recorded in security-design.md's defence-in-depth section instead."
+    },
+    {
+      "id": "rendering scope caveat",
+      "source": "nfr-requirements adversarial review, finding R-02",
+      "change": "logical-components.md states plainly that the rendering surface includes the histogram, two table styles and wrapping per unit-of-work.md section U2, that functional-spec.md specifies none of them, and what is nonetheless already settled about them.",
+      "why_here": "Same freeze. Recorded in the artifact Infrastructure Design actually reads for a component view, which is where the gap would otherwise mislead."
+    },
+    {
+      "id": "A3 neutralisation strategy",
+      "source": "security-requirements.md open question A3",
+      "change": "RESOLVED: render visibly inert, do not silently strip.",
+      "why_here": "It is a design decision, and nfr-design is where it belongs."
+    }
+  ],
+  "notes": [
+    "Three artifacts apply, not seven. foundations is library-kind: produces_kinds scopes performance-design to [service, ui] and scalability-, reliability- and observability-design to [service]; logical-components includes library. The directive's produces list confirms security-design.md, logical-components.md and traceability.json.",
+    "Twenty-one of twenty-two requirements are OK and one is PARTIAL. The PARTIAL is NFR12.1 (no real PHI or PII), and it is partial because DC-1 holds on discipline alone - nothing in this unit detects a breach. Marking it OK would have been the single most consequential dishonesty available in this document.",
+    "Every OK row names a specific design element (D1-D6) rather than restating the requirement. Where the design only covers part of a requirement - NFR15.1's mechanism but not the progress line's content - the row says which part."
+  ]
+}

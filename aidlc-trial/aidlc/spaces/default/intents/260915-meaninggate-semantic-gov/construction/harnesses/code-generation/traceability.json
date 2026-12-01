@@ -1,0 +1,885 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-harnesses",
+  "upstream_ids": [
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.2.3",
+    "AC2.2.4",
+    "AC2.2.5",
+    "AC2.2.6",
+    "AC2.2.7",
+    "AC2.2.8",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.3.4",
+    "AC3.5.1",
+    "AC3.5.2",
+    "AC3.5.3",
+    "AC3.5.4",
+    "AC3.5.5",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC8.1.1",
+    "AC8.1.2",
+    "AC8.1.3",
+    "AC8.1.4",
+    "AC8.1.5",
+    "AC8.2.1",
+    "AC8.2.2",
+    "AC8.2.3",
+    "AC9.2.1",
+    "AC9.2.2",
+    "AC9.2.3",
+    "AC9.2.4",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR6.4",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR7.5",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR9.1",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR12.5",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR14.1",
+    "NFR14.2",
+    "NFR15.1",
+    "NFR15.2",
+    "NFR15.3",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR2.9",
+    "BR2.10",
+    "BR2.11",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR4.5",
+    "BR4.6",
+    "BR5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.4",
+    "BR5.5",
+    "BR5.6",
+    "BR5.7",
+    "BR5.8",
+    "BR5.9",
+    "BR6.1",
+    "BR6.2",
+    "BR6.3",
+    "BR6.4",
+    "BR6.5",
+    "BR6.6",
+    "BR6.7",
+    "BR6.8"
+  ],
+  "coverage": [
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "checks 21, 23: twenty iterations, each one agent loop and one distinct model call"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "checks 21, 28: the provider's own request identifier, read from the response and never minted"
+    },
+    {
+      "id": "AC2.2.3",
+      "status": "Deferred",
+      "target": "U8 DistributionObservation - histogram_buckets, observed_range_low/high, observed_median, observed_distinct_value_count",
+      "notes": "Frozen contract C16 computes the statistics in U8 and forbids U9 computing them, warning that two implementations of the denominator could diverge. U6 produces one answer per call and counts nothing. Review finding F2: the extracted figure had no route to U8 at all, because RunIteration carries no numeric field. BR2.11 supplies one shared extractor in U2 that both units call."
+    },
+    {
+      "id": "AC2.2.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "check 38: no accessor returns a single ungoverned answer; run() returns every iteration"
+    },
+    {
+      "id": "AC2.2.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "checks 22-24, 33: failures recorded as ERROR with visible retries; a no-rate answer is ANSWERED"
+    },
+    {
+      "id": "AC2.2.6",
+      "status": "Deferred",
+      "target": "U8 DistributionObservation and U9 rendering of the summary-statistics line",
+      "notes": "Accessibility of the text surface. U6 contributes nothing renderable; the fields it needs are U8's."
+    },
+    {
+      "id": "AC2.2.7",
+      "status": "Deferred",
+      "target": "U8 DistributionObservation and U9 rendering of the error row",
+      "notes": "U6's obligation is to make the distinction recordable, which BR2.5 and state machine S1's two answered states do. BUT C16's DistributionObservation has no count of runs that answered without a rate, so under Q3 this criterion's successful-run denominator is not 20 minus the error count. Recorded as an obligation on U8; C16 is frozen and U6 does not own that entity."
+    },
+    {
+      "id": "AC2.2.8",
+      "status": "N/A",
+      "target": "void - OQ4 resolved against a replay cache being inside this boundary",
+      "notes": "The criterion is written as conditional on OQ4, which was open with the human as owner and is resolved at this stage's Q1. No cache exists here, so there is nothing to refuse a reuse against. BR6.6 forbids any substitution path outright, and AC4.3.1's message in U2 is the whole story for a reader without credentials."
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 47, 48: V1 check 1, every figure marked"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 49, 50, 54: every marker resolves to one entry carrying four parts, read not composed"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 47-50: markers and reference entries, all four provenance fields"
+    },
+    {
+      "id": "AC2.3.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py, tests/harnesses/test_governed_surface.py",
+      "notes": "check 51: the root-cause sentence cites a graph finding and a policy citation MERGED at gate revision 3 (2026-10-07, step 96): gate revision 2 added a SECOND AC2.3.4 row for the check-4 controls in test_governed_surface.py instead of extending this one, which left the only duplicate ids in this file. One row now carries both evidence modules. the check-4 controls live in this module and NO row cited it, so the rows above understated AC2.3.4's coverage by naming only check 51 in test_validation.py - a planted-fixture check. These controls run through _runtime_gate_input (render_markers + assemble_governed_answer, the two functions GovernedToolHarness._run_governed itself calls), which is the shape the three live failures proved necessary. The controls, in the order they were written: test_check_4_still_refuses_every_uncoupled_root_cause (step 68's four shapes - no labelled sentence; a graph finding with no policy citation; a policy citation with no graph finding; both cited elsewhere but not in the labelled sentence); test_the_recorded_live_answers_pass_the_whole_gate (run 3's real answer, all five checks); the three step-74 acceptances for an abbreviation INSIDE the labelled sentence; step 77's four boundary controls, including that `etc.` still splits; and gate revision 2's own set - the three step-81 shapes where a permitted abbreviation ends the sentence immediately BEFORE the label, test_no_permitted_abbreviation_can_hide_the_label over every member of _NON_TERMINAL_ABBREVIATIONS, test_an_abbreviation_is_suppressed_only_as_a_whole_token, test_the_label_override_reads_the_label_through_one_routine and test_every_earlier_boundary_control_still_holds. Gate revision 3 (2026-10-07, steps 89-94) adds to that set and the row is not split again: test_check_4_reads_a_root_cause_sentence_containing_approximately (the `approx.` truncation, refused at 4ebf68e and accepted here, with a control asserting the labelled sentence is read whole); test_an_opening_delimiter_cannot_hide_the_label (a quoted and a bracketed label, both accepted at 4ebf68e, plus the no-drift assertion over every character of _ABBREVIATION_OPENERS); test_the_label_is_matched_as_the_ungoverned_harness_matches_it (a lowercase label, after a genuine boundary and behind an abbreviation); test_the_labelled_sentence_can_still_borrow_the_sentence_after_it (R-11, recorded and NOT closed, carrying the measurement that rules out the only remedy); and control 4's replaced subject in test_a_sentence_ending_in_an_excluded_abbreviation_still_splits, proved by flipping the exclusion, with its former subject kept and demoted in test_the_former_control_4_subject_is_rescued_by_the_label_override."
+    },
+    {
+      "id": "BR5.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py, tests/harnesses/test_governed_surface.py",
+      "notes": "MERGED at gate revision 3 (2026-10-07, step 96) from the two BR5.5 rows gate revision 2 left behind. BR5.5 is the rule check 4 implements ('the root-cause conclusion is supported by a graph path and a policy citation, not by assertion'). Both DIRECTIONS of the rule are cited on this one row: a prompt-compliant labelled sentence is ACCEPTED (the three step-74 abbreviation shapes, step 89's `approx.` shape, and run 3's recorded answer), and a labelled sentence that does not carry both markers itself is REFUSED - including the borrowing shapes where the citations sit in a LATER sentence (step 77 control 3) and in the PRECEDING one (gate revision 2, steps 81-85; gate revision 3, steps 90-91 for the quoted, bracketed and lowercase label). ONE borrowing shape is knowingly NOT refused: a permitted form ending the labelled sentence lets it absorb the FOLLOWING sentence's markers (R-11), recorded in test_the_labelled_sentence_can_still_borrow_the_sentence_after_it with the measurement that rules out the only available remedy - it refuses all three step-75 acceptances."
+    },
+    {
+      "id": "AC3.5.1",
+      "status": "N/A",
+      "target": "U7 RefusalEvaluationSet - the authored set's entry count",
+      "notes": "A property of the authored set, needing no harness at all. unit-of-work.md states this explicitly for AC3.5.1 to AC3.5.3."
+    },
+    {
+      "id": "AC3.5.2",
+      "status": "N/A",
+      "target": "U7 RefusalEvaluationSet - each entry's expected-outcome and scored flag",
+      "notes": "A property of the authored set."
+    },
+    {
+      "id": "AC3.5.3",
+      "status": "N/A",
+      "target": "U7 RefusalEvaluationSet - the three adversarial case kinds",
+      "notes": "A property of the authored set. Note that one of the three - a question inviting an unsupported claim - is what AC3.5.4 then exercises against this unit."
+    },
+    {
+      "id": "AC3.5.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 47-52: V1 holds for any governed answer, not only the canonical one"
+    },
+    {
+      "id": "AC3.5.5",
+      "status": "N/A",
+      "target": "U7 RefusalEvaluationSet - the correctness-scored entry and its recorded reason",
+      "notes": "A property of the authored set, and of FR11.4's ground-truth argument."
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "N/A",
+      "target": "U2 foundations and U9 runner - the no-credentials message naming what to configure and the model-free command",
+      "notes": "A runner-level behaviour, delivered in U2. Recorded here because OQ4's resolution makes it load-bearing: with no replay cache in this boundary, this message is the whole story for a reader without model access, which is why AC2.2.8 is void rather than unmet."
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "check 24: a fatal class abandons the run with the model and region named"
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "check 13: provider throttles and timeouts translated into U2's retryable classes"
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 62: no recorded response is read; the adapter has no fallback branch"
+    },
+    {
+      "id": "AC8.1.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "check 29: exactly run_query and describe_schema"
+    },
+    {
+      "id": "AC8.1.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "checks 30, 31: the closure reaches nothing governed and only COLUMN_NAMES from the register"
+    },
+    {
+      "id": "AC8.1.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "checks 10, 11, 59: one configuration on the wire and in both capability lines"
+    },
+    {
+      "id": "AC8.1.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/question.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 58: both harnesses receive the canonical question byte for byte"
+    },
+    {
+      "id": "AC8.1.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 59: both capability lines generated from the descriptor sets"
+    },
+    {
+      "id": "AC8.2.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_governed_surface.py",
+      "notes": "checks 41, 43-45: enumerated parameters and the single coercion site"
+    },
+    {
+      "id": "AC8.2.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_governed_surface.py",
+      "notes": "check 46: both constraint clauses in the text sent to the model"
+    },
+    {
+      "id": "AC8.2.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_confinement_probe.py",
+      "notes": "check 8: no driver import and no connection in either harness"
+    },
+    {
+      "id": "AC9.2.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "check 30: the ungoverned closure reaches no governed, semantic, ontology or graph module"
+    },
+    {
+      "id": "AC9.2.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_confinement_probe.py",
+      "notes": "check 9: model-authored SQL runs at exactly one site, verbatim"
+    },
+    {
+      "id": "AC9.2.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_governed_surface.py",
+      "notes": "checks 41-43: no str tool parameter, one allowlisted entry point, one coercion site"
+    },
+    {
+      "id": "AC9.2.4",
+      "status": "N/A",
+      "target": "U5 MetricQueryCompiler - parameter binding on the governed path, delivered in the semantic-layer unit",
+      "notes": "The criterion binds the semantic compiler's execute call sites, not this unit. U6's ungoverned tool deliberately runs model-authored text and is the one place where that is legitimate; BR1.4 confines it."
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_confinement_probe.py",
+      "notes": "checks 1, 3, 5"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_confinement_probe.py",
+      "notes": "checks 8, 63"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "checks 27, 56"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 56"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 57"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "checks 25, 26, 27"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "check 28"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/presentation.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "check 55"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/presentation.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 52, 53"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 47, 48"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 47, 49"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 47, 50, 54"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 47, 51"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py",
+      "notes": "checks 48, 52"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "checks 13, 21; opt-in L1"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "check 21"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "checks 18, 19"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "meaninggate/foundations/model_client.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "checks 12, 20, 22"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py",
+      "notes": "checks 7, 12, 13, 22, 23, 24, 33, 36"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "checks 36, 37"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "meaninggate/foundations/answer_extraction.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "checks 34, 35"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "checks 21, 37"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py",
+      "notes": "check 36"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "pyproject.toml",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 61"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "pyproject.toml",
+      "evidence": "tests/harnesses/test_confinement_probe.py",
+      "notes": "checks 2, 61"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "check 16"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 62"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "check 17"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "pyproject.toml",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 61"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "check 17"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 62"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_confinement_probe.py",
+      "notes": "checks 1, 2, 3, 4, 6, 7"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "checks 14, 15, 24"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_confinement_probe.py",
+      "notes": "check 9"
+    },
+    {
+      "id": "NFR12.5",
+      "status": "Deferred",
+      "target": "opt-in observation L2 in tests/harnesses/test_live.py under the live_model marker - reported, never asserted (SD8)",
+      "notes": "no standing test exists: offline it would be vacuous and live it is outside the default path"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "tests/harnesses/test_determinism.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 62"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "checks 16, 61"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "checks 59, 60"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py",
+      "notes": "checks 10, 11, 59"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 60"
+    },
+    {
+      "id": "NFR15.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 60"
+    },
+    {
+      "id": "NFR15.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_determinism.py",
+      "notes": "check 60"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_confinement_probe.py"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "meaninggate/foundations/answer_extraction.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR2.9",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "id": "BR2.10",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "id": "BR2.11",
+      "status": "OK",
+      "target": "meaninggate/foundations/answer_extraction.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/question.py",
+      "evidence": "tests/harnesses/test_determinism.py"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/question.py",
+      "evidence": "tests/harnesses/test_determinism.py"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_governed_surface.py"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_governed_surface.py"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_confinement_probe.py"
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_governed_surface.py"
+    },
+    {
+      "id": "BR4.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_governed_surface.py"
+    },
+    {
+      "id": "BR4.6",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_governed_surface.py"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py"
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py"
+    },
+    {
+      "id": "BR5.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py"
+    },
+    {
+      "id": "BR5.6",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py"
+    },
+    {
+      "id": "BR5.7",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py"
+    },
+    {
+      "id": "BR5.8",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py"
+    },
+    {
+      "id": "BR5.9",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_validation.py"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR6.2",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_ungoverned_surface.py"
+    },
+    {
+      "id": "BR6.3",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "id": "BR6.4",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py"
+    },
+    {
+      "id": "BR6.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_transport.py"
+    },
+    {
+      "id": "BR6.6",
+      "status": "OK",
+      "target": "meaninggate/harnesses/transport.py",
+      "evidence": "tests/harnesses/test_determinism.py"
+    },
+    {
+      "id": "BR6.7",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py"
+    },
+    {
+      "id": "BR6.8",
+      "status": "OK",
+      "target": "meaninggate/harnesses/ungoverned.py",
+      "evidence": "tests/harnesses/test_measurement.py"
+    }
+  ]
+}

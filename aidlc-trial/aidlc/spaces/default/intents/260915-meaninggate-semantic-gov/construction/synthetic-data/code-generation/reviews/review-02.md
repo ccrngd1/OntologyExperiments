@@ -1,0 +1,33 @@
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Iteration:** 1
+**Date:** 2026-09-29T21:13:37Z
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-1 | Minor | `tests/synthetic_data/test_manifest.py` > `test_the_resolved_claim_count_is_recorded` (V88) | The test comment states "so the default world's manifest changes only by the three new fields" — but the manifest_identifier itself encodes claim_count, so the default world's manifest_identifier changes between the U8-11-field shape and the U8-14-field shape only if claim_count changed. The comment is imprecise: the default world's manifest changes in all three identity fields, not just by substituting the three new fields. The test itself is sound (it asserts `counts["claims"] == claim_count` for both cases correctly), only the prose is misleading. | Update the comment to accurately describe what changes between the two cases: all three identity fields are new, not just substituted values. | New |
+| R-2 | Minor | `aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/construction/synthetic-data/code-generation/code-summary.md` > Assumption A2 | `contract-summary.md` still carries the un-amended C5 signature (`world_with()` returning bare `GeneratedWorld`). The code correctly returns `tuple[GeneratedWorld, InjectedViolation]` and the human approved the amendment on 2026-09-24. The code-generation plan is the stated record of correctness, but any consumer reading only the shared contract-summary will see a mismatched type. | Apply the approved amendment to `contract-summary.md` so the shared contract matches the delivered code and the code-generation plan ceases to be the only authoritative record of the correct type. | New |
+| R-3 | Minor | `tests/synthetic_data/` (unconfirmed — test suite not executed) | Python execution was blocked by the plan-approval-guard hook throughout this review. The 62-test suite and the ruff/mypy clean claims in the code-summary could not be independently verified by execution. Static analysis of every file in the reviewed source set found no issue that would cause a test failure, but the suite's actual pass/fail state at the current HEAD is unconfirmed. | No action required if the suite is green at HEAD; this finding records the gap in the review's own evidence. Verify with `PYTHONDONTWRITEBYTECODE=1 pytest tests/synthetic_data/ -p no:cacheprovider` before merging. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| Oracle independence — static import scan (manifest.py, generator.py, eligibility.py) | PASS (manual) | None of the three oracle-path modules import `semantic_layer`, `warehouse`, or any other U5/U6 module. Only stdlib and intra-unit imports observed. |
+| Oracle independence — runtime sys.modules check | PASS (code verified) | `test_no_warehouse_module_in_sys_modules_after_manifest_production` (check 8) runs a fresh subprocess and inspects `sys.modules`; the test exists and is structurally sound. Could not execute. |
+| U8 field additions (root_cause_relation, accountable_party_identifier, manifest_identifier, actual claim count) | PASS (manual) | `MANIFEST_TOP_LEVEL_FIELDS` has 14 entries. `GroundTruthManifest` dataclass carries all three new fields. `record_count("claims", len(claims))` called at generator.py:183. V85–V88 tests present and structurally sound. |
+| Dollars-at-risk population (U8 change: first-pass denied, not auth-defect only) | PASS (manual) | generator.py:595–606 accumulates only when `name == GOVERNED_DEFINITION_NAME and membership.in_numerator`. Test `test_dollars_at_risk_sums_charges_over_the_first_pass_denied_population` in test_manifest.py includes a control proving the old auth-defect-only figure differs. |
+| Byte-identical reruns (TC-7) | PASS (manual) | No `hash()`, no `datetime.now()`, no `random.random()` on the generation path. `blake2b` sub-seed derivation. Determinism tests 2–6 present and structurally sound. |
+| Fail-fast workaround safety (_absent_modules_fail_fast) | PASS (manual) | Blocks only absent modules (`find_spec is None`). Restores sys.modules on all exit paths via `finally`. Does not touch findable modules. Bounded to `("pandas",)` scope. |
+| Batched warehouse load (U9 change) | PASS (manual) | Two fixed statement texts (`_BATCH_INSERT`, `_ROW_INSERT`), both module constants. Content compared against one-row-per-statement load in `test_the_load_uses_two_fixed_statements_and_loads_what_one_row_statements_load`. |
+| Confinement (two mechanisms, both directions) | PASS (manual) | `read_only=True` AND five D4 settings. Eleven confinement tests including four separate escape tests and the mechanism-distinguishability assertion. Governed connection deliberately NOT read-only. |
+| Violation fixtures (three shapes, clean control) | PASS (manual) | Three separate test functions, one per shape, each with an independent world. `test_the_clean_world_carries_an_empty_injected_set` (check 43) confirms clean world carries none of the three defects by positive assertion. |
+| Prior review R-01 (test_outcome_classification absent) | RESOLVED | `test_outcome_classification` exists at `tests/synthetic_data/test_world.py:468` and the generator.py comment at line 665 now points to it. |
+| Prior review R-02 (TYPE_CHECKING guard too narrow) | RESOLVED | `_is_type_checking_guard` now matches any attribute named `TYPE_CHECKING` (not only `typing.TYPE_CHECKING`), handling aliased imports. Docstring updated to state this. |
+| Prior review R-03 (allowed_names specificity gap) | RESOLVED | Comment at `test_warehouse.py:225–239` explains that `name` and `value` are loop targets over `CONFINEMENT_SETTINGS`, and that `_assert_confinement_settings_are_literal()` ties the allowance to a checked fact. |
+
+### Summary
+
+The oracle's independence is structurally enforced, not just documented: the manifest accumulator is push-only and imports nothing from the warehouse or semantic layer, checked both by static AST walk and by a fresh-subprocess sys.modules inspection. All three U8 additions (identity fields, actual claim count, amended dollars-at-risk population) are correctly integrated and covered by tests V85–V88. The batched warehouse load and fail-fast workaround added by U9 are safe and correctly scoped. All three Minor findings from the prior attempt's review are resolved. Two new Minor findings: an imprecise test comment and the still-unamended C5 entry in contract-summary.md, neither blocking. A third Minor records that the test suite could not be executed during this review due to a CI hook; static analysis found no defect that would cause a failure.

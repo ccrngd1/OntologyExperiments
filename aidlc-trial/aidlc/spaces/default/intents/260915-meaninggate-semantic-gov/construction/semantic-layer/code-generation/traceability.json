@@ -1,0 +1,905 @@
+{
+  "stage": "code-generation",
+  "unit": "semantic-layer",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.1.4",
+    "AC1.1.5",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.3",
+    "AC1.2.4",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.3.4",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC3.2.3",
+    "AC3.2.4",
+    "AC3.2.5",
+    "AC3.2.6",
+    "AC3.2.7",
+    "AC7.1.1",
+    "AC7.1.10",
+    "AC7.1.11",
+    "AC7.1.12",
+    "AC7.1.13",
+    "AC7.1.14",
+    "AC7.1.15",
+    "AC7.1.2",
+    "AC7.1.3",
+    "AC7.1.4",
+    "AC7.1.5",
+    "AC7.1.6",
+    "AC7.1.7",
+    "AC7.1.8",
+    "AC7.1.9",
+    "AC7.3.1",
+    "AC7.3.2",
+    "AC7.3.3",
+    "AC7.3.4",
+    "AC7.3.5",
+    "AC7.3.6",
+    "AC7.3.7",
+    "AC8.2.1",
+    "AC8.2.2",
+    "AC8.2.3",
+    "AC9.2.1",
+    "AC9.2.2",
+    "AC9.2.3",
+    "AC9.2.4",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8",
+    "BR2.1",
+    "BR2.10",
+    "BR2.13",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR2.9",
+    "BR3.1",
+    "BR3.10",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4",
+    "BR3.5",
+    "BR3.6",
+    "BR3.7",
+    "BR3.8",
+    "BR3.9",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR4.5",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR15.1",
+    "NFR15.2",
+    "NFR15.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR9.1",
+    "NFR9.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "Deferred",
+      "target": "the six-rate command and its exit status belong to the runner unit (U9)",
+      "notes": "the six-rate command and its exit status belong to the runner unit (U9)"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "check 51 in test_definitions.py - each descriptor carries the numerator description, exclusions and grain in domain terms, which is what the runner's rows render"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "Deferred",
+      "target": "printing the spread ratio is the runner unit's (U9)",
+      "notes": "printing the spread ratio is the runner unit's (U9); this unit computes it"
+    },
+    {
+      "id": "AC1.1.4",
+      "status": "Deferred",
+      "target": "byte-identical command output is the runner unit's (U9)",
+      "notes": "byte-identical command output is the runner unit's (U9)"
+    },
+    {
+      "id": "AC1.1.5",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 65 in test_boundaries.py"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "Deferred",
+      "target": "the dedicated command is the runner unit's (U9)",
+      "notes": "the dedicated command is the runner unit's (U9)"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "Deferred",
+      "target": "the full run's final section is the runner unit's (U9)",
+      "notes": "the full run's final section is the runner unit's (U9)"
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "check 27 in test_determinism.py - the record is identical across a fresh interpreter, so two invocations over the same world produce the same six rates"
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "Deferred",
+      "target": "the 60-second bound, 24-line output and no-model-call guard are the runner unit's (U9)",
+      "notes": "the 60-second bound, 24-line output and no-model-call guard are the runner unit's (U9)"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "Deferred",
+      "target": "inline reference markers in governed prose are the harnesses unit's (U6)",
+      "notes": "inline reference markers in governed prose are the harnesses unit's (U6); human review"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 31 in test_record.py"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "Deferred",
+      "target": "locating numeric tokens in prose is the harnesses unit's (U6)",
+      "notes": "locating numeric tokens in prose is the harnesses unit's (U6)"
+    },
+    {
+      "id": "AC2.3.4",
+      "status": "Deferred",
+      "target": "the rendered root-cause conclusion is the harnesses unit's (U6)",
+      "notes": "the rendered root-cause conclusion is the harnesses unit's (U6)"
+    },
+    {
+      "id": "AC3.2.1",
+      "status": "Deferred",
+      "target": "running the governed harness three times is the harnesses unit's (U6)",
+      "notes": "running the governed harness three times is the harnesses unit's (U6)"
+    },
+    {
+      "id": "AC3.2.2",
+      "status": "Deferred",
+      "target": "comparing three model answers' claim sets is the harnesses unit's (U6)",
+      "notes": "comparing three model answers' claim sets is the harnesses unit's (U6)"
+    },
+    {
+      "id": "AC3.2.3",
+      "status": "Deferred",
+      "target": "the run header's model-call estimate is the runner unit's (U9)",
+      "notes": "the run header's model-call estimate is the runner unit's (U9)"
+    },
+    {
+      "id": "AC3.2.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py, tests/semantic_layer/test_determinism.py",
+      "notes": "checks 27, 67 in test_boundaries.py, test_determinism.py"
+    },
+    {
+      "id": "AC3.2.5",
+      "status": "Deferred",
+      "target": "reading a recorded live transcript is the harnesses unit's (U6)",
+      "notes": "reading a recorded live transcript is the harnesses unit's (U6)"
+    },
+    {
+      "id": "AC3.2.6",
+      "status": "Deferred",
+      "target": "reporting prose identity as an observation is the runner unit's (U9)",
+      "notes": "reporting prose identity as an observation is the runner unit's (U9)"
+    },
+    {
+      "id": "AC3.2.7",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 27 in test_determinism.py"
+    },
+    {
+      "id": "AC7.1.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 51 in test_definitions.py"
+    },
+    {
+      "id": "AC7.1.10",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 31 in test_record.py"
+    },
+    {
+      "id": "AC7.1.11",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 33 in test_record.py"
+    },
+    {
+      "id": "AC7.1.12",
+      "status": "Deferred",
+      "target": "the reference implementation's pinned digest is the verification unit's (U8)",
+      "notes": "the reference implementation's pinned digest is the verification unit's (U8)"
+    },
+    {
+      "id": "AC7.1.13",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 38 in test_record.py"
+    },
+    {
+      "id": "AC7.1.14",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 12, 13 in test_compiler.py"
+    },
+    {
+      "id": "AC7.1.15",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 47, 49 in test_definitions.py"
+    },
+    {
+      "id": "AC7.1.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 23 in test_compiler.py"
+    },
+    {
+      "id": "AC7.1.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_compiler.py, tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2, 4, 45 in test_compiler.py, test_correctness.py"
+    },
+    {
+      "id": "AC7.1.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2, 4 in test_correctness.py - the check list cites AC7.1.3-AC7.1.8 as a RANGE, which the derivation could not expand; this row is written explicitly"
+    },
+    {
+      "id": "AC7.1.5",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2, 4 in test_correctness.py - exact diff plus the per-rate band, asserted per definition rather than in aggregate"
+    },
+    {
+      "id": "AC7.1.6",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2, 4 in test_correctness.py - exact diff plus the per-rate band"
+    },
+    {
+      "id": "AC7.1.7",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2, 4 in test_correctness.py - exact diff plus the per-rate band; this is the governed definition"
+    },
+    {
+      "id": "AC7.1.8",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2, 4 in test_correctness.py"
+    },
+    {
+      "id": "AC7.1.9",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 6, 7 in test_correctness.py"
+    },
+    {
+      "id": "AC7.3.1",
+      "status": "N/A",
+      "target": "the line-to-policy traversal is the ontology unit's (U4), already delivered",
+      "notes": "the line-to-policy traversal is the ontology unit's (U4), already delivered"
+    },
+    {
+      "id": "AC7.3.2",
+      "status": "N/A",
+      "target": "absence reported as a finding is the ontology unit's (U4)",
+      "notes": "absence reported as a finding is the ontology unit's (U4)"
+    },
+    {
+      "id": "AC7.3.3",
+      "status": "N/A",
+      "target": "root-cause attribution is the ontology unit's (U4)",
+      "notes": "root-cause attribution is the ontology unit's (U4)"
+    },
+    {
+      "id": "AC7.3.4",
+      "status": "N/A",
+      "target": "provider roll-up through the graph is the ontology unit's (U4)",
+      "notes": "provider roll-up through the graph is the ontology unit's (U4)"
+    },
+    {
+      "id": "AC7.3.5",
+      "status": "N/A",
+      "target": "the three withheld warehouse facts are synthetic-data's (U3) rule BR4.7",
+      "notes": "the three withheld warehouse facts are synthetic-data's (U3) rule BR4.7"
+    },
+    {
+      "id": "AC7.3.6",
+      "status": "N/A",
+      "target": "the in-process graph with no hosted service is the ontology unit's (U4)",
+      "notes": "the in-process graph with no hosted service is the ontology unit's (U4)"
+    },
+    {
+      "id": "AC7.3.7",
+      "status": "Deferred",
+      "target": "the warehouse-only best-effort attempt is the harnesses unit's (U6)",
+      "notes": "the warehouse-only best-effort attempt is the harnesses unit's (U6)"
+    },
+    {
+      "id": "AC8.2.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 54, 56 in test_boundaries.py"
+    },
+    {
+      "id": "AC8.2.2",
+      "status": "Deferred",
+      "target": "the governed harness's prompt constraints are the harnesses unit's (U6)",
+      "notes": "the governed harness's prompt constraints are the harnesses unit's (U6)"
+    },
+    {
+      "id": "AC8.2.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py, tests/semantic_layer/test_compiler.py",
+      "notes": "checks 23, 54 in test_compiler.py and test_boundaries.py - the query is compiled deterministically from a typed request whose every parameter resolves to an enumeration, so no model text can reach it"
+    },
+    {
+      "id": "AC9.2.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 63 in test_boundaries.py"
+    },
+    {
+      "id": "AC9.2.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 59, 60, 61, 62, 64 in test_boundaries.py"
+    },
+    {
+      "id": "AC9.2.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 54, 55 in test_boundaries.py"
+    },
+    {
+      "id": "AC9.2.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 25, 26 in test_compiler.py"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 49, 50 in test_definitions.py"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/value_sets.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 47, 48 in test_definitions.py"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 51 in test_definitions.py"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 38 in test_record.py"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_compiler.py, tests/semantic_layer/test_definitions.py",
+      "notes": "checks 43, 44 in test_compiler.py, test_definitions.py"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 41, 42 in test_definitions.py"
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 46 in test_definitions.py"
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 57 in test_boundaries.py"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 23 in test_compiler.py"
+    },
+    {
+      "id": "BR2.10",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 54 in test_boundaries.py"
+    },
+    {
+      "id": "BR2.13",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 20 in test_compiler.py"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/predicates.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 12 in test_compiler.py"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 25 in test_compiler.py"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/predicates.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 10, 11 in test_compiler.py"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 14, 15 in test_compiler.py"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 16, 17 in test_compiler.py"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 59 in test_boundaries.py"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 64 in test_boundaries.py"
+    },
+    {
+      "id": "BR2.9",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 19, 21 in test_compiler.py"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 61 in test_boundaries.py"
+    },
+    {
+      "id": "BR3.10",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 8, 9 in test_correctness.py"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 39, 40 in test_record.py"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 33, 34, 79 in test_record.py"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 35, 36, 37 in test_record.py"
+    },
+    {
+      "id": "BR3.5",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 31 in test_record.py"
+    },
+    {
+      "id": "BR3.6",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2 in test_correctness.py"
+    },
+    {
+      "id": "BR3.7",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 27 in test_determinism.py"
+    },
+    {
+      "id": "BR3.8",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 78, 79 in test_record.py"
+    },
+    {
+      "id": "BR3.9",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 65 in test_boundaries.py"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 56 in test_boundaries.py"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/terms.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 54 in test_boundaries.py"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 51, 52 in test_definitions.py"
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/terms.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 53 in test_definitions.py"
+    },
+    {
+      "id": "BR4.5",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/registry.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 63 in test_boundaries.py"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 23, 24 in test_compiler.py"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 29, 30 in test_determinism.py"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "pyproject.toml",
+      "evidence": "tests/test_packaging.py",
+      "notes": "the Python 3.11 floor is asserted by the packaging unit's tests/test_packaging.py::test_interpreter_floor; nothing in this unit uses syntax above it, and mypy runs against the pinned interpreter"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "requirements.txt",
+      "evidence": "tests/test_packaging.py",
+      "notes": "duckdb 1.5.5 and rdflib 7.6.0 were already pinned and executed; this unit adds NO dependency, and check 61 asserts the driver has exactly one import site"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py, tests/semantic_layer/test_determinism.py",
+      "notes": "checks 65, 68, 71 in test_boundaries.py and test_determinism.py - every value this unit reads arrives through the caller's warehouse connection or the pre-materialised graph; no module opens a file, reaches a network, or composes a connection string"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 71 in test_determinism.py"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "check 47 in test_definitions.py - definitions and value sets hold codes, grains and eligibility intent only; no payor name, member identifier or policy text is definition data"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 69, 70, 71 in test_determinism.py"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "tests/semantic_layer/_support.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 75 in test_determinism.py"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "tests/semantic_layer/_support.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 76 in test_determinism.py"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 72 in test_determinism.py"
+    },
+    {
+      "id": "NFR15.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 73 in test_determinism.py"
+    },
+    {
+      "id": "NFR15.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 74 in test_determinism.py"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 27, 28 in test_determinism.py"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 1, 19, 21, 22 in test_compiler.py"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/compiler.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 20 in test_compiler.py"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2, 3 in test_correctness.py"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 46 in test_definitions.py"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_definitions.py",
+      "notes": "checks 42, 46 in test_definitions.py - the governed definition is first_pass_line_denial_rate at version 4.2, resolved by name AND version and asserted equal to the generator's constants"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 57, 58 in test_boundaries.py"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 31, 32 in test_record.py"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "checks 38 in test_record.py"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/result.py",
+      "evidence": "tests/semantic_layer/test_record.py",
+      "notes": "check 31 in test_record.py - the compiled-query identifier is one of the fields asserted present on every record and rejected when absent"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/definitions.py",
+      "evidence": "tests/semantic_layer/test_compiler.py, tests/semantic_layer/test_definitions.py",
+      "notes": "checks 43, 44, 45 in test_compiler.py, test_definitions.py"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/predicates.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 1, 4, 5 in test_correctness.py"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/predicates.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py, tests/semantic_layer/test_compiler.py",
+      "notes": "checks 1, 10, 80 in test_boundaries.py, test_compiler.py"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/predicates.py",
+      "evidence": "tests/semantic_layer/test_compiler.py",
+      "notes": "checks 1, 18 in test_compiler.py"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/predicates.py",
+      "evidence": "tests/semantic_layer/test_correctness.py",
+      "notes": "checks 2 and 4 in test_correctness.py, which are DELIBERATELY SEPARATE tests: the exact diff is the correctness oracle and the band is a shape check. Keeping them apart is what stops the band being read as correctness"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/__init__.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 65, 66 in test_boundaries.py"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/__init__.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 67 in test_boundaries.py"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_boundaries.py",
+      "notes": "checks 68 in test_boundaries.py"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "meaninggate/semantic_layer/executor.py",
+      "evidence": "tests/semantic_layer/test_determinism.py",
+      "notes": "checks 77 in test_determinism.py"
+    }
+  ]
+}

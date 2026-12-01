@@ -1,0 +1,123 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "synthetic-data",
+  "upstream_ids": [
+    "NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8",
+    "NFR9", "NFR10", "NFR11", "NFR12", "NFR13", "NFR14", "NFR15"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "NFR1.1, NFR1.2, NFR1.3, NFR1.4, NFR1.5",
+      "note": "Determinism of generation is THIS unit's central non-functional requirement - it is the unit the criterion was written about. NFR1.4 is the load-bearing one: D3 forbids Python's built-in hash() because it is per-process randomised, which would break byte-identical reruns silently and only across process boundaries. Verified by execution in seed-stability-verification.py."
+    },
+    {
+      "id": "NFR2",
+      "status": "N/A",
+      "target": "Reproducibility of the GOVERNED ANSWER across three runs. Produced by U5's compiler and asserted by U8. This unit makes the WORLD reproducible (NFR1), which is a precondition for it, but the governed answer's identity is not computed here."
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "NFR3.1, NFR3.2, NFR3.3",
+      "note": "Correctness of the governed answer is U8's zero diff, but its ORACLE is built here. NFR3.1's same-pass emission and proven import independence are what stop the diff proving that code equals itself; NFR3.3's completeness check is what stops a stale manifest passing it."
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "NFR4.1, NFR4.2, NFR4.3",
+      "note": "Auditability's four-part provenance originates on U5's metric record, so the usual reading of NFR4 is not this unit's. What IS this unit's is the reverse-direction reachability rule: the column register carries the meaning VC-7 withholds, and components.md places it inside ClaimWarehouse whose dependent IS the ungoverned harness. AC9.2.1 asserts only the other direction, so without NFR4.1 the register is reachable from exactly the component that must not have it."
+    },
+    {
+      "id": "NFR5",
+      "status": "N/A",
+      "target": "Six-rate fidelity against the reference figures. U5 computes the rates and U8 asserts the band. This unit's GeneratorParameters records that the generated world deliberately DIFFERS from the reference world (BR1.9, ADR-017), which is precisely why that band is a shape check rather than an oracle - but the band itself is not checked here."
+    },
+    {
+      "id": "NFR6",
+      "status": "N/A",
+      "target": "Ungoverned sample size, at least 20 distinct model calls. U6 performs them, foundations records them, U8 asserts the count. This unit makes no model call."
+    },
+    {
+      "id": "NFR7",
+      "status": "N/A",
+      "target": "The ungoverned variance expectation. Stated in NFR7 itself and reported against by U8. This unit builds the schema whose ambiguity the variance is expected to arise from, but states and checks no expectation."
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "Satisfied by construction and asserted as a property of the unit: nothing in synthetic-data reads a credential, constructs a model client, or reaches the network. Generation and flattening are entirely offline, which is what lets the everyday suite exercise this unit - the largest in the project - with no credentials and no spend.",
+      "note": "Recorded OK rather than N/A because NFR8 binds the DEFAULT TEST COMMAND, and this unit's tests are a large part of it. The obligation is real even though satisfying it requires adding nothing."
+    },
+    {
+      "id": "NFR9",
+      "status": "N/A",
+      "target": "Clone-and-run is packaging's install path plus U9's documented command. This unit adds no install step; see NFR11.1, which is the contribution it does make."
+    },
+    { "id": "NFR10", "status": "OK", "target": "Inherited from packaging's interpreter floor; no syntax or stdlib API above 3.11 is used, and the suite runs under 3.12.13." },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "NFR11.1",
+      "note": "Satisfied by adding nothing. D2 records the two libraries considered and declined, so the zero is a decision rather than an omission - and faker's rejection is substantive, since it generates plausibly-real values and this unit needs plainly-invented ones."
+    },
+    {
+      "id": "NFR12",
+      "status": "OK",
+      "target": "NFR12.1, NFR12.2, NFR12.3, NFR12.4, NFR12.5, NFR12.6, NFR12.7, NFR12.8, NFR12.9, NFR12.10, NFR12.11",
+      "note": "The largest group in the project so far, and correctly so: this is the unit DC-1 is about. It is also where the warehouse confinement lands, because the ungoverned harness executes model-authored SQL against it. NFR12.3 is the only strongly checkable identity requirement - an NPI carries a Luhn check digit, so 'fails a real validation' is decidable, whereas member identifiers have no universal format and so AC9.6.1 had to be rewritten around a recorded prefix instead."
+    },
+    {
+      "id": "NFR13",
+      "status": "OK",
+      "target": "NFR1.3, NFR1.4",
+      "note": "Test independence from a shared random stream. Unlike foundations - which holds no randomness and marked this N/A - this unit is the one the constraint was written for. BR1.2's own-instance rule and BR1.3's order-independent sub-seeds are what make AC9.3.5 true: output byte-identical even after 1,000 draws have already been consumed from the global stream."
+    },
+    {
+      "id": "NFR14",
+      "status": "N/A",
+      "target": "Output portability - plain ASCII and the 80-column comparison table. This unit renders no output; foundations owns the vocabulary and U9 owns the report. The generated DATA may contain only ASCII by construction since names come from a curated list, but that is incidental rather than a requirement here."
+    },
+    {
+      "id": "NFR15",
+      "status": "N/A",
+      "target": "Observability of a long run - progress at every stage boundary. foundations owns the mechanism and U9 owns the sequencing. Generation is one of the stages U9 reports a boundary for, but this unit emits no progress line."
+    }
+  ],
+  "derived_requirements": {
+    "security-requirements.md": [
+      "NFR12.1", "NFR12.2", "NFR12.3", "NFR12.4", "NFR12.5", "NFR12.6",
+      "NFR12.7", "NFR12.8", "NFR12.9", "NFR12.10", "NFR12.11",
+      "NFR4.1", "NFR4.2", "NFR4.3",
+      "NFR3.1", "NFR3.2", "NFR3.3"
+    ],
+    "tech-stack-decisions.md": [
+      "NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR1.5", "NFR11.1"
+    ]
+  },
+  "evidence": [
+    {
+      "script": "seed-stability-verification.py",
+      "proves": "D3 and NFR1.4. Built-in hash() over a str returns different values in processes started with different PYTHONHASHSEED (-3172991151209873675 vs -794970058434345834); blake2b over the same input returns 11635067130330302063 in both; random.Random(42) yields an identical sequence in both.",
+      "why_it_matters": "A sub-seed derived from hash() would produce a different world on every run of the same seed, breaking TC-7 and NFR1 intermittently and only across process boundaries - a determinism check inside one process passes against it. This is the project's own recorded learning that a stability property must be compared across a fresh interpreter rather than within one.",
+      "credentials_required": false,
+      "exit_code": 0
+    }
+  ],
+  "corrections_carried": [
+    {
+      "id": "technology-stack.md",
+      "artifact": "aidlc/spaces/default/codekb/aidlc-trial/technology-stack.md",
+      "issue": "Records duckdb as NOT INSTALLED, plus no manifest, no virtual environment, and Python 3.9.25 as the only interpreter. Bolt 1 discharged all four.",
+      "status": "NOT APPLIED - it is a reverse-engineering snapshot of commit ace5e59 and is accurate as of that commit. Flagged in tech-stack-decisions.md rather than rewritten, since rewriting a historical scan would destroy its meaning.",
+      "owner": "recorded, no action required"
+    }
+  ],
+  "notes": [
+    "Three artifacts apply, not seven: synthetic-data is library-kind, so produces_kinds scopes performance-, scalability-, reliability- and observability-requirements away. The run-stage directive's produces list confirms security-requirements.md, tech-stack-decisions.md and traceability.json.",
+    "Eight OK, seven N/A, counted from the rows rather than estimated. That is a different profile from foundations (seven OK, eight N/A) and the difference is real rather than presentational: NFR1, NFR12 and NFR13 are all substantially THIS unit's, because it is the only data source and the only holder of randomness. foundations marked NFR13 N/A for having no randomness at all; here it is central.",
+    "The coverage-floor question that was open for foundations is settled: the human resolved it on 2026-09-24 in favour of the affirmed team posture - no numeric floor, VC-1 through VC-7 are the bar, line coverage may be reported but never gates. It is therefore not re-raised here and will not be re-raised for the remaining units.",
+    "One decision in this stage was corrected by execution before it shipped, again: D3's prohibition on hash() was specified, then verified, and the verification is committed rather than narrated."
+  ]
+}

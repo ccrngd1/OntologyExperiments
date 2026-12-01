@@ -1,0 +1,235 @@
+{
+  "stage": "nfr-design",
+  "unit": "ontology",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR15.1",
+    "NFR16.1",
+    "NFR16.2",
+    "NFR16.3",
+    "NFR16.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "D4; model.py owns IRI minting",
+      "note": "IRIs are deterministic functions of the record identifiers they represent. D4 places minting in model.py so there is one derivation rather than one per call site. Matters here rather than only in U3 because VC-2 requires run-to-run identity of the governed answer and a GraphPath is part of that answer: minted from a counter, every path would differ between runs while describing the same traversal, and no test of the numeric rate would notice."
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "D4; an AST scan over meaninggate/ontology/",
+      "note": "No wall clock, uuid4 or built-in hash() on any materialisation or traversal path. U3 already scans for hash(; this unit extends the scan to datetime.now, date.today, time.time and uuid. hash() is the dangerous one: it is per-process randomised over str, so a derived identity would break reproducibility INTERMITTENTLY and only across process boundaries."
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "logical-components.md 'The ordering hazard'; every SPARQL in traversal.py",
+      "note": "Explicit ORDER BY over a total ordering on every compiled traversal. THE JUSTIFICATION CHANGED DURING THIS UNIT AND THE DESIGN CARRIES THE CORRECTED ONE: it was asserted by analogy to DuckDB's measured instability (21 orderings in 30 runs), the analogy was then tested on rdflib, and SPARQL order proved STABLE - 1 distinct ordering across 30 runs and across 10 fresh graph builds. The rule stands on two other grounds: result order is unspecified by the SPARQL standard, and rdflib's stability most likely comes from its dict-backed store's insertion order, which a version bump could change. Cheap guard against an unspecified property, NOT a response to observed instability, and nobody should cite it as the latter."
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "D4's derived IRIs plus NFR2.1's ordering",
+      "note": "Run-to-run identity of a GraphPath within a process and across a fresh interpreter follows from two properties together: the node identities are derived (D4) and the edge sequence is ordered (NFR2.1). Neither alone is sufficient - stable identities in an unstable order still yield a different path."
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "D6; traversal.py returns GraphPath per C9",
+      "note": "Every traversal result carries a graph_path_identifier, its traversal_name, both endpoints and an ordered edge sequence. C11's metric result record cites a path BY IDENTIFIER, so a path returned without one cannot be cited and VC-6's provenance would have to be reconstructed at each call site."
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "D6; AbsenceFinding.graph_path_identifier",
+      "note": "An AbsenceFinding carries the path traversed to ESTABLISH the absence. The design treats this as structural rather than optional because without it 'nothing is there' is indistinguishable from 'nothing was looked for' - an unfalsifiable claim - and because it is the only way VC-6's four-part provenance can hold for a conclusion drawn from absence, which otherwise has no path to cite."
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "D6; traversal.py resolves PolicyCitation",
+      "note": "A citation resolves to a document, a section, a policy identifier and a quoted span. Resolved in the traversal rather than by a separate policy component (ADR-015), because a citation is the end of a traversal. A bare policy identifier is not a citation - a reader cannot check it, and the quoted span is what makes it verifiable."
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "D5's second import boundary",
+      "note": "No module in this unit reaches U3's column_register, asserted by an import-graph walk that ALSO asserts it can see a known-present import - otherwise it passes vacuously, the trap U3 documented when its own register walk needed a sanity assertion. The full property (nothing on the ungoverned path reaches the register) remains an obligation on the unit that builds U7; see A4."
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "logical-components.md 'The one runtime resource'",
+      "note": "An in-memory rdflib.Graph is the only runtime resource: no file, no socket, no service, no persisted state. Nothing to install or start, which is what LC-2's clone-and-run needs and what AC7.3.6 asserts."
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "D7's measured figures; the gate's working set",
+      "note": "The gate validates a small world. Measured for the adopted formulation: 3.66 s at 500 claims, 8.83 s at 1,200, 14.76 s at 2,000, ~148 s estimated at the default 20,000. AC3.3.4's own word 'small' is the requirement and these figures are why it is load-bearing. Recorded under 'Considered and rejected': validating the full world in the suite is ~148 s times four runs, and the pressure a slow suite creates falls on the SUITE rather than on the world, which is the wrong thing to give way."
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "logical-components.md runtime table; DEPENDS ON NFR9.2",
+      "note": "MEASURED, and the earlier justification was wrong twice. It cited U3's slowest test as '~1 s' - an unverified figure from a sibling unit - and derived 'roughly 9x'. Measured: U3's slowest test is 7.48 s (test_a_stale_warehouse_file_is_replaced_not_appended). So the real small-world ratio is 8.83 / 7.48 = 1.2x, comfortably inside the 10x bound - better than claimed. BUT the reviewer's point stands and is now stated: at EQUAL scale the ratio is 148 / 7.48 = 19.8x, OUTSIDE the bound. NFR9.3 is therefore satisfied only BECAUSE NFR9.2 forces the gate's tests to a small world, and that dependency is part of the requirement rather than a footnote to it. If NFR9.2 were ever relaxed, NFR9.3 fails."
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "no design element above the 3.11 floor",
+      "note": "Nothing in the seven modules requires syntax or stdlib API above Python 3.11. PEP 562 module __getattr__ (D5) is 3.7+; NewType is 3.5.2+; dataclass slots=True is 3.10+. mypy runs at python_version 3.12 and every measurement ran on 3.12.13."
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "no new dependency introduced by this design",
+      "note": "The design uses rdflib and pyshacl only, both already pinned and both exercised during nfr-requirements. owlrl is NOT used - see 'Considered and rejected': its OWL RL closure expands the graph by 121 triples but does not flag the disjointness violation, so relying on it would have been a guard that looks active and detects nothing. It remains a pin with no load-bearing role, disclosed so its presence is not read as reasoning doing work."
+    },
+    {
+      "id": "NFR12.1",
+      "status": "GAP",
+      "target": "D4's single materialisation entry point plus an AST scan",
+      "note": "GAP, inherited unchanged from foundations and synthetic-data rather than newly opened. DC-1 holds on discipline: no code detects real PHI or PII introduced by hand, and all three mechanical enforcement options were declined upstream. What the DESIGN adds is that materialisation is the only route into the graph (D4) and that route reads U3's records and nothing else, asserted by an import-graph walk plus an AST scan for open(, socket, urllib and requests. Narrower than the constraint, and checkable."
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "D3's shapes-as-packaged-data; the AST scan",
+      "note": "No remote namespace is fetched at runtime. This one needs stating because rdflib WILL resolve a URL if handed one to parse(): the design gives parse() a packaged file (shapes.ttl) and a locally built graph, never a URL, and the AST scan covers the network imports. A2 flags that the packaging mechanism is left to code generation."
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "logical-components.md 'The one runtime resource'",
+      "note": "The graph lives in memory for the life of the process and is never persisted. No writer exists on this unit's path; any serialization in tests goes to tmp_path. Unlike U3, this unit has no disposable-file concern because it writes no file at all."
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "D4; PolicyCitation.quoted_span sourced from generated records",
+      "note": "Quoted policy text comes from a generated MedicalPolicyDocumentRecord. D4's single materialisation point is what bounds this: the only document text reachable by the traversal is text U3 generated, so a real payor document has no route in."
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "logical-components.md; the graph is per-test",
+      "note": "Each test materialises its own graph, so no test depends on another's graph state. The design makes this the natural shape rather than a discipline: materialise.py takes a world and returns a graph, holding no module-level state, so there is no shared graph for a test to inherit."
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "no SDK imported; D3's local shapes file",
+      "note": "The gate's tests need no model access, no credentials and no network. This unit imports no SDK, and NFR12.2 bars the one route by which rdflib could reach the network. Trivially true, worth asserting because the trivial case is where an accidental URL would hide."
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "D7",
+      "note": "A gate run emits progress at each stage boundary - shapes loaded, graph materialised, validation started, outcome - through foundations' render path. Measured runtimes are why this is a design decision rather than a nicety: ~148 s at the default world is a silent interval that reads as a HANG in a demo whose whole claim is rigour. Routing through foundations means the ASCII assertion and terminal-capability resolution already built there apply. A1 flags that this makes NFR15.1 satisfied by a dependency rather than by this unit alone."
+    },
+    {
+      "id": "NFR16.1",
+      "status": "OK",
+      "target": "D3; shapes.ttl as named node-level shapes",
+      "note": "Every shape is a named sh:NodeShape with its constraint attached at node level. A CORRECTNESS constraint, not a style rule: measured, a top-level sh:property makes pyshacl report sh:sourceShape as a blank node, and a blank-node identifier is not a name - so C10's violated_shape_names and AC3.3.1's naming requirement are unsatisfiable that way. The design also makes shapes DATA rather than constructed strings, which is what gives AC3.3.5 something real to fail on."
+    },
+    {
+      "id": "NFR16.2",
+      "status": "OK",
+      "target": "D3; BR2.12",
+      "note": "The inner shape of an sh:not states the VIOLATION condition. sh:not [X] reports when the focus node CONFORMS to X, so an inverted X inverts the gate: measured, an inverted formulation flagged 2,000 of 2,000 claims in a CLEAN world and would have passed all three VC-4 rejection tests, because a gate that rejects everything rejects the dirty fixtures too. Only the clean control distinguished it. The defence-in-depth table records that three of six layers would have passed this formulation and only the clean control failed it."
+    },
+    {
+      "id": "NFR16.3",
+      "status": "OK",
+      "target": "D1 and D2",
+      "note": "Three outcomes as three frozen dataclasses with an outcome_kind discriminator (D1), and exactly ONE try block naming THREE exception types from THREE libraries (D2): rdflib's BadSyntax, pyshacl's ConstraintLoadError, and pyparsing's ParseException. The third was added after testing the two-type design's exhaustiveness and finding it broken: a shapes file with valid Turtle but an invalid sh:select body raised ParseException, which is neither a pyshacl error nor a SyntaxError, so it propagated and broke D1's three-outcome contract at the gate-could-not-run case FR5.6 requires to be a ValidationError. pyparsing==3.3.3 is pinned directly, so naming it is not reaching into an unpinned transitive dependency. D2 also pre-parses every sh:select body at load time via rdflib.plugins.sparql.prepareQuery so the failure NAMES the offending shape. Anything else still propagates, which is correct: a ValidationError for an unrecognised fault would claim the gate understood something it did not. An AST scan asserts no broad except wraps the validation call. FOURTH MODE FOUND AND CHARACTERISED (reviewer R-04, reproduced by the author): an sh:select body whose SPARQL is syntactically VALID but uses an undeclared namespace prefix raises a BARE builtins.Exception from prepareQuery itself - measured: undeclared prefix -> builtins.Exception, garbage syntax -> pyparsing.exceptions.ParseException. Two consequences. (1) This mode CANNOT be named without the broad except that BR2.3 forbids, so propagation here is FORCED rather than merely chosen - which strengthens D2's propagate-the-unknown policy. (2) The pre-parse's attribution guarantee is narrower than D2's prose implies: it names the offending shape for SYNTAX-invalid bodies and does NOT for SEMANTICALLY-invalid ones. D2's framing that pre-parsing 'turns a late crash into an early ValidationError naming which shape is broken' is therefore true of three modes and not of the fourth. Recorded here because security-design.md is frozen; see corrections_owed."
+    },
+    {
+      "id": "NFR16.4",
+      "status": "OK",
+      "target": "D3, D5, and the defence-in-depth table",
+      "note": "Both directions per shape, with the gate's reported focus node compared against the INJECTOR's own record rather than the gate's view of itself. The design supports this by keeping the gate standalone (D5) so VC-4 is provable before the governed path exists, and by naming shapes (D3) so a report is comparable to an oracle at all. Six independent layers are tabulated, with a note that the clean control is the load-bearing one."
+    }
+  ],
+  "review_findings_addressed": [
+    {
+      "id": "nfr-requirements R-03",
+      "finding": "owlrl retained as an unused pin with speculative justification ('a later unit may want RDFS entailment'). Document disclosure correct; retention reasoning weak.",
+      "addressed": "security-design.md 'Considered and rejected' now states the retention as a disclosure rather than a justification: owlrl stays pinned, has NO load-bearing role here, and its presence must not be read as reasoning doing work. The speculative 'a later unit may want it' is dropped as a reason. Removing the pin remains a defensible alternative and is not argued against."
+    },
+    {
+      "id": "nfr-requirements R-04",
+      "finding": "NFR2.1's SPARQL ordering requirement established by analogy to a SQL measurement, not measured on rdflib. Correctly disclosed, but no inline reference from the requirement row to the caveat.",
+      "addressed": "MEASURED after that review: 1 distinct ordering across 30 runs and across 10 fresh graph builds on rdflib. SPARQL order was STABLE, so the analogy did not hold. The requirement stands on different grounds - unspecified by the standard, and rdflib's stability likely an artefact of store insertion order - and logical-components.md carries the corrected basis under its own heading so it cannot be missed. See A4: the frozen nfr-requirements A3 is now stale in that one respect."
+    },
+    {
+      "id": "nfr-design R-01",
+      "finding": "D2 named two exception types as exhaustive over shapes-file failures. A shapes file with valid Turtle but an invalid SPARQL body in sh:select raises pyparsing.exceptions.ParseException, caught by neither, so it propagated and broke D1's three-outcome contract. Major.",
+      "addressed": "D2 now names THREE types including ParseException (pyparsing==3.3.3 is pinned directly), and pre-parses every sh:select body at shapes-load time via rdflib.plugins.sparql.prepareQuery so the failure names the offending shape rather than surfacing mid-validation. A3 rewritten from 'untested' to 'tested, and it found a third type'. The exhaustiveness claim is now explicitly over three MEASURED modes, with propagation as the deliberate default for an unmeasured fourth."
+    },
+    {
+      "id": "nfr-design R-02",
+      "finding": "NFR9.3's OK rested on an unverified sibling figure (U3's slowest test '~1 s') and compared unlike scales; at equal scale the ratio is 148x, far outside the 10x bound. The dependency on NFR9.2 was not stated. Minor.",
+      "addressed": "Measured: U3's slowest test is 7.48 s, so the small-world ratio is 1.2x rather than the claimed 9x. The equal-scale 19.8x figure is now stated explicitly, and NFR9.3's satisfaction is recorded as DEPENDING on NFR9.2 rather than holding on its own. The measured sibling figure is in the runtime table so it is not a floating claim."
+    },
+    {
+      "id": "nfr-design R-03",
+      "finding": "Two locations still claimed two exception types after the R-01 fix: the defence-in-depth table row ('Two named exception types ... two independent tests') and the rejected-broad-except rationale ('The two named types cost nothing'). The historical note in D2's body is intentional and correct. Minor.",
+      "addressed": "NOT applied - security-design.md re-froze behind the second READY verdict. Recorded in corrections_owed. Neither location misidentifies a type or creates an implementation hazard; both give a reader a wrong COUNT of what D2 provides."
+    },
+    {
+      "id": "nfr-design R-04",
+      "finding": "A fourth failure mode exists: an sh:select body with syntactically valid SPARQL and an undeclared namespace prefix raises a bare builtins.Exception from prepareQuery, escaping all three named catches. Consistent with the propagate-the-unknown policy but narrower than D2's attribution framing implies. Minor.",
+      "addressed": "Reproduced independently by the author and characterised further: because the mode raises a BARE Exception, it cannot be named without the broad except BR2.3 forbids - so propagation is forced, not chosen, which is a stronger position than D2 claimed. The precise distinction (pre-parse attributes SYNTAX-invalid bodies, not SEMANTICALLY-invalid ones) is recorded on the NFR16.3 row above. The prose correction to D2 itself is owed."
+    }
+  ],
+  "corrections_owed": [
+    {
+      "against": "../nfr-requirements/security-requirements.md",
+      "finding": "A3 records NFR2.1's SPARQL ordering instability as assumed by analogy and NOT measured. It has since been measured on rdflib and found stable, so the caveat is stale: the rule now stands on the standard's silence and on store-insertion-order fragility rather than on an untested analogy.",
+      "status": "OWED. That file is the nfr-requirements review artifact and is frozen behind a final READY verdict. The corrected basis is carried in logical-components.md 'The ordering hazard' and in this file's NFR2.1 row, so no downstream reader depends on the stale text; recorded rather than silently left."
+    },
+    {
+      "against": "../functional-design/functional-spec.md",
+      "finding": "OQ-U4-1's heading says RESOLVED but its body still reads as if the C9 amendment were pending ('The DIRECTION is settled; the SATISFACTION is not', 'AC9.2.3 is recorded as Deferred'). Both are now false - C9 is amended and AC9.2.3 is OK. Reviewer finding R-04, Minor.",
+      "status": "OWED, carried from the functional-design stage. Frozen behind a final READY verdict; judged not worth a further human-gated unlock cycle for a prose contradiction when C9 itself is unambiguous and traceability.json is correct."
+    },
+    {
+      "against": "./security-design.md",
+      "finding": "Two stale counts from the R-01 fix (defence-in-depth table row 5 and the rejected-broad-except rationale still say 'two' exception types), and D2's attribution framing overclaims: pre-parsing names the offending shape for a syntax-invalid sh:select body but NOT for a semantically-invalid one, which raises a bare builtins.Exception and propagates. Reviewer R-03 and R-04, both Minor.",
+      "status": "OWED. security-design.md is this stage's review artifact and re-froze behind a second READY verdict; reaching it needs a third redo jump. Judged disproportionate for two Minor prose items when the substance is verified correct and the accurate statement is carried on the NFR16.3 row of this live file. Carried to the nfr-design approval gate."
+    }
+  ],
+  "notes": [
+    "Twenty-four sub-requirements, all twenty-four covered: 23 OK and 1 GAP (NFR12.1). The GAP is inherited unchanged from foundations and synthetic-data - DC-1 holds on discipline - and what this design adds is that materialisation is the only route into the graph, which is narrower than the constraint and checkable.",
+    "Seven decisions (D1-D7) realised as seven modules under meaninggate/ontology/. The module split is driven by the two IMPORT BOUNDARIES the security design must assert rather than by component count: a boundary checkable by an import-graph walk needs the walk to have something to walk, which is why terms.py and materialise.py exist as their own modules.",
+    "THE UNIFYING CONCERN is narrower than security: this unit's job is to be a gate that cannot pass while being broken. The nfr-requirements pass found three formulations that would have produced exactly that failure - a blank-node source shape, an inverted sh:not, and OWL reasoning that does not reason - and one of the three was live in a draft at the time. Each is closed structurally here rather than by a note telling an implementer to be careful.",
+    "The defence-in-depth table records that three of six layers would have passed the inverted-sh:not formulation and only the clean control failed it. That is the concrete case for the affirmed practice that every gate gets a negative control.",
+    "NFR2.1's basis was CORRECTED during this stage rather than carried forward: the SQL analogy it rested on was tested against rdflib and did not hold. The requirement survives on different grounds. This is recorded in three places because the temptation to cite it as measured instability is real.",
+    "Two Minor findings from the nfr-requirements review are addressed here (R-03's owlrl reasoning, R-04's ordering caveat), and two corrections are recorded as owed against frozen upstream artifacts. Neither owed item leaves a downstream reader dependent on stale text - both corrected bases are carried forward in live artifacts.",
+    "SECOND REVISION after a redo jump, addressing reviewer findings R-01 (Major) and R-02 (Minor). R-01 is the substantive one and it vindicates having flagged A3 as untested rather than assuming the two named types were exhaustive: testing the assumption broke it. The lesson is narrower than 'test your assumptions' - it is that an exhaustiveness claim over exception types spanning multiple libraries is exactly the kind that looks complete and is not, because each library contributes its own error vocabulary and a transitive dependency can contribute one nobody declared.",
+    "THIRD REVISION closes R-01 and R-02 and surfaces two new Minors, one of which is worth more than its severity: the fourth failure mode raises a BARE builtins.Exception, so it cannot be named without the broad except BR2.3 forbids. That makes D2's propagate-the-unknown policy forced by the library rather than merely preferred by the design - a stronger claim than the one originally written - while narrowing the pre-parse's attribution guarantee to syntax-invalid bodies only. Both halves are recorded on the NFR16.3 row because the design document is frozen."
+  ]
+}

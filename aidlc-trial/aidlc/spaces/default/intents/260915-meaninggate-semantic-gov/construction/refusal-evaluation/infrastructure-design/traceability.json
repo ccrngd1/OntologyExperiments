@@ -1,0 +1,156 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u7-refusal-evaluation",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR8.5",
+    "NFR9.1",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR13.1",
+    "NFR14.1",
+    "NFR15.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "checks E3, E4",
+      "notes": "The identifier reaching the header's question_text is U9's assertion (owed)."
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "checks E24"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "checks E7"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "checks E10"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "checks E9, E18"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "checks E41",
+      "notes": "The start-time refusal is U9's (owed); E41 characterises the gap it closes."
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "checks E12, E14, E16"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "checks E18"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "checks E7"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "checks E16, E17, E39"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "checks E31"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "checks E30, EL1"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "checks E28"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "checks E26",
+      "notes": "U9's reader refusing to render a fixture- identifier is owed."
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "checks E40"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "checks E25",
+      "notes": "The output directory, and whether it is ignored, are U9's (owed)."
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "checks E31"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "checks E27, E29"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "checks E5"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "checks E21"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "checks E16"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "checks E32"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "checks E34"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "checks E33"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u1-packaging",
+  "upstream_ids": [
+    "US4.2",
+    "FR10.1",
+    "FR10.2",
+    "FR10.3",
+    "FR12.4",
+    "NFR8",
+    "NFR9",
+    "NFR10",
+    "NFR11",
+    "NFR12",
+    "FR1.8",
+    "FR4.5",
+    "FR7.1",
+    "FR7.6",
+    "FR9.3",
+    "FR9.8",
+    "AC4.3.1",
+    "AC4.3.2",
+    "US9.6",
+    "TC-1",
+    "TC-2",
+    "TC-3",
+    "TC-4",
+    "TC-7",
+    "TC-8",
+    "DC-1",
+    "DC-2",
+    "OC-1",
+    "LC-2",
+    "VC-1",
+    "VC-4",
+    "VC-7"
+  ],
+  "coverage": [
+    {
+      "id": "US4.2",
+      "status": "OK",
+      "target": "tech-stack-decisions.md, security-requirements.md"
+    },
+    {
+      "id": "FR10.1",
+      "status": "Deferred",
+      "target": "code-generation (packaging) - the README's pitch, prerequisites and run instructions are written when the README is written; this pass only fixes the cost line (corrections-register.md#1)"
+    },
+    {
+      "id": "FR10.2",
+      "status": "Deferred",
+      "target": "runner - corrections-register.md#2, named the highest-priority carried item"
+    },
+    {
+      "id": "FR10.3",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#configuration-placement"
+    },
+    {
+      "id": "FR12.4",
+      "status": "Deferred",
+      "target": "code-generation (packaging) - requires the reference implementation to be tracked; git ls-files confirms it is still untracked, so this is not met and was previously marked OK against an unrelated section"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "security-requirements.md#SR-2 (no credentials needed for the default test path)"
+    },
+    {
+      "id": "NFR9",
+      "status": "Deferred",
+      "target": "code-generation (packaging) - clone-and-run needs requirements.txt to exist; the clean-environment install verified the pin set, not a clone"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#the-interpreter"
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#the-full-lock, #verification-performed"
+    },
+    {
+      "id": "NFR12",
+      "status": "OK",
+      "target": "security-requirements.md#SR-1"
+    },
+    {
+      "id": "FR1.8",
+      "status": "OK",
+      "target": "security-requirements.md#SR-1 (supporting practice - values plainly invented)"
+    },
+    {
+      "id": "FR4.5",
+      "status": "OK",
+      "target": "security-requirements.md#SR-2, corrections-register.md#1"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "security-requirements.md#SR-3 (the general query tool is why SR-3 exists)"
+    },
+    {
+      "id": "FR7.6",
+      "status": "OK",
+      "target": "security-requirements.md#SR-2"
+    },
+    {
+      "id": "FR9.3",
+      "status": "OK",
+      "target": "corrections-register.md#1 (twenty-three calls stated in the README)"
+    },
+    {
+      "id": "FR9.8",
+      "status": "OK",
+      "target": "security-requirements.md#SR-2"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "OK",
+      "target": "security-requirements.md#SR-2"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "security-requirements.md#SR-2"
+    },
+    {
+      "id": "US9.6",
+      "status": "OK",
+      "target": "security-requirements.md#SR-1"
+    },
+    {
+      "id": "TC-1",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#the-interpreter"
+    },
+    {
+      "id": "TC-2",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#the-full-lock"
+    },
+    {
+      "id": "TC-3",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#verification-performed, stack-verification.py"
+    },
+    {
+      "id": "TC-4",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#direct-dependencies, stack-verification.py"
+    },
+    {
+      "id": "TC-7",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#the-full-lock (the wcwidth drift), security-requirements.md#SR-3"
+    },
+    {
+      "id": "TC-8",
+      "status": "OK",
+      "target": "security-requirements.md#not-applicable (governed path takes enumerated types only, so it has no free-text boundary)"
+    },
+    {
+      "id": "DC-1",
+      "status": "OK",
+      "target": "security-requirements.md#SR-1"
+    },
+    {
+      "id": "DC-2",
+      "status": "OK",
+      "target": "security-requirements.md#SR-1 (recorded as void if SR-1 is broken)"
+    },
+    {
+      "id": "OC-1",
+      "status": "OK",
+      "target": "security-requirements.md#SR-3 (a mid-run mutation would corrupt the distribution)"
+    },
+    {
+      "id": "LC-2",
+      "status": "Deferred",
+      "target": "code-generation (packaging) - see NFR9; the platform narrowing is now a Bolt 1 definition-of-done clause per tech-stack-decisions.md A2"
+    },
+    {
+      "id": "VC-1",
+      "status": "OK",
+      "target": "security-requirements.md#SR-3 (the overwrite path reached the manifest and the reference implementation)"
+    },
+    {
+      "id": "VC-4",
+      "status": "OK",
+      "target": "tech-stack-decisions.md#verification-performed, stack-verification.py (pyshacl both directions)"
+    },
+    {
+      "id": "VC-7",
+      "status": "OK",
+      "target": "security-requirements.md#SR-3 (temp objects remain available, so confinement does not narrow the agent)"
+    }
+  ]
+}

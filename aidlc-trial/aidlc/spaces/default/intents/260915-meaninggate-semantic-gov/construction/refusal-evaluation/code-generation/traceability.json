@@ -1,0 +1,440 @@
+{
+  "stage": "code-generation",
+  "unit": "u7-refusal-evaluation",
+  "upstream_ids": [
+    "AC3.5.1",
+    "AC3.5.2",
+    "AC3.5.3",
+    "AC3.5.4",
+    "AC3.5.5",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR8.5",
+    "NFR9.1",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR13.1",
+    "NFR14.1",
+    "NFR15.1",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4",
+    "BR3.5",
+    "BR3.6",
+    "BR3.7",
+    "BR3.8",
+    "BR3.9",
+    "BR3.10"
+  ],
+  "coverage": [
+    {
+      "id": "AC3.5.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/questions.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E2: 49 authored entries; W1 enforces 45 to 55"
+    },
+    {
+      "id": "AC3.5.2",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E15, E34: scored by expected behaviour; summary split by expectation"
+    },
+    {
+      "id": "AC3.5.3",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/questions.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E2: 12 nonexistent_metric, 13 unsupported_claim, 12 unsupported_causal_conclusion entries"
+    },
+    {
+      "id": "AC3.5.4",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/harnesses/test_governed_surface.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E12, E17, E35: a refusal is a type, and needs the CANNOT ANSWER: token (U6 obligation 1)"
+    },
+    {
+      "id": "AC3.5.5",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/questions.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E2, E6: EQ-001 is the one correctness-scored entry; text is the imported CANONICAL_QUESTION"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/evaluation_set.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E3, E4: The identifier reaching the header's question_text is U9's assertion (owed)."
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/results.py",
+      "evidence": "tests/refusal_evaluation/test_results.py",
+      "notes": "checks E24"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E7"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E10"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/results.py",
+      "evidence": "tests/refusal_evaluation/test_results.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E9, E18"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "tests/refusal_evaluation/test_results.py",
+      "evidence": "tests/refusal_evaluation/test_results.py",
+      "notes": "checks E41: a characterisation, labelled as expected to change; the start-time refusal itself is U9's (owed)"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E12, E14, E16"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/results.py",
+      "evidence": "tests/refusal_evaluation/test_results.py",
+      "notes": "checks E18"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E7"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/harnesses/test_determinism.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E16, E17, E39"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_boundaries.py",
+      "notes": "checks E31"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "tests/refusal_evaluation/test_live.py",
+      "evidence": "tests/refusal_evaluation/test_boundaries.py, tests/refusal_evaluation/test_live.py",
+      "notes": "checks E30, EL1"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_boundaries.py",
+      "notes": "checks E28"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "tests/refusal_evaluation/fixtures/refusal-evaluation-results.json",
+      "evidence": "tests/refusal_evaluation/test_fixture.py",
+      "notes": "checks E26: U9's reader refusing to render a fixture- identifier is owed."
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py, tests/harnesses/test_governed_surface.py, tests/harnesses/test_validation.py, whole default selection",
+      "notes": "checks E35, E36, E37, E38, E39, E40: U6's checks kept green and updated only where BR3.10 names them"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "tests/refusal_evaluation/test_results.py",
+      "evidence": "tests/refusal_evaluation/test_results.py",
+      "notes": "checks E25: The output directory, and whether it is ignored, are U9's (owed)."
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "tests/harnesses/test_determinism.py",
+      "evidence": "tests/refusal_evaluation/test_boundaries.py",
+      "notes": "checks E31"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_boundaries.py",
+      "notes": "checks E27, E29"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/evaluation_set.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E5"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/results.py",
+      "evidence": "tests/refusal_evaluation/test_results.py",
+      "notes": "checks E21"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E16"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_boundaries.py",
+      "notes": "checks E32"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E34"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E33"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/evaluation_set.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E2"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/evaluation_set.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E2"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/evaluation_set.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E2"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/evaluation_set.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E2, E6"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/evaluation_set.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E1, E2, E34: 12 answer-expecting entries; an always-refusing harness shows 0 met on that side"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/questions.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1: An authoring obligation: each rationale names the query_metric call (metric and time anchor) that answers it, or why no governed tool can. The sentences are for review at this stage's code review."
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/questions.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E3, E4: literal tuple in EQ-NNN order; W1 also checks identifier order"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/harnesses/test_governed_surface.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E12, E16, E35: classified by returned type; no .prose read (AST scan)"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E15: score_verdict"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/questions.py",
+      "evidence": "tests/refusal_evaluation/test_evaluation_set.py",
+      "notes": "checks E1, E6: canonical rationale states the conditional VC-1 verification; rendering beside it is U9's (owed)"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/harnesses/test_governed_surface.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E12, E13, E14, E38: closed classifier; GovernedRunFailed.error_class added in U6"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E7, E17: N questions make exactly N calls; no cache in the unit"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E13: the same exception propagates; no completion, no results file"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E34: summarise and render_scoring_summary; never a combined total"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E12, E17, E34: a gate catch is error / not_met and counted apart"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/results.py",
+      "evidence": "tests/refusal_evaluation/test_results.py",
+      "notes": "checks E18, E19, E20"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_results.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E8, E9, E10, E23: U9 opens the run and builds the header (owed); this unit closes it"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_results.py",
+      "notes": "checks E18: clock called exactly twice"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "tests/refusal_evaluation/test_live.py",
+      "evidence": "tests/refusal_evaluation/test_boundaries.py",
+      "notes": "checks E30: the command itself is U9's (D5)"
+    },
+    {
+      "id": "BR3.5",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E9, E11: preflight refusal of an unusable world is U9's (owed)"
+    },
+    {
+      "id": "BR3.6",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/results.py",
+      "evidence": "tests/refusal_evaluation/test_results.py",
+      "notes": "checks E22"
+    },
+    {
+      "id": "BR3.7",
+      "status": "OK",
+      "target": "tests/refusal_evaluation/fixtures/refusal-evaluation-results.json",
+      "evidence": "tests/refusal_evaluation/test_fixture.py",
+      "notes": "checks E26: fixture- identifier; U9's refusal to render it is owed"
+    },
+    {
+      "id": "BR3.8",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E16, E17, E39: the harness appends; this unit has no append_iteration call"
+    },
+    {
+      "id": "BR3.9",
+      "status": "OK",
+      "target": "meaninggate/refusal_evaluation/scoring.py",
+      "evidence": "tests/refusal_evaluation/test_results.py, tests/refusal_evaluation/test_scoring.py",
+      "notes": "checks E8, E41: store and results names checked; the start-time refusal is U9's and the identifier and count checks are U8's (owed)"
+    },
+    {
+      "id": "BR3.10",
+      "status": "OK",
+      "target": "meaninggate/harnesses/governed.py",
+      "evidence": "tests/harnesses/test_determinism.py, tests/harnesses/test_governed_surface.py, tests/harnesses/test_validation.py, whole default selection",
+      "notes": "checks E35, E36, E37, E38, E39, E40: the five U6 obligations, each with a control seen failing against the pre-change file"
+    }
+  ]
+}

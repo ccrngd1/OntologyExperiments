@@ -1,0 +1,374 @@
+{
+  "stage": "nfr-design",
+  "unit": "u8-verification",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR3.5",
+    "NFR3.6",
+    "NFR3.7",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR4.7",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR7.5",
+    "NFR7.6",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR9.4",
+    "NFR9.5",
+    "NFR10.1",
+    "NFR10.2",
+    "NFR11.1",
+    "NFR11.2",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR13.5",
+    "NFR13.6",
+    "NFR13.7",
+    "NFR14.1",
+    "NFR14.2",
+    "NFR15.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "SD3 nondeterminism_calls over meaninggate/verification/** with function-local calls; planted random/uuid/time controls inside function bodies"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "SD3 runtime_imports scan plus SD9: manifest read through U3's reader only, no accumulator/write/serialize/generate import; import and from-import controls"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "SD10 three fresh executor compute calls per evaluation; counting wrapper and a reordering stub executor that must FAIL"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "SD10 three sys.executable -B children deriving handles and cohort from their own worlds; different-seed control and differing cohort identifier"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "SD10 ClaimSetSignature as sorted multiset of four-part provenance; claim_text, lineage and duplicate-claim controls"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "SD10 prose-identity row REPORTED from prose_rendering_digest only; SD3 answer_value scan; failed_count unchanged"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "SD10 live three-answer check marked live_model; collection test absent by default, present under -m live_model"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "SD9 integers first then repr string, dollar figure as integer, identity fields from SD2; one-sided comparison controls"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "SD9 six definitions matched by this unit's name spelling; reorder, one-side-undefined and different-reason controls"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "SD9 mutated-exclusion registry through a real executor on a small world; asserts the mutation changes a count before asserting FAIL"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "SD3 broad_handlers scan (bare, Exception, BaseException, tuples) plus SD9 one fixture per U3 typed read error propagating"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "SD2 three fields added to MANIFEST_TOP_LEVEL_FIELDS (11 to 14) plus SD9 accounting over present fields against field_count"
+    },
+    {
+      "id": "NFR3.6",
+      "status": "OK",
+      "target": "SD9 undefined governed record is a difference; empty-cohort world gives FAIL with 'undefined'"
+    },
+    {
+      "id": "NFR3.7",
+      "status": "OK",
+      "target": "SD5 role allowlist by set equality with non-vacuity and the transitive fixed-text rule; four planted controls, real warehouse loop not flagged"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "SD10 four-part provenance row; empty lineage, double-resolving marker and unreferenced entry controls"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "SD9 field compared only when a bound claim states it; unbound-claim and three-of-four-fields controls"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "SD12 record_integrity_findings counts foreign iterations and checks model/temperature per line; E41 rebuild reports 5"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "SD12 completion present and completion.iteration_count equal to iterations present; E41 reports 45 declared against 50"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "SD12 exists() before U2's store, identifier match, independent fixture- prefix check; three controls naming both identifiers"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "SD7 refuse_malformed_row in CheckResult.__post_init__: at least one detail, no token-word prefix"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "OK",
+      "target": "SD7 settle as the one derive_check_state site with CARRIES_A_VERDICT and ALLOWED_STATES; failed_count counts FAIL only; SD3 state_assignments scan"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "SD11 Fraction rate against Fraction(Decimal(figure)), inclusive 1-point band; exactly-1 and just-beyond controls"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "SD11 strict descending order in the pinned order, undefined fails; swapped-pair control"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "SD11 spread as a Fraction against Fraction band edges, printed to two places; out-of-band control"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "SD11 SKIPPED off CALIBRATED_CLAIM_COUNT 20000 with a drift guard against GeneratorParameters().claim_count"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "SD1 constants in reference_output.py parsed from the pinned stdout, drift guards against U3's REFERENCE_RATES and SPREAD_RATIO_BAND"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "SD12 completed_run_invariant_errors appended as quoted detail lines; 19-ungoverned and 22-of-23 controls"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "SD8 three-class selection over ungoverned iterations; DistributionObservation refuses counts that do not sum"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "SD8 rates only via extract_rate plus SD3 answer_value_reads scan and no ungoverned-harness import; regex and import controls"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "SD8 expectation literals 5 and Decimal('5.0') plus SD3 literal_assignment scan; function-result control"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "SD8 thesis outcome over Decimals, REPORTED row never counted; degenerate, exactly-5, four-value and model-free cases"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "SD8 Decimal(repr(rate)) statistics, None with a stated reason at 0 rated runs; 23.1 to 41.4 gives exactly 18.3"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "SD8 BR6.5 buckets; the mockup's two histograms; bucket sum equals rated_run_count"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "SD8 governed iterations excluded; same-query-different-answer counting"
+    },
+    {
+      "id": "NFR7.6",
+      "status": "OK",
+      "target": "SD8 inspect test over meaninggate.verification's public return annotations"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "SD13 _children.py inherits the environment with PYTHONPATH prepended; grandchild guard-class test"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "SD13 and SD10 the one live check carries live_model; collection test"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "SD4 fresh interpreter with time, datetime and boto3.client patched to raise; no harness or reference key in sys.modules; import-time clock control"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "SD7 W2 declares no client parameter; model-free run with sockets refused and client construction patched yields not_evaluated"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "SD3 file_writes scan over verification modules; open/write_text/os.replace/tempfile controls"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "SD1 _git.py preconditions skip naming the cause; scratch-repository controls for pin-then-rename, pre-pin change, one-commit, working tree, shallow, archive, nested archive"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "SD1 --no-optional-locks plumbing only through one helper; .git/index bytes and mtime unchanged; one subprocess site"
+    },
+    {
+      "id": "NFR9.4",
+      "status": "OK",
+      "target": "SD13 small worlds only plus SD6 cheapest-control rule; wall time measured and stated at code generation, no timing assertion"
+    },
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "SD1 exactly one of the two recorded reference paths exists; both-present and neither-present controls"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "SD13 covered by check 61's child interpreter assertion"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "SD1 the pin runs under sys.executable -I -B only; interpreter independence restated as evidence"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "SD4 every import resolves to stdlib, meaninggate, pytest or a requirements.txt distribution; planted third-party import control"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "SD1 shutil.which('git') precondition; PATH without git gives a skip naming git"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "SD1 throwaway git identity with GIT_CONFIG_GLOBAL=/dev/null and GIT_CONFIG_NOSYSTEM=1, author asserted; SD13 NPI/SSN/member-id shape scan over fixtures"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "SD7 no row interpolates answer_value, prose or provider text; planted credential-shaped string absent from every row"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "SD3 answer_value_reads scan: no .prose read, answer_value only as extract_rate's argument"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "SD13 U8 reverse-order run in a fresh interpreter, listed in SUITE_SPAWNING_NODE_IDS"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "SD13 tests/conftest.py --shuffle-seed hook with an owned random.Random; reorder, reproducibility and planted-reseed controls"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "SD13 tests/order_independence.py with two seed literals, not collected; invoked and recorded at code generation"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "SD1 subprocess-by-path only, plus SD3 reference_mentions over meaninggate/** and tests/**; fresh-interpreter sys.modules check; importlib literal control"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "OK",
+      "target": "SD4 fresh interpreter imports every enumerated module except the reference path; random state unchanged, no client; planted reseed control"
+    },
+    {
+      "id": "NFR13.6",
+      "status": "OK",
+      "target": "SD6 loader refuses runnable controls in the committed SUITE_SPAWNING_NODE_IDS literal (check 61 today) before any child; planted register control"
+    },
+    {
+      "id": "NFR13.7",
+      "status": "OK",
+      "target": "SD13 _children.py adds -B, -p no:cacheprovider, --basetemp under tmp_path and ruff --no-cache; argument-list scan"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "SD7 refuse_malformed_row printable-ASCII check on name, expected, observed and details; planted non-ASCII and newline controls"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "SD7 and SD11 figures formatted from Decimal or Fraction before they reach a detail line"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "SD14 report_progress to stderr, off by default, passed to U4's gate; stderr and stdout asserted separately"
+    }
+  ]
+}

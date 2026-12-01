@@ -1,0 +1,326 @@
+{
+  "stage": "nfr-design",
+  "unit": "u9-runner",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR6.4",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR9.4",
+    "NFR9.5",
+    "NFR9.6",
+    "NFR9.7",
+    "NFR9.8",
+    "NFR9.9",
+    "NFR10.1",
+    "NFR10.2",
+    "NFR11.1",
+    "NFR11.2",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR14.1",
+    "NFR14.2",
+    "NFR14.3",
+    "NFR15.1",
+    "NFR15.2",
+    "NFR15.3",
+    "NFR15.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "SD2 generation passes GenerationRequest(seed, None) and U3's write() persists the manifest; SD11 compares its bytes with U3's serialize() in a separate interpreter, with seed 8 as control"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "SD11 six-rate subprocess block equals the shared fixture's block byte for byte; the run-specific scan has a planted run- identifier control; SD2 six-rate path writes no file"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "SD10 ModelAccessSettings refuses a non-str temperature; json.loads parse_float hook over every persisted file, with a planted 0.7 control"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "SD2 three GovernedAnswer objects passed unmodified and in order into VerificationRequest; answer 1 shown by position; stub-harness identity test"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "SD2 reproducible and verifiable cells and the inline lines built from C15 rows found by check_identifier; planted FAIL, PASS and SKIPPED rows"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "SD2 VerificationRequest field list with bound cohort and policy identifiers and gate_fixture_seed equal to the seed; SD9 bound-term literal scan with a planted NC0002"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "SD2 canonical-correctness line compares EvaluationResults seed and claim_count with this run's; four planted cases"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "SD6 stops.typed_stage_errors() and error_block_for; no completion and no verifier call; one broad handler in entry.py, asserted by SD9's scan with a planted second handler"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "SD2 reference block prints all four fields of every entry of answer 1, then the policy note; twelve sentinel values and a dropped-field control"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "SD10 record pointer, manifest line and scoring section name every written file; whole-output-root walk with a planted unnamed file"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "SD2 step S5' closes the run with iteration_count counted from harness return values before S6 verifies; stub verifier and planted extra line"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "SD2 fixture guard on the identifier from U8's exported reader, using FIXTURE_IDENTIFIER_PREFIX; U7's committed fixture copied to the root, with a run- control"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "SD5 results pre-check at P8 and post-check after the record claim; scoring_results_exist kind in refusals.py (SD4); three zero-invocation controls and a proceeding case"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "SD1 step 1 U8 read_spread and SpreadReading exported; SD2 spread_outside_band exit from its position; SD9 no-statistic scan with a planted max() control"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "SD2 figures only through U6 present() via figure_from_record; an undefined record renders render_undefined() and present() is never called on it"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "SD9 count-literal scan in count roles with a planted expected_model_call_count=23, and the in-process patch of UNGOVERNED_ITERATION_COUNT to 21"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "SD6 throttle retries shown as retry n on the progress line and never counted; exhausted throttle recorded as error class throttled; SD7 renders retry_attempts"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "SD6 access denied and model not enabled fail fast through U2 and U6; ErrorBlock from fatal_message; PROVIDER-TEXT-SENTINEL absent everywhere; 1 invocation, no sleep"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "SD9 no-file-read, no-cache and no-replay scan over meaninggate/runner/**, with planted store.read() and iterdir() controls; no-access full run exits 1 with no harness content"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "SD2 exit-2 note numbers read from C15 expected_distinct_value_count and expected_spread_points; planted 7 and 9.5, with a demonstrated control"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "SD2 run shown is the lowest ordinal whose outcome_kind is ANSWERED, chosen without reading its text; planted error-first and all-error records"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "SD11 guarded child environment built from nothing, with metadata disabled and a recording connect guard; controls for a swallowed connect and a ModelClient construction"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "SD4 model-free and six-rate paths read no MEANINGGATE_* variable; temperature nan still exits 0, with a stubbed full-run control that refuses"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "SD6 credential tests under AWS_EC2_METADATA_DISABLED=true with connect recording; measured 2 swallowed connects to 169.254.169.254 when enabled and 0 when disabled; sentinel-key control"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "SD11 live_model collection test: every U9 test constructing a real client is absent by default and present under -m live_model"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "SD12 D9 clean clone of the committed head on 3.12.13 and 3.11.15 with a cold pip cache; model-free and six-rate commands recorded"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "SD12 README install line states Python 3.11 or newer with python3 -m venv; planted copy of today's README as control"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "SD4 model_identifier_not_configured and credentials_not_found after the header and before stage 1, naming what to configure and the model-free command; zero-call counting stubs"
+    },
+    {
+      "id": "NFR9.4",
+      "status": "OK",
+      "target": "SD4 model_setting_invalid, owned by refusals.py, with three fullmatch patterns; temperature kept as str; planted values executed at this stage"
+    },
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "SD2 start order runs every read-only check before any claim and binds before writing; SD4 empty-directory listing test for every refusal and argument error"
+    },
+    {
+      "id": "NFR9.6",
+      "status": "OK",
+      "target": "SD12 AC1.2.4 protocol: three external-clock runs, maximum recorded before the Bolt is done, stop and ask the human above 60.0 s; SD1 step 11 batched load measured at 53.0 s"
+    },
+    {
+      "id": "NFR9.7",
+      "status": "OK",
+      "target": "SD12 README figures measured on the 3.12.13 clean clone after U9's tests land and written rounded; README test rejects 663 s, about 11 minutes and 1,315.5 s"
+    },
+    {
+      "id": "NFR9.8",
+      "status": "OK",
+      "target": "SD11 one shared default-world fixture in test_default_world.py, deselected by check 61 (SD1 step 6); pseudo-terminal at 300 claims through claim_count_for_tests"
+    },
+    {
+      "id": "NFR9.9",
+      "status": "OK",
+      "target": "SD5 claimed_warehouse x-claim and finally removal of the file and its .wal; warehouse_file_exists kind; typed-error, KeyboardInterrupt and pre-existing-file controls"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "SD1 step 11 slices rows and never calls itertools.batched; mypy --python-version 3.11 with a planted itertools.batched control"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "SD12 the whole default selection run on the 3.11.15 clean clone at code generation and recorded"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "SD9 known-origins import scan over meaninggate/runner/**, the two entry modules and tests/runner/**, with a planted import requests"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "SD1 step 12 two unconditional pins and installed_set_differences with PEP 503 names; failing first on 3.11.15, then green on both interpreters"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "SD5 no ignore rule added; D7 scratch-repository check-ignore with the warehouse as control, skipping with git named when absent"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "SD10 header shows only model, temperature and region; credential check keeps the exception class only; sentinel AWS_* scan with a planted control"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "SD6 ErrorBlock cause from U2's fatal_message; provider text never rendered or written; shared PROVIDER-TEXT-SENTINEL test"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "SD8 every external text only through render_untrusted; ESC renders visibly; byte scan with a bypassing control; SD9 one-neutraliser scan"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "SD11 every subprocess test in its own tmp_path; reverse-order run of tests/runner and both order-command seeds at code generation"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "SD11 every child with -B and pytest -p no:cacheprovider, asserted by an argument-list scan; repository-root listing recorded before and after"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "SD9 fresh-interpreter import of meaninggate.runner, meaninggate.six_definitions and meaninggate.__main__ with sockets, clients and time.time refused; AST shape of __main__.py"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "SD9 U8's V12, V20 and V22 literals and register entries updated with the runner; SD1 step 5 moves V12 and V20 from 58 to 59"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "SD3 StdoutArgumentParser raises instead of exiting; OutputStream is the one stdout writer; both streams captured separately, with a stock-argparse control"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "SD1 step 8 U2 neutralise renders code points of 128 and above as \\uXXXX or \\UXXXXXXXX; SD8 em dash, approximately-equals and multiplication sign rendered, with project-authored non-ASCII still raising"
+    },
+    {
+      "id": "NFR14.3",
+      "status": "OK",
+      "target": "SD8 colour_span the only SGR emitter, on tokens and rules only; pseudo-terminal output stripped of SGR and carriage returns equals the piped output"
+    },
+    {
+      "id": "NFR15.1",
+      "status": "OK",
+      "target": "SD7 stage start written and flushed before its work; a blocking stub stage and a pipe read"
+    },
+    {
+      "id": "NFR15.2",
+      "status": "OK",
+      "target": "SD1 step 7 U7 progress_callback; SD7 scoring_question callback gives exactly 49 lines, and the no-callback control gives 0"
+    },
+    {
+      "id": "NFR15.3",
+      "status": "OK",
+      "target": "SD7 iteration started event emitted after the clock call and before the first invoke (SD1 step 5), flushed; a fatal event printed before the ErrorBlock"
+    },
+    {
+      "id": "NFR15.4",
+      "status": "OK",
+      "target": "SD7 long silences stated in the README as accommodated, not mitigated; the constants test compares MAX_ATTEMPTS, TURN_CEILING and botocore Config defaults by name"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "stage": "domain-design",
+  "upstream_artifact": "aidlc/spaces/default/intents/260915-meaninggate-semantic-gov/inception/user-stories/stories.md",
+  "target_vocabulary": "Components and entities declared in components.md Part A. This stage names no services, methods or endpoints; those are pinned later in Contract Design and Functional Design.",
+  "upstream_ids": [
+    "US1.1", "US1.2",
+    "US2.1", "US2.2", "US2.3",
+    "US3.1", "US3.2", "US3.3", "US3.4", "US3.5", "US3.6",
+    "US4.1", "US4.2", "US4.3",
+    "US5.1",
+    "US6.1",
+    "US7.1", "US7.2", "US7.3",
+    "US8.1", "US8.2",
+    "US9.1", "US9.2", "US9.3", "US9.4", "US9.5", "US9.6", "US9.7"
+  ],
+  "coverage": [
+    {
+      "id": "US1.1",
+      "status": "OK",
+      "target": "MetricQueryExecutor",
+      "note": "The six rates are computed through the semantic layer's own metric interface, so the executor realizes the story. Supporting: MetricDefinitionRegistry and MetricQueryCompiler for the definitions and the compiled queries, DemonstrationRunner for the dedicated model-free command, OutputVocabulary for the ASCII-only rendering, ReferenceDenialRateSpike for the committed figures compared against."
+    },
+    {
+      "id": "US1.2",
+      "status": "OK",
+      "target": "DemonstrationRunner",
+      "note": "Owns both invocation paths - the dedicated six-rate command that runs nothing else, and the six-rate section of the full run. Supporting: ReportComposer for the section's placement as the final section."
+    },
+    {
+      "id": "US2.1",
+      "status": "OK",
+      "target": "ReportComposer",
+      "note": "Owns the comparison table, its five rows, its placement before either answer in full, and the in-words verified and not-verifiable states. Supporting: OutputVocabulary for the 80-column table style and the non-colour-dependent tokens; MetricResultRecord (MetricQueryExecutor) for the undefined-in-words cell."
+    },
+    {
+      "id": "US2.2",
+      "status": "OK",
+      "target": "RunRecordStore",
+      "note": "The distribution's honesty is a property of the record's format: per-iteration provider request identifier, error outcomes distinguished, retries visible, and the distinct-identifier-equals-iteration-count invariant. Supporting: SelfVerificationSuite for DistributionObservation, ReportComposer and OutputVocabulary for the histogram and summary line."
+    },
+    {
+      "id": "US2.3",
+      "status": "OK",
+      "target": "GovernedToolHarness",
+      "note": "Owns GovernedAnswer and GovernedClaim, so every marker resolves to a metric version, graph path, policy citation and lineage identifier. Supporting: MetricQueryExecutor and SemanticGraphTraversal, which produce the four-part provenance the markers resolve to."
+    },
+    {
+      "id": "US3.1",
+      "status": "OK",
+      "target": "SelfVerificationSuite",
+      "note": "Owns VerificationCheck, the per-field expected and observed lines, the fields-compared count, and the negative control. The oracle's independence is structural via GroundTruthManifestEmitter (ADR-003)."
+    },
+    {
+      "id": "US3.2",
+      "status": "OK",
+      "target": "SelfVerificationSuite",
+      "note": "Compares the three governed claim sets for identity and reports prose identity separately as a verdict-free observation. Supporting: GovernedToolHarness for the three runs and the claim set; MetricQueryExecutor for the model-free three-times claim-path assertion that keeps this in the default suite."
+    },
+    {
+      "id": "US3.3",
+      "status": "OK",
+      "target": "SemanticValidationGate",
+      "note": "Owns ValidationShape and the three-outcome ValidationOutcome. Supporting: ViolationInjector for the three single-shape invalid worlds and the injector's own record, which is the non-circular oracle for the gate's report."
+    },
+    {
+      "id": "US3.4",
+      "status": "OK",
+      "target": "DemonstrationRunner",
+      "note": "Owns RunInvocation and therefore the exit-status register and its precedence, plus the still-show-the-contrast behaviour. Supporting: ReportComposer for the FAIL token, the indented expected and observed lines, and the failed-check count."
+    },
+    {
+      "id": "US3.5",
+      "status": "OK",
+      "target": "RefusalEvaluationSet",
+      "note": "Owns EvaluationQuestion, the refusal expectations, the adversarial coverage and the single correctness-scored entry. Depends on GovernedToolHarness only, per ADR-016 and US3.5's own declaration rather than the backlog's PU-12 to PU-10 edge."
+    },
+    {
+      "id": "US3.6",
+      "status": "OK",
+      "target": "SelfVerificationSuite",
+      "note": "Owns DistributionObservation, which carries the expectation from NFR7 alongside the observed values, with no pass or fail token and no contribution to the failed-check count. Supporting: DemonstrationRunner for exit status 2; OutputVocabulary for the degenerate single-bucket histogram; ReportComposer for the honest-negative prose."
+    },
+    {
+      "id": "US4.1",
+      "status": "OK",
+      "target": "DemonstrationRunner",
+      "note": "Owns the one command, the run header with the twenty-three-call estimate and the duration, the verbatim question and seed, and per-stage progress. Supporting: ReportComposer for the seven-section order; OutputVocabulary for the ASCII-only guarantee and the text section headers."
+    },
+    {
+      "id": "US4.2",
+      "status": "OK",
+      "target": "DemonstrationRunner",
+      "note": "The component half is the documented command and the no-credentials-needed default paths. The README, requirements.txt, pyproject.toml, the licence file and the version-control state are repository artifacts rather than components - deliberately not modelled here, and recorded in components.md open questions with Delivery Planning as owner. Supporting: ModelClient, which constructs no client at import and so keeps the default test command credential-free."
+    },
+    {
+      "id": "US4.3",
+      "status": "OK",
+      "target": "ModelClient",
+      "note": "Owns the fail-fast, retry-with-backoff and never-substitute-a-canned-answer behaviours at the model boundary, which is where AC4.3.2 to AC4.3.4 live. Supporting: DemonstrationRunner for the no-credentials message that names what to configure and names the model-free command."
+    },
+    {
+      "id": "US5.1",
+      "status": "OK",
+      "target": "SyntheticWorldGenerator",
+      "note": "Owns all thirteen generated record entities, the stated minimum cardinalities, the authorization-request gap and the provider roll-up. Supporting: GroundTruthManifestEmitter for GroundTruthManifest and DefinitionGroundTruth, produced in the same pass per ADR-003."
+    },
+    {
+      "id": "US6.1",
+      "status": "OK",
+      "target": "ClaimWarehouse",
+      "note": "Owns WideClaimRow, ColumnRegisterEntry and WarehouseSchemaDump - the mixed grain, the coded-value meaning, the register with its ambiguity classes and the human sign-off, and the absence of definitional content. Gated on the undecided query engine (ADR-014) and on OQ1 for the final column names."
+    },
+    {
+      "id": "US7.1",
+      "status": "OK",
+      "target": "MetricDefinitionRegistry",
+      "note": "Owns MetricDefinition and NamedValueSet, so the seven definitions, their seven fields, the shared denominator and the single implementation of each eligibility rule live here. Supporting: MetricQueryCompiler for determinism and grain-sensitive compilation; MetricQueryExecutor for MetricResultRecord and the explicit undefined; ReferenceDenialRateSpike for the pinned committed figures."
+    },
+    {
+      "id": "US7.2",
+      "status": "OK",
+      "target": "DomainOntologyModel",
+      "note": "Owns the thirteen formal entities - the domain classes, the reason-code taxonomy, the DenialClass and RejectionClass disjointness, and the terminology mappings. Supporting: SemanticValidationGate, which is what makes the disjointness detectable rather than documented."
+    },
+    {
+      "id": "US7.3",
+      "status": "OK",
+      "target": "SemanticGraphTraversal",
+      "note": "Owns GraphPath, AbsenceFinding and PolicyCitation - traversal to the governing policy, the absence-derived conclusion reported as a finding, the tax-identifier roll-up, and in-process execution. Supporting: ClaimWarehouse, whose deliberate absence of three columns is what makes AC7.3.5 true."
+    },
+    {
+      "id": "US8.1",
+      "status": "OK",
+      "target": "UngovernedQueryHarness",
+      "note": "Owns the one-general-query-tool-plus-schema-dump surface and UngovernedAnswer. Its isolation from the semantic layer, ontology and graph is structural; the shared ModelClient is a transport and none of those three (ADR-008), and it is where the identical model and temperature is enforced."
+    },
+    {
+      "id": "US8.2",
+      "status": "OK",
+      "target": "GovernedToolHarness",
+      "note": "Owns GovernedToolDescriptor and therefore the enumerated parameter types, the no-free-text-parameter property and the system constraints forbidding unretrieved figures. Supporting: MetricQueryCompiler, which is what makes AC8.2.3's compiled-not-authored claim true."
+    },
+    {
+      "id": "US9.1",
+      "status": "OK",
+      "target": "GroundTruthManifestEmitter",
+      "note": "The named root node for the import-graph and sys.modules assertions. Its zero outbound dependencies are what make the closure trivially empty of warehouse and semantic modules - see ADR-003 for why the edge points from the generator into the emitter."
+    },
+    {
+      "id": "US9.2",
+      "status": "OK",
+      "target": "MetricQueryCompiler",
+      "note": "One of exactly two permitted query-construction sites and the only one on the governed path; owns the parameter-binding property. Supporting: UngovernedQueryHarness as the other permitted site; MetricQueryExecutor as the third permitted execute site; GovernedToolHarness for the type-boundary assertion; DemonstrationRunner as the only permitted importer of the ungoverned harness. Allowlist recorded in ADR-011."
+    },
+    {
+      "id": "US9.3",
+      "status": "OK",
+      "target": "SyntheticWorldGenerator",
+      "note": "Owns the explicit-seed, own-random-instance, no-import-side-effect behaviour and the byte-identical rerun contract. Supporting: ModelClient, which constructs no client at import; ReferenceDenialRateSpike, the one module that does seed globally and is therefore never imported (ADR-013)."
+    },
+    {
+      "id": "US9.4",
+      "status": "OK",
+      "target": "SelfVerificationSuite",
+      "note": "Owns NegativeControlRegisterEntry, which pairs every gate whose value lies in failing with its named negative-control test and makes an uncontrolled new gate detectable. The controls themselves are tests, which are not components."
+    },
+    {
+      "id": "US9.5",
+      "status": "OK",
+      "target": "ReferenceDenialRateSpike",
+      "note": "Owns PinnedReferenceOutput - the stdout digest, the six committed figures, the ordering and the spread - and its own frozen state with exactly two permitted modifications. Disposition resolved in ADR-013, closing the open decision the reverse-engineering scan left to this stage. Supporting: SelfVerificationSuite, which executes it as a subprocess and never imports it."
+    },
+    {
+      "id": "US9.6",
+      "status": "OK",
+      "target": "SyntheticWorldGenerator",
+      "note": "Owns the synthetic prefixes on MemberRecord identifiers, the check-digit-failing national provider identifiers on ProviderRecord, and the curated invented names on HealthSystemRecord, ProviderRecord and PlanRecord. This is DC-1 and NFR12 realized in the one component permitted to produce data."
+    },
+    {
+      "id": "US9.7",
+      "status": "OK",
+      "target": "ViolationInjector",
+      "note": "Owns InjectedViolation and therefore the three violation shapes, the one-violation-per-world guarantee, and the injector's own record that AC9.7.2 compares against the gate's report. Depends on SyntheticWorldGenerator rather than reimplementing generation, so the mandated generator-only data rule holds for fixtures too."
+    }
+  ],
+  "gaps": [],
+  "coverage_summary": {
+    "upstream_ids_declared": 28,
+    "status_ok": 28,
+    "status_gap": 0,
+    "distinct_primary_targets": 19,
+    "components_not_a_primary_target": [
+      "OutputVocabulary"
+    ],
+    "note": "Nineteen of the twenty components are the primary target of at least one story. OutputVocabulary is the exception and appears only as a supporting target, on US2.1, US2.2, US3.4, US3.6, US4.1 and US1.1 - because no story is about the output vocabulary alone: the three accessibility criteria it realizes (AC2.1.3, AC2.2.6, AC4.1.8) sit inside stories owned by the composer and the runner, and no NFR carries them either, which is recorded as a correction owed to the NFR Requirements stage. Every one of the 28 upstream items has a primary target and no item is a GAP."
+  }
+}
